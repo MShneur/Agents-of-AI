@@ -85,7 +85,7 @@ def claim(db, lease_seconds=300, now=None):
     t = int(time.time() if now is None else now)
     db.execute('BEGIN IMMEDIATE')
     try:
-        row = db.execute("SELECT id,scope,source,subject,event_id,fingerprint FROM jobs WHERE state='pending' ORDER BY created,id LIMIT 1").fetchone()
+        row = db.execute("SELECT j.id,j.scope,j.source,j.subject,j.event_id,j.fingerprint FROM jobs AS j WHERE j.state='pending' AND NOT EXISTS (SELECT 1 FROM jobs AS a WHERE a.state='leased' AND a.scope=j.scope AND a.source=j.source AND a.subject=j.subject) ORDER BY j.created,j.id LIMIT 1").fetchone()
         if row is None:
             stale = db.execute("SELECT id FROM jobs WHERE state='leased' AND lease_until < ? ORDER BY id LIMIT 1", (t,)).fetchone()
             db.execute('COMMIT')
