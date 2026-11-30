@@ -3,7 +3,7 @@
 ## 2026-11-30 — Grok efficiency runtime mode and guarded pre-model harness (draft release)
 
 - Added `modes/grok-efficiency.md` 1.1: source-surface separation, quality-per-accepted-task budget accounting, API cache/reasoning continuity, data freshness, scoped caches, event-driven gating and fail-closed cost/source/approval rules.
-- Added stdlib-only `tools/grok-efficiency/harness.py` and five offline tests: durable event deduplication, no-model unchanged/refused cases, claim/ack/fail, explicit reconciliation before expired-lease replay. The gate never calls an AI model or external network.
+- Added stdlib-only `tools/grok-efficiency/harness.py` and six offline tests: durable event deduplication, no-model unchanged/refused cases, claim/ack/fail, explicit reconciliation before expired-lease replay. The gate never calls an AI model or external network.
 - Registered the new mode in README and generated research prompt rosters (96 entries / five modes). No runtime deployment, API call, subscription usage or measured savings is claimed.
 
 
