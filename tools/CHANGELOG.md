@@ -1,3 +1,7 @@
+## 2026-11-30 — Grok downstream model router v1.2 (draft)
+
+- Added zero-inference, stdlib-only `model_router.py` and 12 offline tests: verified free-swarm preference, quality floors, downstream Cursor Auto Cost fallback only where exposed, anti-prepaid and unknown-billing holds, permission/egress gates, hard included-credit caps, deterministic code route and no duplicate swarm. Existing dispatch/credential/quota owner remains the host. No paid API/cursor request made.
+
 ## 2026-11-30 — Grok event-gate harness (offline candidate)
 
 - Added `tools/grok-efficiency/` with stdlib-only pre-model event deduplication/leases/ack, explicit recovery after uncertain completion, six local unit tests and public-safe integration requirements. Bound to `modes/grok-efficiency.md` (mode, not another governor or scheduler). No live Grok/paid API run claimed.
