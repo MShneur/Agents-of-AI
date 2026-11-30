@@ -31,6 +31,18 @@ class GateTests(unittest.TestCase):
         next_event = dict(BASE, event_id='e3', fields={'price': 80, 'status': 'open'})
         self.assertEqual(ingest(self.db, next_event, {'permitted-feed'}, 105)['decision'], 'QUEUED')
         self.assertEqual(status(self.db)['baselines'], 1)
+    def test_same_subject_claims_are_serialized(self):
+        ingest(self.db, BASE, {'permitted-feed'}, 100)
+        later = dict(BASE, event_id='e2', fields={'price': 80, 'status': 'open'})
+        ingest(self.db, later, {'permitted-feed'}, 101)
+        one = claim(self.db, now=102)
+        self.assertEqual(one['event_id'], 'e1')
+        self.assertEqual(claim(self.db, now=103)['decision'], 'EMPTY')
+        self.assertEqual(settle(self.db, one['job_id'], one['lease_token'], True, now=104)['decision'], 'ACKED')
+        two = claim(self.db, now=105)
+        self.assertEqual(two['event_id'], 'e2')
+        self.assertEqual(settle(self.db, two['job_id'], two['lease_token'], True, now=106)['decision'], 'ACKED')
+        self.assertEqual(ingest(self.db, dict(BASE, event_id='e3'), {'permitted-feed'}, 107)['decision'], 'QUEUED')
     def test_fail_does_not_advance_baseline(self):
         ingest(self.db, BASE, {'permitted-feed'}, 100)
         item = claim(self.db, now=101)
