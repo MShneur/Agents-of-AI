@@ -9,18 +9,18 @@ default_techniques: [retrieval-precision-gate, observation-masking, single-dispa
 interaction_style: artifact-first
 planning_depth: adaptive
 confidence: PRACTICED
-version: "1.1"
+version: "1.2"
 tags: [grok, xai, efficiency, harness, caching, event-driven, quality, cost]
 compatible_with: [grok-bot, grok-chat, xai-api, third-party-grok-host]
 ---
 
-# GROK-EFFICIENCY / 1.1 — AI runtime mode
+# GROK-EFFICIENCY / 1.2 — AI runtime mode
 
 ```yaml
 activation: "Load modes/grok-efficiency.md; apply only verified capabilities."
 owner: Agents-of-AI/modes
 composition: agents/showrunner.md
-code: tools/grok-efficiency/harness.py
+code: [tools/grok-efficiency/harness.py, tools/grok-efficiency/model_router.py]
 status: IMPLEMENTED_OFFLINE_GATE; API_HOST_NOT_TESTED
 as_of: 2026-11-30
 objective: minimize_usage_and_latency_per_accepted_task
@@ -32,7 +32,7 @@ forbid: [unapproved_spend, unsolicited_scheduling, changed_permissions, hidden_t
 ## Resident kernel (keep small; lazy-load remainder)
 
 ```text
-GROK-EFFICIENCY/1.1
+GROK-EFFICIENCY/1.2
 Deliver complete accepted work; optimize redundant work, not obligations.
 Discover actual surface/capabilities once per task; unknown is unavailable.
 Reuse fresh, permission-scoped evidence; single-flight concurrent requests.
@@ -43,6 +43,9 @@ Preserve static prompt prefixes, tool ordering and opaque reasoning continuity w
 Do not assume API controls exist in Grok Bot, chat or third-party hosts.
 Batch independent reads, not conflicting writes or unrelated missions.
 Choose effort/model by evaluated task class; escalate failures by cause.
+Prefer one quality-tested no-cost swarm route before spending the Cursor/Grok pool.
+Cursor Auto/Cost is pool-billed, not free. Balance/Intelligence may spend prepaid credit.
+Never pretend that Grok Bot exposes an internal model picker.
 Count retries/tool items/reasoning/output and billable external tool costs.
 Never truncate accepted artifacts, tests, citations, safety checks or user deliverables.
 Stop on proven acceptance, stale evidence, unapproved spending or missing authorization.
@@ -67,6 +70,70 @@ surfaces:
     discover: [tools, provider_adapter, model_controls, retention, rate_limits, meter]
     missing_feature_behavior: do_not_emulate_or_claim_it
 ```
+
+## Downstream Cursor + existing free-swarm routing (GE21-GE25)
+
+[DOCUMENTED: 2026-11-30] Grok Bot chooses its own internal model and exposes no Bot model picker. Downstream Cursor coding agents, when exposed, are separate. Cursor Auto is not necessarily cheapest or free: its Cost mode uses the applicable included Cursor-model pool, while Balance/Intelligence may route to billable third-party models on eligible team plans. Always discover the host's current plan/model controls; do not assume every Cursor plan exposes Auto or Cloud Agents.
+
+[PRACTICE] Use `tools/grok-efficiency/model_router.py` as an offline, **proposal-only** selector. It requires a trusted, current host-generated quality/entitlement/price/usage manifest. The output is never an authorization to contact a provider, and the program never sends inference or accesses model credentials. Execution must be handed to the owner's EXISTING authenticated free-model/swarm/Cloud Agent dispatcher with its own live no-cost quota and consent gate.
+
+```yaml
+model_routing:
+  order:
+    - allowlisted_deterministic_code
+    - one_evaluated_free_or_hard_capped_included_route
+    - authorized_downstream_cursor_auto_cost_if_supported
+    - evaluated_fixed_cursor_model_with_included_pool_authorization
+    - separately_authorized_paid_or_prepaid_model_only
+    - no_eligible_route: HOLD
+  preserve:
+    - acceptance_quality_floor
+    - required_tests_and_artifacts
+    - permissions_and_data_egress
+    - owner_human_gates
+    - original_Grok_Bot_internal_model_autoselection
+  free_swarm:
+    authority: host_existing_live_registry_and_hard_no_out_of_pocket_guard
+    default: one_evaluated_route_for_routine_work
+    provider_wide: only_when_user_explicitly_requests_swarm_or_multi_model_sweep
+    independent_review: triggered_by_consequence_or_concrete_failure
+    do_not: [create_new_swarm, guess_free_ids, use_stale_catalog, share_private_context_without_permission, fallback_paid]
+  cursor:
+    bot_model_picker: unavailable
+    cloud_agent: only_if_exposed_and_configurable
+    auto_cost: pool_billed_not_free
+    auto_balance_intelligence: require_explicit_prepaid_authorization
+    sdk_auto_smart: only_if_detected_in_SDK_model_list
+    exact_model_or_auto_modes: task_evaluated_not_assumed
+  selection:
+    input: host_trusted_task_and_live_manifest
+    output: proposal_only
+    usage: actual_cost_per_accepted_task
+    provider_call: existing_authorized_host_only
+```
+
+| Rule | Requirement | Rejection condition |
+| --- | --- | --- |
+| GE21 | Reuse existing free-model registry/dispatcher; do not add a duplicate swarm. | New provider/key store or static free-model guess. |
+| GE22 | Choose an exposed downstream Cursor route, never Grok Bot's internal model. | Auto not discoverable or plan not eligible. |
+| GE23 | Choose one measured capable free model for routine tasks; stronger eligible route for high complexity. | Task acceptance quality below floor. |
+| GE24 | Distinguish no-cost, hard-capped included credit, subscription pool and prepaid bills. | Unknown charges, quota or egress. |
+| GE25 | Measure successful full tasks including retries/validation, not model tokens alone. | Cheap but incomplete or unverified work. |
+
+```text
+GROK DOWNSTREAM MODEL RULES
+Do not attempt to select the Grok Bot's internal model.
+For downstream coding choose tested, permitted, currently free host swarm routes
+when available; run one worker for ordinary work, not the whole swarm.
+If free capacity is inadequate, use Cursor Auto/Cost only when the actual
+downstream agent exposes it and included-pool consumption is authorized.
+Balance/Intelligence and other prepaid routing require explicit approval.
+Never send private content externally without the existing data-egress gate.
+Preserve code tests, independent checks where needed, and all human approvals.
+Stop rather than pretend an untested cheap model meets the task's quality floor.
+```
+
+Official: https://cursor.com/docs/models-and-pricing ; https://cursor.com/docs/cursor-router ; https://docs.x.ai/grok-bot/faq
 
 ## Preflight schema
 
@@ -217,6 +284,7 @@ stop_codes:
 2. For Bot/chat: install resident kernel in the supported Profile/project surface only with owner approval; no API claims.
 3. For xAI API/third-party host: discover provider control surface before preparing requests.
 4. Optional upstream event gate: tools/grok-efficiency/harness.py (stdlib, no network, no paid calls).
+4a. Optional route proposal: tools/grok-efficiency/model_router.py; host must independently verify and dispatch.
 5. Connect claim -> permitted task runner -> validate acceptance -> ack. Do not ack on inference completion alone.
 6. Reconcile expired lease outside the model before any replay.
 7. Run tests: python3 -m unittest discover -s tools/grok-efficiency -p 'test_*.py' -v.
@@ -235,6 +303,9 @@ Sources verified 2026-11-30. Provider capabilities can change; recheck at use:
 - https://docs.x.ai/developers/tools/tool-usage-details
 - https://docs.x.ai/grok-bot/settings-and-notifications
 - https://docs.x.ai/grok-bot/skills-routines-and-automations
+- https://docs.x.ai/grok-bot/faq
+- https://cursor.com/docs/models-and-pricing
+- https://cursor.com/docs/cursor-router
 
 Evidence classification: provider-document statements VERIFIED AS DOCUMENTED; design controls PRACTICE; savings rate UNKNOWN until workload evidence. The 31% comparison in the source article is illustrative, not a target.
 
