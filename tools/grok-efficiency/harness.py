@@ -21,6 +21,7 @@ CREATE TABLE IF NOT EXISTS jobs (
 );
 CREATE INDEX IF NOT EXISTS ix_jobs_queue ON jobs(state, created);
 CREATE INDEX IF NOT EXISTS ix_jobs_content ON jobs(scope, source, subject, fingerprint, state);
+CREATE INDEX IF NOT EXISTS ix_jobs_lease ON jobs(state, lease_until);
 CREATE TABLE IF NOT EXISTS baseline (
   scope TEXT NOT NULL, source TEXT NOT NULL, subject TEXT NOT NULL,
   fingerprint TEXT NOT NULL, updated INTEGER NOT NULL,
@@ -33,6 +34,14 @@ def digest(value):
 
 def compact(value):
     return json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
+
+def allowed_sources(allow_sources):
+    if isinstance(allow_sources, (str, bytes)) or not isinstance(allow_sources, (set, frozenset, list, tuple)):
+        raise ValueError('allow_sources must be a list or set of source IDs')
+    allowed = set(allow_sources)
+    if not allowed or any(not isinstance(item, str) or not item.strip() for item in allowed):
+        raise ValueError('allow_sources must be a list or set of nonempty source IDs')
+    return allowed
 
 def validate_event(event):
     if not isinstance(event, dict):
@@ -58,7 +67,7 @@ def connect(db_path):
 def ingest(db, event, allow_sources, now=None):
     fp = validate_event(event)
     src = event['source']
-    if src not in allow_sources:
+    if src not in allowed_sources(allow_sources):
         return {'decision': 'REFUSED_SOURCE', 'model_invocations': 0}
     t = int(time.time() if now is None else now)
     scope, subject, eid = (event[x] for x in ('scope', 'subject', 'event_id'))
@@ -85,11 +94,16 @@ def claim(db, lease_seconds=300, now=None):
     t = int(time.time() if now is None else now)
     db.execute('BEGIN IMMEDIATE')
     try:
+        # Surface expired leases before new claims so a busy queue cannot hide
+        # work that still needs external reconciliation (GE02).
+        stale = db.execute("SELECT id FROM jobs WHERE state='leased' AND lease_until < ? ORDER BY lease_until, id LIMIT 1", (t,)).fetchone()
+        if stale:
+            db.execute('COMMIT')
+            return {'decision': 'RECOVERY_REQUIRED', 'job_id': stale[0], 'model_invocations': 0}
         row = db.execute("SELECT j.id,j.scope,j.source,j.subject,j.event_id,j.fingerprint FROM jobs AS j WHERE j.state='pending' AND NOT EXISTS (SELECT 1 FROM jobs AS a WHERE a.state='leased' AND a.scope=j.scope AND a.source=j.source AND a.subject=j.subject) ORDER BY j.created,j.id LIMIT 1").fetchone()
         if row is None:
-            stale = db.execute("SELECT id FROM jobs WHERE state='leased' AND lease_until < ? ORDER BY id LIMIT 1", (t,)).fetchone()
             db.execute('COMMIT')
-            return {'decision': 'RECOVERY_REQUIRED', 'job_id': stale[0], 'model_invocations': 0} if stale else {'decision': 'EMPTY', 'model_invocations': 0}
+            return {'decision': 'EMPTY', 'model_invocations': 0}
         token = secrets.token_urlsafe(32)
         db.execute("UPDATE jobs SET state='leased',lease_until=?,lease_hash=? WHERE id=?", (t + lease_seconds, digest(token), row[0]))
         db.execute('COMMIT')
@@ -105,31 +119,40 @@ def settle(db, job_id, token, success, now=None):
         row = db.execute('SELECT scope,source,subject,fingerprint,state,lease_until,lease_hash FROM jobs WHERE id=?', (job_id,)).fetchone()
         if not row or row[4] != 'leased' or row[5] < t or not secrets.compare_digest(row[6] or '', digest(token)):
             db.execute('COMMIT')
-            return {'decision': 'STALE_OR_INVALID_LEASE'}
+            return {'decision': 'STALE_OR_INVALID_LEASE', 'model_invocations': 0}
         if success:
             db.execute('INSERT INTO baseline(scope,source,subject,fingerprint,updated) VALUES(?,?,?,?,?) ON CONFLICT(scope,source,subject) DO UPDATE SET fingerprint=excluded.fingerprint, updated=excluded.updated', (row[0], row[1], row[2], row[3], t))
         db.execute('UPDATE jobs SET state=?,lease_until=NULL,lease_hash=NULL WHERE id=?', ('done' if success else 'failed', job_id))
         db.execute('COMMIT')
-        return {'decision': 'ACKED' if success else 'FAILED', 'job_id': job_id}
+        return {'decision': 'ACKED' if success else 'FAILED', 'job_id': job_id, 'model_invocations': 0}
     except Exception:
         db.execute('ROLLBACK')
         raise
 
 def recover(db, job_id, safe_to_replay, now=None):
     if not safe_to_replay:
-        return {'decision': 'RECONCILIATION_REQUIRED'}
+        return {'decision': 'RECONCILIATION_REQUIRED', 'job_id': job_id, 'model_invocations': 0}
     t = int(time.time() if now is None else now)
     db.execute('BEGIN IMMEDIATE')
     try:
         updated = db.execute("UPDATE jobs SET state='pending',lease_until=NULL,lease_hash=NULL WHERE id=? AND state='leased' AND lease_until < ?", (job_id, t)).rowcount
         db.execute('COMMIT')
-        return {'decision': 'RECOVERED' if updated else 'NOT_RECOVERABLE', 'job_id': job_id}
+        return {'decision': 'RECOVERED' if updated else 'NOT_RECOVERABLE', 'job_id': job_id, 'model_invocations': 0}
     except Exception:
         db.execute('ROLLBACK')
         raise
 
 def status(db):
-    return {'jobs': dict(db.execute('SELECT state,COUNT(*) FROM jobs GROUP BY state').fetchall()), 'baselines': db.execute('SELECT COUNT(*) FROM baseline').fetchone()[0]}
+    return {'jobs': dict(db.execute('SELECT state,COUNT(*) FROM jobs GROUP BY state').fetchall()), 'baselines': db.execute('SELECT COUNT(*) FROM baseline').fetchone()[0], 'model_invocations': 0}
+
+def _error_payload(exc):
+    message = str(exc).strip().replace('\n', ' ')
+    if len(message) > 200:
+        message = message[:197] + '...'
+    payload = {'decision': 'ERROR', 'error_type': type(exc).__name__}
+    if message:
+        payload['error'] = message
+    return payload
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
@@ -154,6 +177,7 @@ def main(argv=None):
         parser.error('database parent directory must already exist')
     # Prevent read/write by other users for newly created state files.
     old_umask = os.umask(0o077)
+    db = None
     try:
         db = connect(db_path)
     finally:
@@ -174,10 +198,11 @@ def main(argv=None):
         print(compact(result))
         return 0
     except (ValueError, OSError, json.JSONDecodeError, sqlite3.Error) as exc:
-        print(compact({'decision': 'ERROR', 'error_type': type(exc).__name__}), file=sys.stderr)
+        print(compact(_error_payload(exc)), file=sys.stderr)
         return 2
     finally:
-        db.close()
+        if db is not None:
+            db.close()
 
 if __name__ == '__main__':
     sys.exit(main())

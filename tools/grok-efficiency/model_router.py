@@ -16,6 +16,8 @@ BILLING = frozenset({'zero_cost', 'capped_included', 'weekly_pool', 'prepaid', '
 TASK_LEVELS = frozenset({'low', 'medium', 'high'})
 DATA_CLASSES = frozenset({'public', 'internal', 'restricted'})
 CODE_OPERATIONS = frozenset({'arithmetic', 'schema_validate', 'hash', 'diff', 'sort', 'deduplicate'})
+AUTO_MODES = frozenset({'cost', 'balanced', 'intelligence'})
+TIER = {'zero_cost': 0, 'capped_included': 0, 'weekly_pool': 1, 'prepaid': 2}
 
 def _datetime(value):
     if not isinstance(value, str):
@@ -27,6 +29,69 @@ def _datetime(value):
 
 def _yes(value):
     return value is True
+
+def _str_list(value, field):
+    if not isinstance(value, list) or any(not isinstance(item, str) for item in value):
+        raise ValueError(f'{field} must be an array of strings')
+    return value
+
+def _reject_reason(task, route, now, requirements, data_class):
+    surface, billing = route.get('surface'), route.get('billing_class')
+    if surface not in ALLOWED_SURFACES or billing not in BILLING:
+        return 'UNRECOGNIZED_ROUTE_OR_BILLING'
+    if not _yes(route.get('available')) or not _yes(route.get('owner_authorized')):
+        return 'NOT_AVAILABLE_OR_APPROVED'
+    try:
+        until = _datetime(route.get('verified_until'))
+    except (ValueError, TypeError):
+        return 'UNVERIFIED_OR_STALE'
+    if until <= now:
+        return 'UNVERIFIED_OR_STALE'
+    if task['runtime_surface'] not in _str_list(route.get('runtime_surfaces', []), 'runtime_surfaces'):
+        return 'HOST_CAPABILITY_MISSING'
+    if not set(requirements).issubset(_str_list(route.get('capabilities', []), 'capabilities')):
+        return 'CAPABILITY_MISMATCH'
+    if data_class not in _str_list(route.get('approved_data_classes', []), 'approved_data_classes'):
+        return 'DATA_EGRESS_NOT_APPROVED'
+    if surface == 'free_swarm' and (not _yes(task.get('external_egress_authorized')) or not _yes(route.get('host_dispatch_guard'))):
+        return 'FREE_SWARM_EGRESS_OR_GUARD_MISSING'
+    if surface in {'xai_api', 'cursor_fixed', 'cursor_auto'} and data_class != 'public' and not _yes(task.get('external_egress_authorized')):
+        return 'EXTERNAL_EGRESS_NOT_AUTHORIZED'
+    score = route.get('quality_score')
+    if not _yes(route.get('evaluated')) or type(score) not in (int, float) or not 0 <= score <= 1 or score < task['quality_floor']:
+        return 'QUALITY_FLOOR_NOT_MET'
+    if type(route.get('quota_remaining')) is not int or route['quota_remaining'] <= 0:
+        return 'QUOTA_UNAVAILABLE'
+    if billing in {'zero_cost', 'capped_included'} and (not _yes(route.get('no_out_of_pocket')) or not _yes(route.get('host_dispatch_guard'))):
+        return 'NO_COST_GUARD_MISSING'
+    if billing == 'capped_included' and not _yes(route.get('hard_credit_cap')):
+        return 'INCLUDED_CREDIT_NOT_HARD_CAPPED'
+    if billing == 'weekly_pool' and not _yes(task.get('weekly_pool_authorized')):
+        return 'WEEKLY_POOL_NOT_AUTHORIZED'
+    if billing == 'prepaid' and not _yes(task.get('paid_credit_authorized')):
+        return 'PREPAID_SPEND_NOT_AUTHORIZED'
+    if billing == 'unknown':
+        return 'UNKNOWN_BILLING'
+    if surface == 'cursor_auto':
+        mode = route.get('auto_mode')
+        if not _yes(route.get('router_exposed')) or mode not in AUTO_MODES:
+            return 'CURSOR_AUTO_NOT_EXPOSED'
+        if mode in ('balanced', 'intelligence') and not _yes(task.get('paid_credit_authorized')):
+            # Some team routes can select third-party models. No silent prepaid debit.
+            return 'CURSOR_AUTO_MAY_BILL_PREPAID'
+        if mode == 'cost' and billing != 'weekly_pool':
+            return 'CURSOR_COST_POOL_MISMATCH'
+    return None
+
+def _sort_key(route, difficulty):
+    latency = route.get('estimated_latency_ms', 10**12)
+    if type(latency) not in (int, float) or latency < 0:
+        latency = 10**12
+    # Cost tier first. Within a tier: high-difficulty prefers the highest
+    # verified score; low/medium prefers the lowest score that still meets
+    # the quality floor (cheapest adequate model), then lower latency, then id.
+    quality_order = -float(route['quality_score']) if difficulty == 'high' else float(route['quality_score'])
+    return (TIER[route['billing_class']], quality_order, latency, route['id'])
 
 def select(task, manifest, *, now=None):
     """Return a single proposal; never call a provider, mutate state, or fallback automatically."""
@@ -42,9 +107,7 @@ def select(task, manifest, *, now=None):
     quality_floor = task.get('quality_floor')
     if type(quality_floor) not in (float, int) or not 0 <= quality_floor <= 1:
         raise ValueError('quality_floor must be numeric in 0..1')
-    requirements = task.get('required_capabilities', [])
-    if not isinstance(requirements, list) or any(not isinstance(x, str) for x in requirements):
-        raise ValueError('required_capabilities must be an array of strings')
+    requirements = _str_list(task.get('required_capabilities', []), 'required_capabilities')
     if task.get('operation') in CODE_OPERATIONS and _yes(task.get('deterministic')):
         return {'decision': 'LOCAL_CODE', 'task_id': task['task_id'], 'executor': 'host_allowlisted_code', 'model_calls': 0, 'dispatched': False}
     routes = manifest.get('routes')
@@ -61,64 +124,11 @@ def select(task, manifest, *, now=None):
             raise ValueError('each route needs a unique nonempty ID')
         rid = route['id']
         seen.add(rid)
-        reason = None
-        surface, billing = route.get('surface'), route.get('billing_class')
-        if surface not in ALLOWED_SURFACES or billing not in BILLING:
-            reason = 'UNRECOGNIZED_ROUTE_OR_BILLING'
-        elif not _yes(route.get('available')) or not _yes(route.get('owner_authorized')):
-            reason = 'NOT_AVAILABLE_OR_APPROVED'
-        else:
-            try:
-                until = _datetime(route.get('verified_until'))
-            except (ValueError, TypeError):
-                reason = 'UNVERIFIED_OR_STALE'
-            else:
-                if until <= now:
-                    reason = 'UNVERIFIED_OR_STALE'
-        if reason is None and task['runtime_surface'] not in route.get('runtime_surfaces', []):
-            reason = 'HOST_CAPABILITY_MISSING'
-        if reason is None and not set(requirements).issubset(set(route.get('capabilities', []))):
-            reason = 'CAPABILITY_MISMATCH'
-        if reason is None and data_class not in route.get('approved_data_classes', []):
-            reason = 'DATA_EGRESS_NOT_APPROVED'
-        if reason is None and surface == 'free_swarm' and (not _yes(task.get('external_egress_authorized')) or not _yes(route.get('host_dispatch_guard'))):
-            reason = 'FREE_SWARM_EGRESS_OR_GUARD_MISSING'
-        if reason is None and surface in {'xai_api', 'cursor_fixed', 'cursor_auto'} and data_class != 'public' and not _yes(task.get('external_egress_authorized')):
-            reason = 'EXTERNAL_EGRESS_NOT_AUTHORIZED'
-        if reason is None and (not _yes(route.get('evaluated')) or type(route.get('quality_score')) not in (int, float) or not 0 <= route['quality_score'] <= 1 or route['quality_score'] < quality_floor):
-            reason = 'QUALITY_FLOOR_NOT_MET'
-        if reason is None and (type(route.get('quota_remaining')) is not int or route['quota_remaining'] <= 0):
-            reason = 'QUOTA_UNAVAILABLE'
-        if reason is None and billing in {'zero_cost', 'capped_included'} and (not _yes(route.get('no_out_of_pocket')) or not _yes(route.get('host_dispatch_guard'))):
-            reason = 'NO_COST_GUARD_MISSING'
-        if reason is None and billing == 'capped_included' and not _yes(route.get('hard_credit_cap')):
-            reason = 'INCLUDED_CREDIT_NOT_HARD_CAPPED'
-        if reason is None and billing == 'weekly_pool' and not _yes(task.get('weekly_pool_authorized')):
-            reason = 'WEEKLY_POOL_NOT_AUTHORIZED'
-        if reason is None and billing == 'prepaid' and not _yes(task.get('paid_credit_authorized')):
-            reason = 'PREPAID_SPEND_NOT_AUTHORIZED'
-        if reason is None and billing == 'unknown':
-            reason = 'UNKNOWN_BILLING'
-        if reason is None and surface == 'cursor_auto':
-            mode = route.get('auto_mode')
-            if not _yes(route.get('router_exposed')) or mode not in ('cost', 'balanced', 'intelligence'):
-                reason = 'CURSOR_AUTO_NOT_EXPOSED'
-            elif mode in ('balanced', 'intelligence') and not _yes(task.get('paid_credit_authorized')):
-                # Some team routes can select third-party models. No silent prepaid debit.
-                reason = 'CURSOR_AUTO_MAY_BILL_PREPAID'
-            elif mode == 'cost' and billing != 'weekly_pool':
-                reason = 'CURSOR_COST_POOL_MISMATCH'
+        reason = _reject_reason(task, route, now, requirements, data_class)
         if reason:
             rejected[rid] = reason
             continue
-        tier = {'zero_cost': 0, 'capped_included': 0, 'weekly_pool': 1, 'prepaid': 2}[billing]
-        # Among eligible routes, avoid expensive pool first; preserve quality floor.
-        # Higher-quality high-difficulty tasks prefer stronger verified score.
-        quality_order = -float(route['quality_score']) if difficulty == 'high' else float(route['quality_score'])
-        latency = route.get('estimated_latency_ms', 10**12)
-        if type(latency) not in (int, float) or latency < 0:
-            latency = 10**12
-        eligible.append(((tier, quality_order, latency, rid), route))
+        eligible.append((_sort_key(route, difficulty), route))
     if not eligible:
         return {'decision': 'HOLD_NO_ELIGIBLE_ROUTE', 'task_id': task['task_id'], 'rejections': rejected, 'model_calls': 0, 'dispatched': False}
     eligible.sort(key=lambda item: item[0])
@@ -138,6 +148,15 @@ def select(task, manifest, *, now=None):
         result['swarm_policy'] = {'default_workers': 1, 'provider_wide_only_on_explicit_request': True, 'candidate_manifest_is_not_permission': True}
     return result
 
+def _error_payload(exc):
+    message = str(exc).strip().replace('\n', ' ')
+    if len(message) > 200:
+        message = message[:197] + '...'
+    payload = {'decision': 'INVALID_INPUT', 'error_type': type(exc).__name__}
+    if message:
+        payload['error'] = message
+    return payload
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--task-file', required=True)
@@ -150,7 +169,7 @@ def main(argv=None):
         print(json.dumps(result, sort_keys=True, separators=(',', ':')))
         return 0 if result['decision'] != 'HOLD_NO_ELIGIBLE_ROUTE' else 3
     except (ValueError, OSError, json.JSONDecodeError) as exc:
-        print(json.dumps({'decision': 'INVALID_INPUT', 'error_type': type(exc).__name__}), file=sys.stderr)
+        print(json.dumps(_error_payload(exc), sort_keys=True, separators=(',', ':')), file=sys.stderr)
         return 2
 
 if __name__ == '__main__':
