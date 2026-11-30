@@ -1,6 +1,6 @@
 # GROK-EFFICIENCY harness (AoA supporting tools)
 
-Version: 1.1.0. Source mode: [`../../modes/grok-efficiency.md`](../../modes/grok-efficiency.md). No new agent/governor/scheduler. Standard library only. No API key required. No networking, model calls, paid usage, or watcher installation.
+Version: 1.2.0. Source mode: [`../../modes/grok-efficiency.md`](../../modes/grok-efficiency.md). No new agent/governor/scheduler. Standard library only. No API key required. No networking, model calls, paid usage, or watcher installation.
 
 ## Purpose / entry contract
 
@@ -13,6 +13,35 @@ worker -> artifact + acceptance checks -> ack
 worker -> failure -> fail
 expired lease -> RECOVERY_REQUIRED -> reconcile externally -> recover explicitly
 ```
+
+## Offline model route selection (v1.2)
+
+`model_router.py` is the second, independent half of this harness. It decides which already-authorized route to **propose**, without connecting to Cursor, calling Grok, starting an AI swarm, touching credentials or spending quota. Upstream `harness.py` remains the event gate.
+
+```bash
+python3 tools/grok-efficiency/model_router.py --task-file task.json --manifest-file routes.json
+python3 -m unittest discover -s tools/grok-efficiency -p 'test_*.py' -v
+```
+
+Sample `task.json` (synthetic):
+
+```json
+{"task_id":"example-1","runtime_surface":"grok_bot","difficulty":"medium","data_class":"public","quality_floor":0.88,"required_capabilities":["code"],"external_egress_authorized":true,"weekly_pool_authorized":false,"paid_credit_authorized":false}
+```
+
+Sample `routes.json` (INTENTIONALLY INELIGIBLE; host must supply real current capability/price/quota/quality attestations):
+
+```json
+{"routes":[{"id":"sample-free-route","surface":"free_swarm","billing_class":"zero_cost","available":false,"owner_authorized":false,"verified_until":"2000-01-01T00:00:00Z","runtime_surfaces":["grok_bot"],"capabilities":["code"],"approved_data_classes":["public"],"evaluated":false,"quality_score":0,"quota_remaining":0,"no_out_of_pocket":false,"host_dispatch_guard":false,"hard_credit_cap":false}]}
+```
+
+Inputs MUST be generated and protected by the owning authenticated host. A claimed `no_out_of_pocket`, `quality_score`, or `available` flag in arbitrary JSON is not evidence. The existing host's free-model router must revalidate model eligibility, data-egress permission, actual quota and a hard no-charge boundary immediately before dispatch. The selector does not perform this runtime attestation itself; `ROUTE_PROPOSED` means **not yet executed**.
+
+**Priority:** allowlisted deterministic code, one verified quality-qualified free-swarm route, hard-capped included credit, then downstream Cursor Auto **Cost** when actually supported and included-pool usage authorized; paid routes only after an independent explicit spend grant. Auto **Balance** and **Intelligence** may select third-party billable models. Do not assume Cursor Auto is available on every plan, or attempt to select Grok Bot's internal model. SDK `auto-smart` and `optimize_for` are only proposals; first verify actual SDK/model exposure and plan pricing.
+
+For ordinary work route to **one eligible free worker**, not every model in a swarm. Provider-wide expansion applies only when explicitly requested; expensive/high-risk work retains sufficient model capability, tests, independent checks, and protected human gates. Never route private content to an external provider without explicit host egress approval. Provider failures, missing quotas, or unknown pricing HOLD rather than auto-fallback to prepaid.
+
+Official sources (verified 2026-11-30): https://cursor.com/docs/models-and-pricing ; https://cursor.com/docs/cursor-router ; https://docs.x.ai/grok-bot/faq
 
 ## CLI contract (all operations local)
 
