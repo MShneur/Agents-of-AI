@@ -52,7 +52,7 @@ python3 tools/grok-efficiency/harness.py --db ./state/grok.sqlite recover \
 python3 -m unittest discover -s tools/grok-efficiency -p 'test_*.py' -v
 ```
 
-Included offline positives: new material change queues exactly once; accepted claim updates baseline; new field change queues. Negatives: refused source never queues; event ID duplicate, identical pending content and unchanged accepted content never queue; invalid event rejected; failed work never advances baseline; expired token cannot acknowledge; expired lease does not auto-replay.
+Included offline positives: new material change queues exactly once; same-subject concurrent jobs serialize; accepted claim updates baseline; new field change queues. Negatives: refused source never queues; event ID duplicate, identical pending content and unchanged accepted content never queue; invalid event rejected; failed work never advances baseline; expired token cannot acknowledge; expired lease does not auto-replay.
 
 For a live installation, require one **real source-admitted changed event**, one **real unchanged/no-model** observation, and one **refused-source** observation. Offline tests do not prove Grok Bot integration or API savings.
 
