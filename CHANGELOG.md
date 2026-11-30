@@ -1,5 +1,9 @@
 # Agents of AI — Changelog
 
+## 2026-11-30 — Grok efficiency harness review (v1.2.1, draft)
+
+- Tightened the unmerged GROK-EFFICIENCY gate and router: expired-lease visibility, safer input validation, clearer CLI errors, and a shorter mode brief (activate/deactivate/allergy; removed duplicated downstream rules). Behavior of spend, quality floors, and no-model guarantees is unchanged. Still no live provider call or public merge.
+
 ## 2026-11-30 — Grok efficiency runtime mode and guarded pre-model harness (draft release)
 
 - Extended GROK-EFFICIENCY to v1.2 with host-gated Cursor Auto Cost and existing free-swarm routing. Added offline `model_router.py` selector and 12 regression tests; all 18 combined offline tests pass, and GitHub blobs match tested Python source. Cursor Auto is pool-billed (not intrinsically free); Balance/Intelligence and third-party routes require independent spend consent. No model/provider call or account installation performed.

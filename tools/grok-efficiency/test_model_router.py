@@ -1,7 +1,14 @@
 """Offline router regression cases. No provider is contacted."""
 from datetime import datetime, timezone, timedelta
+from io import StringIO
+import json
+from pathlib import Path
+import sys
+import tempfile
 import unittest
-from model_router import select
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from model_router import main, select
 
 NOW = datetime(2026, 11, 30, 10, tzinfo=timezone.utc)
 BASE = {'task_id': 'test-1', 'runtime_surface': 'grok_bot', 'difficulty': 'low', 'data_class': 'public', 'quality_floor': 0.8, 'required_capabilities': ['code'], 'external_egress_authorized': True, 'weekly_pool_authorized': True}
@@ -58,6 +65,14 @@ class RouterTests(unittest.TestCase):
         t=dict(BASE, difficulty='high',quality_floor=0.92)
         r=select(t, {'routes':[route('weak','free_swarm',quality_score=0.89), route('better','free_swarm',quality_score=0.96)]}, now=NOW)
         self.assertEqual(r['route_id'],'better')
+    def test_low_complexity_prefers_cheapest_adequate_model(self):
+        r=select(BASE, {'routes':[route('stronger','free_swarm',quality_score=0.97), route('adequate','free_swarm',quality_score=0.81)]}, now=NOW)
+        self.assertEqual(r['route_id'], 'adequate')
+    def test_string_capability_lists_are_invalid_manifests(self):
+        with self.assertRaises(ValueError):
+            select(BASE, {'routes':[route('bad','free_swarm', capabilities='code')]}, now=NOW)
+        with self.assertRaises(ValueError):
+            select(BASE, {'routes':[route('bad','free_swarm', runtime_surfaces='grok_bot')]}, now=NOW)
     def test_free_provider_without_host_gate_is_held(self):
         r=select(BASE, {'routes':[route('missing-guard','free_swarm',host_dispatch_guard=False)]}, now=NOW)
         self.assertEqual(r['decision'], 'HOLD_NO_ELIGIBLE_ROUTE')
@@ -70,6 +85,25 @@ class RouterTests(unittest.TestCase):
             select(BASE, {'routes':[route('x','free_swarm'),route('x','free_swarm')]}, now=NOW)
         with self.assertRaises(ValueError):
             select(dict(BASE, quality_floor='0.8'), {'routes':[]}, now=NOW)
+    def test_cli_invalid_input_includes_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            task = root / 'task.json'
+            manifest = root / 'routes.json'
+            task.write_text(json.dumps(dict(BASE, quality_floor='0.8')), encoding='utf-8')
+            manifest.write_text(json.dumps({'routes': []}), encoding='utf-8')
+            buf = StringIO()
+            old = sys.stderr
+            try:
+                sys.stderr = buf
+                code = main(['--task-file', str(task), '--manifest-file', str(manifest)])
+            finally:
+                sys.stderr = old
+            self.assertEqual(code, 2)
+            payload = json.loads(buf.getvalue())
+            self.assertEqual(payload['decision'], 'INVALID_INPUT')
+            self.assertEqual(payload['error_type'], 'ValueError')
+            self.assertIn('quality_floor', payload['error'])
 
 if __name__ == '__main__':
     unittest.main()

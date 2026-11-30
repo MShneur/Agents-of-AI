@@ -9,12 +9,12 @@ default_techniques: [retrieval-precision-gate, observation-masking, single-dispa
 interaction_style: artifact-first
 planning_depth: adaptive
 confidence: PRACTICED
-version: "1.2"
+version: "1.2.1"
 tags: [grok, xai, efficiency, harness, caching, event-driven, quality, cost]
 compatible_with: [grok-bot, grok-chat, xai-api, third-party-grok-host]
 ---
 
-# GROK-EFFICIENCY / 1.2 — AI runtime mode
+# GROK-EFFICIENCY / 1.2.1 — AI runtime mode
 
 ```yaml
 activation: "Load modes/grok-efficiency.md; apply only verified capabilities."
@@ -32,7 +32,7 @@ forbid: [unapproved_spend, unsolicited_scheduling, changed_permissions, hidden_t
 ## Resident kernel (keep small; lazy-load remainder)
 
 ```text
-GROK-EFFICIENCY/1.2
+GROK-EFFICIENCY/1.2.1
 Deliver complete accepted work; optimize redundant work, not obligations.
 Discover actual surface/capabilities once per task; unknown is unavailable.
 Reuse fresh, permission-scoped evidence; single-flight concurrent requests.
@@ -51,6 +51,17 @@ Never truncate accepted artifacts, tests, citations, safety checks or user deliv
 Stop on proven acceptance, stale evidence, unapproved spending or missing authorization.
 Report measured usage per accepted task; UNKNOWN stays UNKNOWN.
 ```
+
+
+## Activate when / Deactivate when
+
+**Activate** when work runs on Grok Bot, Grok chat, the xAI API, or a host that dispatches Grok/Cursor jobs, and the goal is more *accepted* results per unit of usage.
+
+**Deactivate** when a stricter host governor already covers spend and quality, when this mode would duplicate an existing dispatcher, or when a different stance (Inspect, Forge, Probe, Draft) is the right default.
+
+## Allergy
+
+Refuses unapproved spend, silent prepaid debit, assumed Grok Bot model pickers, auto-replay of expired leases, hidden task drops, unverified savings claims, and private egress without an existing host gate.
 
 ## Surface binding (fail closed)
 
@@ -120,20 +131,7 @@ model_routing:
 | GE24 | Distinguish no-cost, hard-capped included credit, subscription pool and prepaid bills. | Unknown charges, quota or egress. |
 | GE25 | Measure successful full tasks including retries/validation, not model tokens alone. | Cheap but incomplete or unverified work. |
 
-```text
-GROK DOWNSTREAM MODEL RULES
-Do not attempt to select the Grok Bot's internal model.
-For downstream coding choose tested, permitted, currently free host swarm routes
-when available; run one worker for ordinary work, not the whole swarm.
-If free capacity is inadequate, use Cursor Auto/Cost only when the actual
-downstream agent exposes it and included-pool consumption is authorized.
-Balance/Intelligence and other prepaid routing require explicit approval.
-Never send private content externally without the existing data-egress gate.
-Preserve code tests, independent checks where needed, and all human approvals.
-Stop rather than pretend an untested cheap model meets the task's quality floor.
-```
-
-Official: https://cursor.com/docs/models-and-pricing ; https://cursor.com/docs/cursor-router ; https://docs.x.ai/grok-bot/faq
+The table and YAML above, plus `tools/grok-efficiency/model_router.py`, are the executable form of these rules. Low/medium tasks pick the lowest quality score that still meets the floor; high-difficulty tasks pick the highest verified score in the same no-cost tier. Official sources are listed under Evidence / applicability.
 
 ## Preflight schema
 
@@ -284,11 +282,12 @@ stop_codes:
 2. For Bot/chat: install resident kernel in the supported Profile/project surface only with owner approval; no API claims.
 3. For xAI API/third-party host: discover provider control surface before preparing requests.
 4. Optional upstream event gate: tools/grok-efficiency/harness.py (stdlib, no network, no paid calls).
-4a. Optional route proposal: tools/grok-efficiency/model_router.py; host must independently verify and dispatch.
-5. Connect claim -> permitted task runner -> validate acceptance -> ack. Do not ack on inference completion alone.
-6. Reconcile expired lease outside the model before any replay.
-7. Run tests: python3 -m unittest discover -s tools/grok-efficiency -p 'test_*.py' -v.
-8. For public merge, require owner review and repository roster/changelog sync.
+5. Optional route proposal: tools/grok-efficiency/model_router.py; host must independently verify and dispatch.
+6. Connect claim -> permitted task runner -> validate acceptance -> ack. Do not ack on inference completion alone.
+7. Claim reports expired leases before new work so a busy queue cannot hide reconciliation.
+8. Reconcile an expired lease outside the model before any replay. A failed event_id stays unique; retry with a new event_id.
+9. Run tests: python3 -m unittest discover -s tools/grok-efficiency -p 'test_*.py' -v.
+10. For public merge, require owner review and repository roster/changelog sync.
 ```
 
 ## Evidence / applicability
