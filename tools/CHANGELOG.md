@@ -1,3 +1,7 @@
+## 2026-11-30 — Grok event-gate harness (offline candidate)
+
+- Added `tools/grok-efficiency/` with stdlib-only pre-model event deduplication/leases/ack, explicit recovery after uncertain completion, five local unit tests and public-safe integration requirements. Bound to `modes/grok-efficiency.md` (mode, not another governor or scheduler). No live Grok/paid API run claimed.
+
 ## 2026-10-13 — Agent protocol stack refresh
 
 - Added Agentic Resource Discovery (ARD), Agent Skills, MCP, A2A, AG-UI and A2UI to the public API/protocol catalog.
