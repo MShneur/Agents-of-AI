@@ -1,5 +1,9 @@
 # Agents of AI — Changelog
 
+## 2026-11-30 — Grok efficiency harness 1.3 (draft)
+
+- GROK-EFFICIENCY 1.3 adds two rules and two kernel lines. **GE26 Swarm-first groundwork:** batch analysis and first drafts go to no-cost swarm routes first; a failed run is diagnosed from its failure record and retried across provider, family, prompt shape or chunk size before any escalation (paid routes still need GE17 consent). **GE27 Blockers are work:** check every documented route and fix access only through sanctioned paths before reporting `TOOL_BLOCKED`. Mode text only; no code, spend or permission change.
+
 ## 2026-11-30 — Grok efficiency harness review (v1.2.1, draft)
 
 - Tightened the unmerged GROK-EFFICIENCY gate and router: expired-lease visibility, safer input validation, clearer CLI errors, and a shorter mode brief (activate/deactivate/allergy; removed duplicated downstream rules). Behavior of spend, quality floors, and no-model guarantees is unchanged. Still no live provider call or public merge.

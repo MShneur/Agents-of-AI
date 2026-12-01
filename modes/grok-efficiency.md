@@ -9,12 +9,12 @@ default_techniques: [retrieval-precision-gate, observation-masking, single-dispa
 interaction_style: artifact-first
 planning_depth: adaptive
 confidence: PRACTICED
-version: "1.2.1"
+version: "1.3"
 tags: [grok, xai, efficiency, harness, caching, event-driven, quality, cost]
 compatible_with: [grok-bot, grok-chat, xai-api, third-party-grok-host]
 ---
 
-# GROK-EFFICIENCY / 1.2.1 — AI runtime mode
+# GROK-EFFICIENCY / 1.3 — AI runtime mode
 
 ```yaml
 activation: "Load modes/grok-efficiency.md; apply only verified capabilities."
@@ -32,7 +32,7 @@ forbid: [unapproved_spend, unsolicited_scheduling, changed_permissions, hidden_t
 ## Resident kernel (keep small; lazy-load remainder)
 
 ```text
-GROK-EFFICIENCY/1.2.1
+GROK-EFFICIENCY/1.3
 Deliver complete accepted work; optimize redundant work, not obligations.
 Discover actual surface/capabilities once per task; unknown is unavailable.
 Reuse fresh, permission-scoped evidence; single-flight concurrent requests.
@@ -44,6 +44,8 @@ Do not assume API controls exist in Grok Bot, chat or third-party hosts.
 Batch independent reads, not conflicting writes or unrelated missions.
 Choose effort/model by evaluated task class; escalate failures by cause.
 Prefer one quality-tested no-cost swarm route before spending the Cursor/Grok pool.
+Swarm does groundwork first; on failure read the failure record, fix the cause, retry across provider/family/prompt shape/chunk size.
+Blockers are work: check every documented route and fix access through sanctioned paths before reporting blocked.
 Cursor Auto/Cost is pool-billed, not free. Balance/Intelligence may spend prepaid credit.
 Never pretend that Grok Bot exposes an internal model picker.
 Count retries/tool items/reasoning/output and billable external tool costs.
@@ -132,6 +134,13 @@ model_routing:
 | GE25 | Measure successful full tasks including retries/validation, not model tokens alone. | Cheap but incomplete or unverified work. |
 
 The table and YAML above, plus `tools/grok-efficiency/model_router.py`, are the executable form of these rules. Low/medium tasks pick the lowest quality score that still meets the floor; high-difficulty tasks pick the highest verified score in the same no-cost tier. Official sources are listed under Evidence / applicability.
+
+## Groundwork and blockers (GE26-GE27)
+
+| Rule | Mandatory behavior | Falsifier |
+| --- | --- | --- |
+| GE26 Swarm-first groundwork | Send batch analysis, triage, log reading and first-draft code to quality-tested no-cost swarm routes before the pool. When a run fails, read its failure record (truncated, timeout, empty, route not qualified, schema error), fix that cause, and retry with a changed provider, model family, prompt shape or smaller chunk. Escalate to a stronger or paid route only after the free options are exhausted and the attempts are recorded; paid routes still need GE17 consent. | Pool or paid model used first; the same failing route and prompt resent unchanged; escalation with no recorded free attempts. |
+| GE27 Blockers are work | Treat a missing access path, unqualified route or failing dependency as a task: check every documented route (access notes, runbooks, existing bridges, alternate hosts), and fix access only through sanctioned paths (owner-provided credentials, documented tools, approval cards). Report blocked only with the routes tried and the reason each failed. Never scrape tokens, read credential files to mint access, or rename/encode a command to slip a check. | TOOL_BLOCKED reported while a documented route was untried; access obtained by a workaround. |
 
 ## Preflight schema
 
@@ -271,7 +280,7 @@ stop_codes:
   BUDGET_HOLD: paid_or_limit_exceeded_or_unknown
   NEED_RECONCILIATION: uncertain_prior_side_effect_or_expired_lease
   QUALITY_REGRESSION: baseline_outperforms_candidate_on_frozen_tests
-  TOOL_BLOCKED: required_capability_not_exposed
+  TOOL_BLOCKED: required_capability_not_exposed_after_documented_routes_checked
   NEED_HUMAN_GATE: consequential_action_requires_confirmation
 ```
 
