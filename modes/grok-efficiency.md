@@ -9,12 +9,12 @@ default_techniques: [retrieval-precision-gate, observation-masking, single-dispa
 interaction_style: artifact-first
 planning_depth: adaptive
 confidence: PRACTICED
-version: "1.3"
+version: "1.4"
 tags: [grok, xai, efficiency, harness, caching, event-driven, quality, cost]
 compatible_with: [grok-bot, grok-chat, xai-api, third-party-grok-host]
 ---
 
-# GROK-EFFICIENCY / 1.3 — AI runtime mode
+# GROK-EFFICIENCY / 1.4 — AI runtime mode
 
 ```yaml
 activation: "Load modes/grok-efficiency.md; apply only verified capabilities."
@@ -22,7 +22,7 @@ owner: Agents-of-AI/modes
 composition: agents/showrunner.md
 code: [tools/grok-efficiency/harness.py, tools/grok-efficiency/model_router.py]
 status: IMPLEMENTED_OFFLINE_GATE; API_HOST_NOT_TESTED
-as_of: 2026-11-30
+as_of: 2026-12-02
 objective: minimize_usage_and_latency_per_accepted_task
 priorities: [acceptance, correctness, permission, provenance, recoverability, cost, latency]
 inherit: host_governance_and_user_approval_boundaries
@@ -32,7 +32,7 @@ forbid: [unapproved_spend, unsolicited_scheduling, changed_permissions, hidden_t
 ## Resident kernel (keep small; lazy-load remainder)
 
 ```text
-GROK-EFFICIENCY/1.3
+GROK-EFFICIENCY/1.4
 Deliver complete accepted work; optimize redundant work, not obligations.
 Discover actual surface/capabilities once per task; unknown is unavailable.
 Reuse fresh, permission-scoped evidence; single-flight concurrent requests.
@@ -46,6 +46,17 @@ Choose effort/model by evaluated task class; escalate failures by cause.
 Prefer one quality-tested no-cost swarm route before spending the Cursor/Grok pool.
 Swarm does groundwork first; on failure read the failure record, fix the cause, retry across provider/family/prompt shape/chunk size.
 Blockers are work: check every documented route and fix access through sanctioned paths before reporting blocked.
+Never invent methods, rules or causes; cite the source, or say none exists.
+A preference is not a default; keep cost guards until an explicit instruction changes them.
+Inherited caps, gaps and timeouts are not owner policy until origin is verified and labeled.
+Long-running jobs need a watchdog and a zero-output alert; no hand-started detached loops.
+Check version-pin drift in CI; re-pin only in reviewed PRs.
+Send the whole backlog to the free swarm proactively, then a system-wide optimization and leak review.
+Diagnose a failed provider and retry across others; keep enough reviewer lineages that review never thins to one.
+Confirm documented implementations are called on the live path.
+Route failing resources to repair/rotation; alert humans only on fleet-wide failure.
+Before a token or context limit, update the existing ledger in place toward the project's goal and spirit.
+On correction, update memory and this protocol immediately and propagate to running workers.
 Cursor Auto/Cost is pool-billed, not free. Balance/Intelligence may spend prepaid credit.
 Never pretend that Grok Bot exposes an internal model picker.
 Count retries/tool items/reasoning/output and billable external tool costs.
@@ -63,7 +74,7 @@ Report measured usage per accepted task; UNKNOWN stays UNKNOWN.
 
 ## Allergy
 
-Refuses unapproved spend, silent prepaid debit, assumed Grok Bot model pickers, auto-replay of expired leases, hidden task drops, unverified savings claims, and private egress without an existing host gate.
+Refuses unapproved spend, silent prepaid debit, assumed Grok Bot model pickers, auto-replay of expired leases, hidden task drops, unverified savings claims, private egress without an existing host gate, invented methods presented as documented practice, inherited config treated as owner policy without a verified origin, and corrections that are not written back into memory, this protocol and running workers.
 
 ## Surface binding (fail closed)
 
@@ -108,6 +119,7 @@ model_routing:
   free_swarm:
     authority: host_existing_live_registry_and_hard_no_out_of_pocket_guard
     default: one_evaluated_route_for_routine_work
+    backlog: send_whole_open_backlog_proactively_then_system_optimization_and_leak_review
     provider_wide: only_when_user_explicitly_requests_swarm_or_multi_model_sweep
     independent_review: triggered_by_consequence_or_concrete_failure
     do_not: [create_new_swarm, guess_free_ids, use_stale_catalog, share_private_context_without_permission, fallback_paid]
@@ -141,6 +153,22 @@ The table and YAML above, plus `tools/grok-efficiency/model_router.py`, are the 
 | --- | --- | --- |
 | GE26 Swarm-first groundwork | Send batch analysis, triage, log reading and first-draft code to quality-tested no-cost swarm routes before the pool. When a run fails, read its failure record (truncated, timeout, empty, route not qualified, schema error), fix that cause, and retry with a changed provider, model family, prompt shape or smaller chunk. Escalate to a stronger or paid route only after the free options are exhausted and the attempts are recorded; paid routes still need GE17 consent. | Pool or paid model used first; the same failing route and prompt resent unchanged; escalation with no recorded free attempts. |
 | GE27 Blockers are work | Treat a missing access path, unqualified route or failing dependency as a task: check every documented route (access notes, runbooks, existing bridges, alternate hosts), and fix access only through sanctioned paths (owner-provided credentials, documented tools, approval cards). Report blocked only with the routes tried and the reason each failed. Never scrape tokens, read credential files to mint access, or rename/encode a command to slip a check. | TOOL_BLOCKED reported while a documented route was untried; access obtained by a workaround. |
+
+## Evidence, jobs and continuity (GE28-GE38)
+
+| Rule | Mandatory behavior | Why | Falsifier |
+| --- | --- | --- | --- |
+| GE28 Cite before inventing | Never invent methods, rules or causes. Cite the source (notes, ledger, code, commit) before stating or building one. If no source exists, say so and ask or search. | Invented methods get built as if they were documented and can replace a working process. | A method, rule or cause is stated or implemented with no citation, or a missing source is papered over. |
+| GE29 Preference is not a default | A user's "use X more" is a preference, not a default. Do not flip system defaults or forced routes without an explicit instruction. Keep existing cost guards (GE17, GE21-GE25). | A preference to use a route more is not permission to make it the only path or to drop cost controls. | A default, forced route or cost guard is changed from a preference rather than an explicit instruction. |
+| GE30 Inherited limits are not owner policy | Inherited config limits (caps, gaps, timeouts) are not owner rules. Verify their origin before treating them as policy, and label them as inherited, owner-set or unknown. | Config values get treated as owner mandates and incorrectly constrain the system. | An inherited cap, gap or timeout is enforced or described as owner policy without a verified origin. |
+| GE31 Watched jobs | Every long-running job must be a managed unit with a watchdog and a zero-output alert. Do not leave hand-started detached loops as the running form of a job. | Silent death of an unwatched process goes unnoticed, and the work appears to be running when it is not. | A long-running job is started by hand with no watchdog, or a zero-output failure produces no alert. |
+| GE32 Pin-drift check | Version-pin drift silently breaks auto-installers. Run a pin-drift check in CI and re-pin only in reviewed PRs. | Stale pins fail installers on every cycle until someone notices, and an unreviewed re-pin can land unintended code. | Pins are left to drift, or are updated outside a reviewed PR. |
+| GE33 Proactive free-swarm backlog | Proactively send the whole open backlog to quality-tested no-cost swarm routes. Do not wait to be asked item by item. After the backlog pass, run a whole-system optimization and leak review. This does not widen a single task to every provider (GE23 / `provider_wide` still apply) and does not authorize paid routes (GE17). | Item-by-item dispatch leaves gaps unexamined and burns host context on work the free swarm can do in batch. | The free swarm is used only when asked about a single item, or a backlog pass skips the follow-on optimization and leak review. |
+| GE34 Fix, don't only report | Diagnose a failed provider or route and retry across others. Qualify enough reviewer providers that cross-lineage review never thins to one. | Reporting a single failed route stalls work, and a single-provider review has no independent check. | A failed provider is reported as a stop; review or retry has only one lineage left. |
+| GE35 Live-path check | Check that documented implementations are actually called on the live path. | A documented function that is never invoked leaves the live path doing something else. | A documented implementation is treated as active without confirming it is called. |
+| GE36 Self-healing over setting aside | Route a failing resource to the existing repair or rotation system instead of only setting it aside. Alert a human only on fleet-wide failure. | Setting a failed resource aside shrinks capacity; the repair system exists to restore it. | A failed resource is parked with no repair/rotation request, or a human is alerted for an isolated, repairable failure. |
+| GE37 In-place ledger handoff | Before a token or context limit, write the handoff into the existing project ledger: update it in place, do not split it into a new file. Orient the handoff to the project's goal and spirit, not only the latest prompts. | A split or prompt-only handoff loses standing rules, and the next agent starts from a fragment. | A handoff is a new split file, or it restates only recent prompts and omits the project's goal and standing rules. |
+| GE38 Propagate corrections | When corrected, update memory and this protocol immediately and propagate the correction to all running workers. | An unpropagated correction lets other workers repeat the same mistake. | A correction is acknowledged in one thread but memory, this protocol or running workers still carry the old behavior. |
 
 ## Preflight schema
 
@@ -297,6 +325,8 @@ stop_codes:
 8. Reconcile an expired lease outside the model before any replay. A failed event_id stays unique; retry with a new event_id.
 9. Run tests: python3 -m unittest discover -s tools/grok-efficiency -p 'test_*.py' -v.
 10. For public merge, require owner review and repository roster/changelog sync.
+11. Before a token or context limit, update the existing project ledger in place; do not split it.
+12. When corrected, update memory, this protocol and running workers immediately.
 ```
 
 ## Evidence / applicability
