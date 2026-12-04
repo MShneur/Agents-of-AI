@@ -96,6 +96,37 @@ Treat context as a budget, not storage.
   or a genuinely different capability improves the result.
 - Reconcile every return before it becomes project truth.
 
+### Stop optional work when it cannot change the outcome
+
+Before adding an optional source read, specialist, review round, or experiment,
+state the unresolved decision, what result would change it, and the cheapest
+authorized way to get that result. Apply this at the point of dispatch. Keep
+the decision and evidence in the existing work record when they matter for
+resumption.
+
+- Reuse evidence already gathered for the same target, revision, and decision
+  while its freshness and access still hold. A second summary of the same
+  source does not add an independent evidence axis.
+- Continue when a plausible result would change the route, implementation,
+  acceptance, or release disposition. Prefer direct evidence over another
+  opinion. Record a remaining uncertainty if no authorized check can resolve it.
+- If multiple authorized routes can settle the same decision, prefer the one
+  that reuses current context and returns the required evidence with fewer
+  steps. Use a separate verifier when independence is part of acceptance.
+- Close optional exploration once the current evidence supports the same next
+  action across the remaining plausible results. Return to the next authorized
+  build, acceptance, or handoff step. Reopen when the source, observed behavior,
+  scope, or gate materially changes.
+- Required safety, access, negative acceptance, independent verification, and
+  human release checks remain mandatory. An unavailable required verifier leaves
+  the dependent claim untested. Use [Stall Guard](../workflows/stall-guard.md)
+  for retries and [Evidence Assembly](../workflows/evidence-assembly.md) for
+  baseline and acceptance evidence.
+
+Relevant patterns: [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents),
+[Context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents),
+and [Your AI product needs evals](https://hamel.dev/blog/posts/evals/).
+
 ## 4. Dispatch Topology
 
 Prefer:
