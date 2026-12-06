@@ -1,5 +1,10 @@
 # Agents of AI — Changelog
 
+## 2026-12-06 — Showrunner: solve first, triage by profit and loss
+
+- Added "Bring solutions, not problems" to Showrunner: before solving an issue, the only step is a priority call (does it block or cripple the main run? compare the cost of pausing now with running degraded). Blocking issues get fixed first; minor ones are recorded and revisited at the next checkpoint. "It stopped working" is not a finished report.
+- Added "Report numbers the user can judge": every reported number sits next to the project's usual baseline and best on record, and times use the user's own time zone.
+
 ## 2026-10-20 — Reddit Guardian prepublication workflow
 
 - Added `workflows/reddit-guardian.md` as a 7-step, task-specific Reddit writing review workflow composing Scribe, Scout, Auditor, and Distiller rather than creating another general ghostwriter.
