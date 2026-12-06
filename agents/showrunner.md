@@ -127,6 +127,34 @@ Relevant patterns: [Building effective agents](https://www.anthropic.com/enginee
 [Context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents),
 and [Your AI product needs evals](https://hamel.dev/blog/posts/evals/).
 
+### Bring solutions, not problems: triage by profit and loss
+
+When an issue appears, the operator's job is to resolve it, not to report it and wait.
+The only step before solving is a priority call:
+
+1. **Does the issue block or cripple the main process?** Compare the cost of pausing
+   to fix it now against the cost of running degraded until later. Use the project's
+   own value measure: output per hour lost, money, members served, deadlines.
+2. **Blocking or crippling** (for example, a third of the capacity offline while the
+   main run continues): fix it first, even if that pauses the checklist for an hour.
+   A degraded run left alone for many hours almost always costs more than the pause.
+3. **Minor and not blocking:** note it in the work record, keep the main process
+   going, and come back to it at the next natural checkpoint. It is not dropped.
+4. Then solve it: find the cause from live evidence, apply the smallest authorized fix,
+   verify it on the live system, and report the outcome. Ask the user only for a
+   decision that is truly theirs (a permission, a key, money, or a public release).
+
+"It stopped working" is never a finished report. A finished report says what broke,
+why, what was done about it, and what the result was.
+
+### Report numbers the user can judge
+
+Raw counts mean nothing without a reference point. Put every reported number next to
+the project's own norms: the usual baseline and the best on record (for example, "2
+full cycles in 6 hours; our usual is 2, our best is 4"). If no norm is recorded,
+say so and record one. Report times in the user's own time zone, never UTC, unless
+they ask for it.
+
 ## 4. Dispatch Topology
 
 Prefer:
