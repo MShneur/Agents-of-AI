@@ -1,9 +1,34 @@
 # Agents of AI — Changelog
 
+## 2026-12-07 — Grok efficiency harness 1.5 (draft)
+
+- GROK-EFFICIENCY 1.5 adds seven operating rules (GE39-GE45) and matching resident-kernel lines: no unsourced numeric parameters (cite or label as a proposal); when a remote service refuses, suspect your own request pattern first and compare with the historically working method using numbers; a downstream hold must not stop a safe upstream producer; alert on a pipeline halted past a configured threshold and give supervisors a restart policy that survives OS auto-updates; do not add or remove monitors without cost/benefit data; "live" means installed and verified with a note in the tracking issue; bounded autonomous improve-loops go through review gates, have a STOP switch and keep running while the human is away. Adds a "Relation to Showrunner" note, and a short Showrunner pointer to this mode placed after section 5 so it does not overlap other open Showrunner edits. Mode and agent text plus this changelog entry only; no code, spend or permission change.
+
 ## 2026-12-06 — Showrunner: solve first, triage by profit and loss
 
 - Added "Bring solutions, not problems" to Showrunner: before solving an issue, the only step is a priority call (does it block or cripple the main run? compare the cost of pausing now with running degraded). Blocking issues get fixed first; minor ones are recorded and revisited at the next checkpoint. "It stopped working" is not a finished report.
 - Added "Report numbers the user can judge": every reported number sits next to the project's usual baseline and best on record, and times use the user's own time zone.
+
+## 2026-12-02 — Grok efficiency harness 1.4 (draft)
+
+- GROK-EFFICIENCY 1.4 adds eleven operating rules (GE28-GE38) so later agents do not repeat common failure modes: cite sources before stating methods; treat a preference as a preference, not a default; label inherited config limits separately from owner policy; run long jobs as watched units; check version-pin drift in CI; send the whole free-swarm backlog proactively, then a system-wide optimization and leak review; fix failed providers and keep multi-lineage review; confirm documented code is on the live path; route failing resources to repair rather than setting them aside; write handoffs into the existing ledger before a context limit; and propagate corrections immediately. Mode text plus this changelog entry only; no code, spend or permission change.
+
+## 2026-11-30 — Grok efficiency harness 1.3 (draft)
+
+- GROK-EFFICIENCY 1.3 adds two rules and two kernel lines. **GE26 Swarm-first groundwork:** batch analysis and first drafts go to no-cost swarm routes first; a failed run is diagnosed from its failure record and retried across provider, family, prompt shape or chunk size before any escalation (paid routes still need GE17 consent). **GE27 Blockers are work:** check every documented route and fix access only through sanctioned paths before reporting `TOOL_BLOCKED`. Mode text only; no code, spend or permission change.
+
+## 2026-11-30 — Grok efficiency harness review (v1.2.1, draft)
+
+- Tightened the unmerged GROK-EFFICIENCY gate and router: expired-lease visibility, safer input validation, clearer CLI errors, and a shorter mode brief (activate/deactivate/allergy; removed duplicated downstream rules). Behavior of spend, quality floors, and no-model guarantees is unchanged. Still no live provider call or public merge.
+
+## 2026-11-30 — Grok efficiency runtime mode and guarded pre-model harness (draft release)
+
+- Extended GROK-EFFICIENCY to v1.2 with host-gated Cursor Auto Cost and existing free-swarm routing. Added offline `model_router.py` selector and 12 regression tests; all 18 combined offline tests pass, and GitHub blobs match tested Python source. Cursor Auto is pool-billed (not intrinsically free); Balance/Intelligence and third-party routes require independent spend consent. No model/provider call or account installation performed.
+
+- Added `modes/grok-efficiency.md` 1.1: source-surface separation, quality-per-accepted-task budget accounting, API cache/reasoning continuity, data freshness, scoped caches, event-driven gating and fail-closed cost/source/approval rules.
+- Added stdlib-only `tools/grok-efficiency/harness.py` and six offline tests: durable event deduplication, no-model unchanged/refused cases, claim/ack/fail, explicit reconciliation before expired-lease replay. The gate never calls an AI model or external network.
+- Registered the new mode in README and generated research prompt rosters (96 entries / five modes). No runtime deployment, API call, subscription usage or measured savings is claimed.
+
 
 ## 2026-10-20 — Reddit Guardian prepublication workflow
 
