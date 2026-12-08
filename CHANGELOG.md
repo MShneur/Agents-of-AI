@@ -1,5 +1,9 @@
 # Agents of AI — Changelog
 
+## 2026-12-02 — Grok efficiency harness 1.4 (draft)
+
+- GROK-EFFICIENCY 1.4 adds eleven operating rules (GE28-GE38) so later agents do not repeat common failure modes: cite sources before stating methods; treat a preference as a preference, not a default; label inherited config limits separately from owner policy; run long jobs as watched units; check version-pin drift in CI; send the whole free-swarm backlog proactively, then a system-wide optimization and leak review; fix failed providers and keep multi-lineage review; confirm documented code is on the live path; route failing resources to repair rather than setting them aside; write handoffs into the existing ledger before a context limit; and propagate corrections immediately. Mode text plus this changelog entry only; no code, spend or permission change.
+
 ## 2026-11-30 — Grok efficiency harness 1.3 (draft)
 
 - GROK-EFFICIENCY 1.3 adds two rules and two kernel lines. **GE26 Swarm-first groundwork:** batch analysis and first drafts go to no-cost swarm routes first; a failed run is diagnosed from its failure record and retried across provider, family, prompt shape or chunk size before any escalation (paid routes still need GE17 consent). **GE27 Blockers are work:** check every documented route and fix access only through sanctioned paths before reporting `TOOL_BLOCKED`. Mode text only; no code, spend or permission change.
