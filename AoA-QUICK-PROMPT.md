@@ -44,8 +44,8 @@ alt-ssembly, build-chain, cleanerz, deep-dig, easy-handoff, evidence-assembly, i
 ### Techniques (18)
 activation-receipt, adjacent-breakage-check, assumption-surface, conflict-extraction, controlled-vocabulary, counterfactual, error-decorrelation, failure-premortem, judge-rubric, objection-loop, observation-masking, rarv-cycle, retrieval-precision-gate, single-dispatch-operator, skill-provenance, steelman, symbol-trace, wheel-check
 
-### Modes (4)
-draft, forge, inspect, probe
+### Modes (5)
+draft, forge, grok-efficiency, inspect, probe
 
 ### Teams (6)
 buildhouse, counsel, frontline, pressroom, the-lab, warroom
