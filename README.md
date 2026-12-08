@@ -4,7 +4,7 @@
 
 > You don't need a new framework. You need the right cast.
 
-**Current public snapshot:** `2026.11.30` · **96 composable entries** across seven layers · actively maintained supporting tools/API shelf.
+**Current public snapshot:** `2026.11.30` · **97 composable entries** across seven layers · actively maintained supporting tools/API shelf.
 See [`VERSIONING.md`](VERSIONING.md) for snapshot rules and [`CHANGELOG.md`](CHANGELOG.md) for material changes.
 
 ---
@@ -216,7 +216,7 @@ Departments, not soloists: multiple specialized seats with an interaction protoc
 - **Frontline** — Operations: platform, incident command, process flow, affected human.
 - **Counsel** — Legal & risk: IRAC analysis, hostile reading, obligations, defensible drafting.
 
-### Failures (6)
+### Failures (7)
 Named failure modes, not advice. Each entry identifies one way work goes wrong, the signal that reveals it, and the fix that closes it.
 - **Silent Completion** — a step failed or returned nothing, the run continued, and the report is confident with no artifact behind it.
 - **Cycle Lock** — the same operation repeats with near-identical inputs and no progress while cost accrues.
@@ -224,6 +224,7 @@ Named failure modes, not advice. Each entry identifies one way work goes wrong, 
 - **Constraint Decay** — a rule stated at intake quietly stops being applied and nothing announces its departure.
 - **Orthogonal Edit** — work touched what it was never asked to touch and buried the sanctioned change in an unreviewable diff.
 - **Authority Laundering** — a suggestion re-enters the record as a decision because compression dropped the speaker and modality.
+- **Research Intake Orphaned** — research is collected and reported as discovery, but no accountable owner integrates it into an existing capability or records a rejection.
 
 ## Tools, APIs & Setup Walkthroughs
 

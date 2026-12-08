@@ -157,8 +157,8 @@ draft, forge, grok-efficiency, inspect, probe
 ### Teams (6)
 buildhouse, counsel, frontline, pressroom, the-lab, warroom
 
-### Failures (6)
-authority-laundering, constraint-decay, cycle-lock, orthogonal-edit, premature-convergence, silent-completion
+### Failures (7)
+authority-laundering, constraint-decay, cycle-lock, orthogonal-edit, premature-convergence, research-intake-orphaned, silent-completion
 
 <!-- AUTOGEN:ROSTER:END -->
 

@@ -16,8 +16,8 @@ Live composable roster at this snapshot:
 | Techniques | 18 |
 | Modes | 5 |
 | Teams | 6 |
-| Failures | 6 |
-| **Total** | **96** |
+| Failures | 7 |
+| **Total** | **97** |
 
 Supporting tools, software recommendations, APIs, and walkthroughs are **not an eighth composable layer** and are versioned separately.
 
