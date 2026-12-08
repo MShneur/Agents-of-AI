@@ -1,6 +1,6 @@
 # Agents of AI — Tools
 
-**Last public review:** 2026-10-20  
+**Last public review:** 2026-11-30  
 **Status:** actively maintained supporting layer
 
 This folder is the public tools shelf for Agents of AI: software recommendations, APIs, free/student capability notes, setup walkthroughs, and reusable infrastructure patterns that help AI workflows actually run.
@@ -11,6 +11,7 @@ It is **not an eighth AoA composable layer**. Personas, agents, workflows, techn
 
 | Resource | Use it for |
 |---|---|
+| [`grok-efficiency/`](grok-efficiency/README.md) | Offline event gate and integration guidance for the GROK-EFFICIENCY runtime mode; no paid calls or additional scheduler. |
 | [`software-recommendations.md`](software-recommendations.md) | Curated software choices by job: automation, research, hosting, mobile admin, testing, secrets, AI, and more |
 | [`api-catalog.md`](api-catalog.md) | Public API/protocol stack: ARD, Agent Skills, MCP, A2A, AG-UI/A2UI, webhooks, event streams and integrations |
 | [`free-tool-ledger.md`](free-tool-ledger.md) | Publicly verified free/student quotas, limits, and caveats |
