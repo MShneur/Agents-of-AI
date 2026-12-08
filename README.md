@@ -4,7 +4,7 @@
 
 > You don't need a new framework. You need the right cast.
 
-**Current public snapshot:** `2026.10.20` · **95 composable entries** across seven layers · actively maintained supporting tools/API shelf.
+**Current public snapshot:** `2026.11.30` · **96 composable entries** across seven layers · actively maintained supporting tools/API shelf.
 See [`VERSIONING.md`](VERSIONING.md) for snapshot rules and [`CHANGELOG.md`](CHANGELOG.md) for material changes.
 
 ---
@@ -200,7 +200,8 @@ Agents-of-AI/
 - **Symbol Trace** — Represent state, transitions, and dependencies in compact notation before prose.
 - **Controlled Vocabulary** — One approved word per concept, one instruction per sentence, enforced mechanically.
 
-### Modes (4)
+### Modes (5)
+- **Grok Efficiency** — Quality-preserving Grok runtime stance; event deduplication, cache locality, bounded model/tool work, usage-per-accepted-task measurement. See [offline gate](tools/grok-efficiency/README.md).
 - **Inspect** — Review stance. Read-only, findings first, severity-ranked.
 - **Forge** — Implementation stance. Execute an approved plan in small verified increments.
 - **Probe** — Research stance. Uncertainty-first, contradictions preserved, breadth before depth.

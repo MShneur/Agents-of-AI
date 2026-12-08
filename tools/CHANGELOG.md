@@ -1,3 +1,16 @@
+## 2026-11-30 — Grok efficiency harness optimizations (v1.2.1)
+
+- Event gate now surfaces expired leases before claiming other subjects, rejects string `allow_sources`, returns consistent `model_invocations: 0`, and prints a short CLI error message without hiding `connect()` failures.
+- Model router validates list-typed capability fields (no silent string membership), documents low/medium vs high quality ranking, and includes the CLI error text. Added regressions for these cases. Offline tests remain stdlib-only.
+
+## 2026-11-30 — Grok downstream model router v1.2 (draft)
+
+- Added zero-inference, stdlib-only `model_router.py` and 12 offline tests: verified free-swarm preference, quality floors, downstream Cursor Auto Cost fallback only where exposed, anti-prepaid and unknown-billing holds, permission/egress gates, hard included-credit caps, deterministic code route and no duplicate swarm. Existing dispatch/credential/quota owner remains the host. No paid API/cursor request made.
+
+## 2026-11-30 — Grok event-gate harness (offline candidate)
+
+- Added `tools/grok-efficiency/` with stdlib-only pre-model event deduplication/leases/ack, explicit recovery after uncertain completion, six local unit tests and public-safe integration requirements. Bound to `modes/grok-efficiency.md` (mode, not another governor or scheduler). No live Grok/paid API run claimed.
+
 ## 2026-10-13 — Agent protocol stack refresh
 
 - Added Agentic Resource Discovery (ARD), Agent Skills, MCP, A2A, AG-UI and A2UI to the public API/protocol catalog.
