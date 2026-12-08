@@ -168,6 +168,11 @@ Use the correct layer:
 Never invent one of these as an AoA persona/workflow merely because the runtime
 supports it.
 
+When work runs on a Grok host and the goal includes usage per accepted task, compose
+the [GROK-EFFICIENCY](../modes/grok-efficiency.md) mode for cost, routing and
+continuity rules. Showrunner stays the accountable operator; that mode does not lift
+the stop-optional-work rule or the human gates in section 8.
+
 ## 6. Hooks and Event-Driven Work
 
 A hook is a trigger, not another agent.

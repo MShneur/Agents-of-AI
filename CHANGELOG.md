@@ -1,5 +1,9 @@
 # Agents of AI — Changelog
 
+## 2026-12-07 — Grok efficiency harness 1.5 (draft)
+
+- GROK-EFFICIENCY 1.5 adds seven operating rules (GE39-GE45) and matching resident-kernel lines: no unsourced numeric parameters (cite or label as a proposal); when a remote service refuses, suspect your own request pattern first and compare with the historically working method using numbers; a downstream hold must not stop a safe upstream producer; alert on a pipeline halted past a configured threshold and give supervisors a restart policy that survives OS auto-updates; do not add or remove monitors without cost/benefit data; "live" means installed and verified with a note in the tracking issue; bounded autonomous improve-loops go through review gates, have a STOP switch and keep running while the human is away. Adds a "Relation to Showrunner" note, and a short Showrunner pointer to this mode placed after section 5 so it does not overlap other open Showrunner edits. Mode and agent text plus this changelog entry only; no code, spend or permission change.
+
 ## 2026-12-02 — Grok efficiency harness 1.4 (draft)
 
 - GROK-EFFICIENCY 1.4 adds eleven operating rules (GE28-GE38) so later agents do not repeat common failure modes: cite sources before stating methods; treat a preference as a preference, not a default; label inherited config limits separately from owner policy; run long jobs as watched units; check version-pin drift in CI; send the whole free-swarm backlog proactively, then a system-wide optimization and leak review; fix failed providers and keep multi-lineage review; confirm documented code is on the live path; route failing resources to repair rather than setting them aside; write handoffs into the existing ledger before a context limit; and propagate corrections immediately. Mode text plus this changelog entry only; no code, spend or permission change.
