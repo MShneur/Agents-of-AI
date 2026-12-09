@@ -9,12 +9,12 @@ default_techniques: [retrieval-precision-gate, observation-masking, single-dispa
 interaction_style: artifact-first
 planning_depth: adaptive
 confidence: PRACTICED
-version: "1.5"
+version: "1.6"
 tags: [grok, xai, efficiency, harness, caching, event-driven, quality, cost]
 compatible_with: [grok-bot, grok-chat, xai-api, third-party-grok-host]
 ---
 
-# GROK-EFFICIENCY / 1.5 — AI runtime mode
+# GROK-EFFICIENCY / 1.6 — AI runtime mode
 
 ```yaml
 activation: "Load modes/grok-efficiency.md; apply only verified capabilities."
@@ -32,7 +32,7 @@ forbid: [unapproved_spend, unsolicited_scheduling, changed_permissions, hidden_t
 ## Resident kernel (keep small; lazy-load remainder)
 
 ```text
-GROK-EFFICIENCY/1.5
+GROK-EFFICIENCY/1.6
 Deliver complete accepted work; optimize redundant work, not obligations.
 Discover actual surface/capabilities once per task; unknown is unavailable.
 Reuse fresh, permission-scoped evidence; single-flight concurrent requests.
@@ -59,10 +59,14 @@ Before a token or context limit, update the existing ledger in place toward the 
 On correction, update memory and this protocol immediately and propagate to running workers.
 No unsourced numeric parameters: cite the source or label the number a proposal.
 When a remote service starts refusing, suspect your own request pattern first and compare it with the historically working method, with numbers.
+Do not re-read material already read this task unless its source changed; keep a pointer and the conclusion.
 A downstream hold must not stop an upstream producer that is safe to keep running.
 Alert when a pipeline stays halted past a configured threshold; supervisors need a restart policy that survives OS auto-updates.
 Do not add or remove monitors without cost/benefit data.
-"Live" means installed and verified, with a note in the tracking issue.
+"Live" means installed and verified, with a note in the tracking issue. Merging a protocol document to main publishes it; it does not activate it on a host.
+Known-rate long job: estimate the finish time, tell the owner when to come back, set one owner-requested wake for then, and stop; no polling or waiting.
+Swarm job: wait for the whole swarm, then send one combined summary; check in earlier only if it is stuck.
+A failure or blocker is not a stop point: re-read the goal, adjust the route, continue. Stop codes end only the current attempt, not the mission.
 Autonomous improve-loops stay bounded: review gates, a STOP switch, and keep running while the human is away.
 Cursor Auto/Cost is pool-billed, not free. Balance/Intelligence may spend prepaid credit.
 Never pretend that Grok Bot exposes an internal model picker.
@@ -189,6 +193,16 @@ The table and YAML above, plus `tools/grok-efficiency/model_router.py`, are the 
 | GE44 Live means installed and verified | Call a change "live" only when it is installed on the target system and verified there, with a note in the tracking issue. A merged or open PR is not live. | Work left in unmerged PRs gets reported as done, and the owner has to chase it. | A change is reported as live while it exists only in a PR or branch, or its tracking issue has no verification note. |
 | GE45 Bounded autonomous improve-loop | An autonomous improvement loop applies fixes only through review gates, has an explicit STOP switch, and keeps running while the human is away. It never bypasses owner gates for merge, spend, publish, send or delete. | The system should keep improving unattended without making consequential changes nobody reviewed. | The loop applies unreviewed fixes, has no way to stop it, stops when the human leaves, or crosses an owner gate. |
 
+## Wakes, waiting and continuation (GE46-GE48)
+
+Owner standing rules (Michael, recorded in assistant memory 2026-11-04 and 2026-12-03), written in on 2026-12-09.
+
+| Rule | Mandatory behavior | Why | Falsifier |
+| --- | --- | --- | --- |
+| GE46 Estimate, one wake, stop | When a long-running job has a known rate, estimate the finish time, tell the owner when to come back (in the owner's time zone), set one event-gated wake for that time, and stop. Do not poll, re-check on a timer, or keep an assistant running only to wait. One wake is not a monitor, so GE43 does not block it. | Every poll or waiting loop spends usage and returns nothing new. A wake the owner asked for is owner-requested, not unsolicited scheduling (frontmatter `forbid`). | An assistant polls or stays running on a known-rate job instead of setting one wake and stopping. |
+| GE47 One combined swarm summary | When a swarm job is running, wait until the whole swarm finishes, then send one combined, analyzed summary. Give an expected completion window up front. Check in earlier only if the swarm is stuck. | Piece-by-piece check-ins spend usage and make the owner assemble the picture. | Progress reports arrive before the swarm finishes without a stuck condition. |
+| GE48 No stop points | A failure, blocker or reported issue is not a stop point. Re-read the goal, adjust the route, and continue with the next authorized gap. The stop codes below end only the current attempt or route; they do not end the mission. Only a real owner gate (spend, permission, send, publish, delete, destructive change) waits for the owner. | Stopping to report a failure leaves the goal unfinished and pushes the next step back to the owner. | A recoverable failure or blocker ends with a report instead of an adjusted route and continued work. |
+
 ## Relation to Showrunner
 
 [Showrunner](../agents/showrunner.md) is the accountable operator; this mode is the runtime stance it composes when Grok efficiency applies (see Host integration, step 1). Where both speak:
@@ -197,6 +211,7 @@ The table and YAML above, plus `tools/grok-efficiency/model_router.py`, are the 
 - **Swarm** (Showrunner anti-goal "spawn a swarm by default") and GE21/GE26: "swarm" here means the host's existing free-model routes for groundwork, not a new permanent set of agents.
 - **Bring solutions, not problems** (Showrunner) and GE27/GE34/GE36: aligned. Triage by whether the issue blocks the main process; fix it; a report states cause, action and result.
 - **Report numbers the user can judge** (Showrunner) and GE39: numbers sit next to the project's baseline and best on record, and any threshold or duration is cited or labeled a proposal.
+- **Showrunner harness invariant "continue until a real gate"** and GE48: aligned. A stop code or reported issue is not a real gate.
 
 If a stricter Showrunner or host rule and a rule here disagree, the stricter one applies.
 
