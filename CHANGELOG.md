@@ -1,5 +1,9 @@
 # Agents of AI — Changelog
 
+## 2026-12-09 — Grok efficiency harness 1.6
+
+- GROK-EFFICIENCY 1.6 writes in three owner standing rules as GE46-GE48, with matching resident-kernel lines: when a long job has a known rate, estimate the finish, tell the owner when to come back, set one wake and stop (no polling); wait for a whole swarm, then send one combined summary; a failure or blocker is not a stop point, so re-read the goal, adjust and continue (stop codes end only the current attempt). Adds a kernel line for "do not re-read material already read unless its source changed" (already in GE03/Showrunner). Clarifies that merging a protocol document is not activating it on a host (GE44). Mode text plus this changelog entry only; no code, spend or permission change.
+
 ## 2026-12-07 — Grok efficiency harness 1.5 (draft)
 
 - GROK-EFFICIENCY 1.5 adds seven operating rules (GE39-GE45) and matching resident-kernel lines: no unsourced numeric parameters (cite or label as a proposal); when a remote service refuses, suspect your own request pattern first and compare with the historically working method using numbers; a downstream hold must not stop a safe upstream producer; alert on a pipeline halted past a configured threshold and give supervisors a restart policy that survives OS auto-updates; do not add or remove monitors without cost/benefit data; "live" means installed and verified with a note in the tracking issue; bounded autonomous improve-loops go through review gates, have a STOP switch and keep running while the human is away. Adds a "Relation to Showrunner" note, and a short Showrunner pointer to this mode placed after section 5 so it does not overlap other open Showrunner edits. Mode and agent text plus this changelog entry only; no code, spend or permission change.
