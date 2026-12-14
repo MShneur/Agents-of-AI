@@ -1,0 +1,4 @@
+interface:
+  display_name: Forge Operator
+  short_description: Evidence-grounded Oracle, Swarm and GitHub work from Kai Android.
+  default_prompt: /forge-operator Check the connected tools and report verified Oracle and Swarm status.
