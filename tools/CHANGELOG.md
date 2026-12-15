@@ -1,3 +1,7 @@
+## 2026-12-15 — Assimilation receipt check
+
+- Added a local JSON checker that requires one complete receipt row per independently reviewed change ID. It rejects duplicate, missing, and unexpected entries before recording adoption.
+
 ## 2026-11-30 — Grok efficiency harness optimizations (v1.2.1)
 
 - Event gate now surfaces expired leases before claiming other subjects, rejects string `allow_sources`, returns consistent `model_invocations: 0`, and prints a short CLI error message without hiding `connect()` failures.

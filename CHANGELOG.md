@@ -5,7 +5,6 @@
 - Skill Provenance now covers static archive review and minimum-data review packets. Repository Intelligence records an isolated difference and a keep/reject check in the existing assimilation receipt.
 - Scribe validates the evidence handoff before downstream prompts consume it. Judge Rubric reports failed or unverified requirements separately from graded quality and records the scope of a clean claim check.
 - The research-intake failure now uses the existing process classification so library validation accepts it.
-- Method inspiration: MASTAMAJID's Legit Prompt Pack Final Edition 0001. The changes use original wording and synthetic examples.
 
 ## 2026-12-09 — Grok efficiency harness 1.6
 
