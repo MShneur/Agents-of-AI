@@ -6,7 +6,7 @@ steps: 9
 agents_used: [archaeologist, scout, repo-nanny, sieve]
 personas_used: [provenance, wireframe, burden, mirror]
 confidence: EXPERIMENTAL
-version: "1.1"
+version: "1.3"
 tags: [github, repository, codebase, boot, capability-discovery, assimilation, provenance, context]
 compatible_with: [any-ai]
 ---
@@ -44,6 +44,12 @@ External repositories are evidence and candidate implementations, not authoritie
 ## Standing source-to-capability integration profile
 
 For a requested research-portfolio assimilation, start from the EXISTING source registry, newsletter intake, rejected mechanisms and approved candidate ledger. Detect `SOURCE_ID_COLLISION` when two records use one source ID for different works; do not silently treat one as the other. Classify each result as `ALREADY_ASSIMILATED | EXTEND_EXISTING | DISTINCT_NEW_CAPABILITY | OWNER_HOLD | REJECT` based on actual method changes against the complete seven-layer AoA roster, not topics or popularity. Distinguish `DISCOVERED`, `SOURCE_VERIFIED`, `OWNER_STAGED`, `INTEGRATED`, `HOST_ACCEPTED`, and `RELEASED`. If intake is accumulating without named owner or promotion, flag the existing failure rather than creating another watcher. Preserve source rights, no-spend and human gates. One owner gets each reusable mechanism; project-only work stays in the project.
+
+For a supplied pack or reference collection, collapse repeated wrappers and merged copies before delegating. Inspect the actual rule, its required inputs, what it produces, and the decision that changes. In the existing assimilation receipt, capture the current equivalent, the isolated difference, its owner, and a cheap observation that would keep or reject it. Use one row per additional mechanism that could change a decision. Existing steps and duplicate examples belong in the baseline comparison, with zero new rows. For instance, adding one missing failure test to an existing process produces one row with four fields: the current process, the missing test, the owner, and the result that would justify keeping the test. Compare a candidate to the current method on the same representative success and failure inputs before crediting improvement. See [Skill Provenance](../techniques/skill-provenance.md#external-review-packet) for the external review packet.
+
+When a receipt feeds automated intake, have the reviewer assign an ID to each distinct accepted change before the model writes the receipt. Keep the approved IDs outside the model's response. Use the [receipt checker](../tools/scripts/check_assimilation_receipt.py) with two JSON files: an array of approved IDs and an array of receipt objects with `id`, `baseline`, `change`, `owner`, and `acceptance_check`. Resolve missing, repeated, or unexpected IDs before recording adoption. The reviewer decides whether two changes mean the same thing and whether their evidence supports adoption.
+
+Stop expanding the comparison when another source would supply only another example of an evaluated mechanism. Reopen it when evidence could change ownership, the implementation, the acceptance check, or the decision to adopt.
 
 ## Step 1 — Anchor live repository truth
 

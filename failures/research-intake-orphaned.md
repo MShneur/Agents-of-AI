@@ -1,7 +1,7 @@
 ---
 id: research-intake-orphaned
 type: failure
-failure_class: research-to-execution
+failure_class: process
 domain: discovery, capability evolution, project continuity
 purpose: Detect when a research pipeline collects interesting external work but no accountable owner integrates improvements or records a falsifiable rejection.
 confidence: PRACTICED
