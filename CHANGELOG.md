@@ -1,5 +1,12 @@
 # Agents of AI — Changelog
 
+## 2026-12-15 — External mechanism intake and prompt handoffs
+
+- Skill Provenance now covers static archive review and minimum-data review packets. Repository Intelligence records an isolated difference and a keep/reject check in the existing assimilation receipt.
+- Scribe validates the evidence handoff before downstream prompts consume it. Judge Rubric reports failed or unverified requirements separately from graded quality and records the scope of a clean claim check.
+- The research-intake failure now uses the existing process classification so library validation accepts it.
+- Method inspiration: MASTAMAJID's Legit Prompt Pack Final Edition 0001. The changes use original wording and synthetic examples.
+
 ## 2026-12-09 — Grok efficiency harness 1.6
 
 - GROK-EFFICIENCY 1.6 writes in three owner standing rules as GE46-GE48, with matching resident-kernel lines: when a long job has a known rate, estimate the finish, tell the owner when to come back, set one wake and stop (no polling); wait for a whole swarm, then send one combined summary; a failure or blocker is not a stop point, so re-read the goal, adjust and continue (stop codes end only the current attempt). Adds a kernel line for "do not re-read material already read unless its source changed" (already in GE03/Showrunner). Clarifies that merging a protocol document is not activating it on a host (GE44). Mode text plus this changelog entry only; no code, spend or permission change.
