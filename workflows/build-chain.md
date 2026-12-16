@@ -6,7 +6,7 @@ steps: 7
 agents_used: [tracker, stresstest, locksmith]
 personas_used: [mirror, wireframe]
 confidence: PRACTICED
-version: "1.1"
+version: "1.2"
 tags: [development, coding, agentic, PRD, TDD, code-review, workflow, continuity, anti-drift]
 compatible_with: [any-ai]
 source: Synthesized from obra/superpowers (85k stars), murataslan1/cursor-ai-tips, DVC2/cursor-agent-configs, PatrickJS/awesome-cursorrules (40k stars); v1.1 adds live-state reconciliation from repeated multi-session agent drift failures.
@@ -148,6 +148,8 @@ Human reviews the diff before merge.
 4. Is the code readable by a human who didn't write it?
 5. Did any parallel framework/component/state file get created where an existing canonical owner could have been extended?
 6. Merge and clean up the checkpoint commit if desired
+
+For GitHub main delivery, record the PR and verify the merge SHA is on freshly resolved main using the [delivery checker](../tools/continuity-kernel/README.md#github-delivery-evidence) or equivalent GitHub connector evidence. Verify runtime installation separately when the task requires it.
 
 **Done when:** code is merged, tests pass on main, checkpoint cleaned up.
 

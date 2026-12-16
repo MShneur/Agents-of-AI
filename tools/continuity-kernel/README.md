@@ -31,6 +31,10 @@ When an owner corrects task state, append one provenance-linked correction to th
 
 The JSON Schema documents the wire shape; the stdlib validator adds cross-record target and evidence consistency checks. No Python host? Transfer the same typed record and enforce the gates manually; do not claim the executable checker ran.
 
+## GitHub delivery evidence
+
+Run `python3 tools/continuity-kernel/verify_delivery.py OWNER/REPO PR_NUMBER` using an authenticated GitHub CLI. The check reports the PR, merge SHA and observed main SHA when the merge commit is on current main. A GitHub connector can verify the same fields and ancestry directly. Deployment claims require separate running-target evidence.
+
 ## Non-duplication and provenance
 
 This extends Easy Handoff and Backstitch, instead of creating a new workflow or autonomous memory authority. The record is consumed only after current authority and ownership are rechecked. No automatic state promotion or deployment is authorized.
