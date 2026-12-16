@@ -1,3 +1,7 @@
+## 2026-12-15 — GitHub delivery verification
+
+- Added a read-only continuity checker for PR merge ancestry on current main.
+
 ## 2026-12-15 — Assimilation receipt check
 
 - Added a local JSON checker that requires one complete receipt row per independently reviewed change ID. It rejects duplicate, missing, and unexpected entries before recording adoption.
