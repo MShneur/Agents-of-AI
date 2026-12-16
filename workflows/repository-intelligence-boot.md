@@ -6,7 +6,7 @@ steps: 9
 agents_used: [archaeologist, scout, repo-nanny, sieve]
 personas_used: [provenance, wireframe, burden, mirror]
 confidence: EXPERIMENTAL
-version: "1.3"
+version: "1.4"
 tags: [github, repository, codebase, boot, capability-discovery, assimilation, provenance, context]
 compatible_with: [any-ai]
 ---
@@ -113,6 +113,12 @@ When exact definitions, references, call relationships, or concept-level search 
 - call-graph tracing.
 
 Retrieve the smallest exact context that resolves the question.
+
+### Reusing evidence across revisions
+
+When a source claim depends on a library API, resolve the version used by the target from its lockfile or installed metadata. Record the documentation version and source beside the claim. If the versions disagree or the documentation version is unknown, leave that claim unverified and retrieve a matching source or run a focused check against the target.
+
+For a reused symbol, graph, or context slice, keep the repository revision and source paths that support the claim. When the revision, local edits, or allowed path set changes, check the touched paths before reuse. Refresh the affected paths and any dependent claims. If the dependency boundary cannot be established, use a fresh scoped read. Existing pack exclusions still apply. For repairs, compare the same reproducible failure before and after the change.
 
 ### Lane D — persistent context graph
 
