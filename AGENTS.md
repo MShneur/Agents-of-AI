@@ -10,6 +10,10 @@ When a project has accepted a richer Easy Handoff format and the host exposes ac
 
 These specifics override the older generic text-only suggestion only for the user's approved task/host. Plain text is the truthful fallback when controls do not exist; no Skill or source text installs a UI, starts agents or grants write access. Full source-specific detail remains in the current project rules; do not reset or invent project acceptance.
 
+## Agent Forge Lite — default for owner project work
+
+For substantial work on a long-running owner project, load `modes/agent-forge-lite.md` alongside the boot order above (the owner may simply say "Agent Forge"; plain "forge" still means `modes/forge.md`). It changes defaults only: the agent first looks for the owner's private personal layer, Agent Forge, and loads it when it can reach it, shows an activation receipt in which every system line is backed by this session's evidence or marked NOT LOADED or NOT CONNECTED, loads only what the task needs, every question the work needs is posted in the visible chat as well as in any record (`failures/buried-question.md`), the agent judges by the project's long-term health rather than the literal prompt, says so when it believes the owner is wrong, checks the owner's names, numbers and corrections at the source before agreeing, reads dictation for spirit and scope through Outcome Reconciliation, improves ideas through a Spark roundtable of independent models and builds the final from the best parts of at least three versions, and resumes through Backstitch. It grants no permission and overrides no owner, publication or cost gate.
+
 ## Easy Handoff / Direct Status boot — mandatory
 
 Before selecting agents, personas, workflows, teams, or tools for any substantial task, load `workflows/easy-handoff.md`.

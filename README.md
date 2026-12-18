@@ -4,7 +4,7 @@
 
 > You don't need a new framework. You need the right cast.
 
-**Current public snapshot:** `2026.11.30` · **97 composable entries** across seven layers · actively maintained supporting tools/API shelf.
+**Current public snapshot:** `2026.12.18` · **99 composable entries** across seven layers · actively maintained supporting tools/API shelf.
 See [`VERSIONING.md`](VERSIONING.md) for snapshot rules and [`CHANGELOG.md`](CHANGELOG.md) for material changes.
 
 ---
@@ -200,7 +200,8 @@ Agents-of-AI/
 - **Symbol Trace** — Represent state, transitions, and dependencies in compact notation before prose.
 - **Controlled Vocabulary** — One approved word per concept, one instruction per sentence, enforced mechanically.
 
-### Modes (5)
+### Modes (6)
+- **Agent Forge Lite** — Shared harness every agent loads on a long-running project (say "Agent Forge"): looks for the owner's private Agent Forge layer and hands over to it, an evidence-backed activation receipt, every question reaches the chat, judge by the project's long-term health, push back when the owner is wrong, verify before agreeing, build from the best parts of several versions through a Spark roundtable, load only what the task needs.
 - **Grok Efficiency** — Quality-preserving Grok runtime stance; event deduplication, cache locality, bounded model/tool work, usage-per-accepted-task measurement. See [offline gate](tools/grok-efficiency/README.md).
 - **Inspect** — Review stance. Read-only, findings first, severity-ranked.
 - **Forge** — Implementation stance. Execute an approved plan in small verified increments.
@@ -216,7 +217,7 @@ Departments, not soloists: multiple specialized seats with an interaction protoc
 - **Frontline** — Operations: platform, incident command, process flow, affected human.
 - **Counsel** — Legal & risk: IRAC analysis, hostile reading, obligations, defensible drafting.
 
-### Failures (7)
+### Failures (8)
 Named failure modes, not advice. Each entry identifies one way work goes wrong, the signal that reveals it, and the fix that closes it.
 - **Silent Completion** — a step failed or returned nothing, the run continued, and the report is confident with no artifact behind it.
 - **Cycle Lock** — the same operation repeats with near-identical inputs and no progress while cost accrues.
@@ -224,6 +225,7 @@ Named failure modes, not advice. Each entry identifies one way work goes wrong, 
 - **Constraint Decay** — a rule stated at intake quietly stops being applied and nothing announces its departure.
 - **Orthogonal Edit** — work touched what it was never asked to touch and buried the sanctioned change in an unreviewable diff.
 - **Authority Laundering** — a suggestion re-enters the record as a decision because compression dropped the speaker and modality.
+- **Buried Question** — the agent wrote its question into a ledger, handoff or worker report and never asked it in the chat, so the work waits on a question the owner never saw.
 - **Research Intake Orphaned** — research is collected and reported as discovery, but no accountable owner integrates it into an existing capability or records a rejection.
 
 ## Tools, APIs & Setup Walkthroughs

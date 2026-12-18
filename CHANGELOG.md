@@ -1,5 +1,11 @@
 # Agents of AI — Changelog
 
+## 2026-12-18 — Agent Forge Lite mode and Buried Question failure
+
+- New mode **Agent Forge Lite** (`modes/agent-forge-lite.md`, EXPERIMENTAL): the public, generic harness agents load on a long-running owner project, started by saying "Agent Forge". It first looks for the owner's private personal layer, Agent Forge, loads it when reachable, and otherwise tells a new owner that this layer is where their personal tools, connections and oracles belong. Plain "forge" still means the Forge mode. On start it shows an activation receipt where each system line carries this session's evidence or reads NOT LOADED or NOT CONNECTED, and it loads only what the task needs. It points to the entries that already own each behavior (Showrunner, Outcome Reconciliation Spirit Pass, Judge Rubric, Error Decorrelation, Grok Efficiency, Easy Handoff) and adds the owner rules that had no entry: post every question in the chat as well as the record, judge by long-term project health rather than the literal prompt, say so when the owner is wrong, and verify the owner's facts before agreeing (pointing to the Anti-Sycophant persona and to CTRL-AI as governor). Alternatives go through a Spark roundtable, the final is assembled from the best parts of at least three versions, (Selection, Parallel discovery, Adversarial review, Refinement, Knowledge retention), and every start or resume goes through Backstitch. Thirteen scenario checks come with the mode.
+- New failure **Buried Question** (`failures/buried-question.md`): a question written into a ledger, handoff or worker report but never asked in the chat.
+- AGENTS.md gains a short boot pointer to the mode. Snapshot `2026.12.18`: 99 entries (6 modes, 8 failures). No code, spend or permission change.
+
 ## 2026-12-15 — External mechanism intake and prompt handoffs
 
 - Skill Provenance now covers static archive review and minimum-data review packets. Repository Intelligence records an isolated difference and a keep/reject check in the existing assimilation receipt.
