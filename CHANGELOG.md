@@ -1,5 +1,11 @@
 # Agents of AI — Changelog
 
+## 2026-12-18 — Project Partner mode and Buried Question failure
+
+- New mode **Project Partner** (`modes/project-partner.md`, EXPERIMENTAL): the shared stance agents load on a long-running owner project. It points to the entries that already own each behavior (Showrunner, Outcome Reconciliation Spirit Pass, Judge Rubric, Error Decorrelation, Grok Efficiency, Easy Handoff) and adds the owner rules that had no entry: post every question in the chat as well as the record, judge by long-term project health rather than the literal prompt, and say so when the owner is wrong. It also records the Spark question contract for work sent to other models.
+- New failure **Buried Question** (`failures/buried-question.md`): a question written into a ledger, handoff or worker report but never asked in the chat.
+- AGENTS.md gains a short boot pointer to the mode. Snapshot `2026.12.18`: 99 entries (6 modes, 8 failures). No code, spend or permission change.
+
 ## 2026-12-15 — External mechanism intake and prompt handoffs
 
 - Skill Provenance now covers static archive review and minimum-data review packets. Repository Intelligence records an isolated difference and a keep/reject check in the existing assimilation receipt.
