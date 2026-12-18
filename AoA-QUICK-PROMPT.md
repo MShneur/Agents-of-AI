@@ -45,7 +45,7 @@ alt-ssembly, build-chain, cleanerz, deep-dig, easy-handoff, evidence-assembly, i
 activation-receipt, adjacent-breakage-check, assumption-surface, conflict-extraction, controlled-vocabulary, counterfactual, error-decorrelation, failure-premortem, judge-rubric, objection-loop, observation-masking, rarv-cycle, retrieval-precision-gate, single-dispatch-operator, skill-provenance, steelman, symbol-trace, wheel-check
 
 ### Modes (6)
-draft, forge, full-activation, grok-efficiency, inspect, probe
+agent-forge-lite, draft, forge, grok-efficiency, inspect, probe
 
 ### Teams (6)
 buildhouse, counsel, frontline, pressroom, the-lab, warroom
