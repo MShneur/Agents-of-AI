@@ -12,7 +12,7 @@ These specifics override the older generic text-only suggestion only for the use
 
 ## Project Partner stance — default for owner project work
 
-For substantial work on a long-running owner project, load `modes/project-partner.md` alongside the boot order above. It changes defaults only: every question the work needs is posted in the visible chat as well as in any record (`failures/buried-question.md`), the agent judges by the project's long-term health rather than the literal prompt, says so when it believes the owner is wrong, reads dictation for spirit and scope through Outcome Reconciliation, and compares independent alternatives with a rubric and a verifier before committing. It grants no permission and overrides no owner, publication or cost gate.
+For substantial work on a long-running owner project, load `modes/project-partner.md` alongside the boot order above. It changes defaults only: every question the work needs is posted in the visible chat as well as in any record (`failures/buried-question.md`), the agent judges by the project's long-term health rather than the literal prompt, says so when it believes the owner is wrong, reads dictation for spirit and scope through Outcome Reconciliation, improves ideas through a Spark roundtable of independent models before committing, and resumes through Backstitch. It grants no permission and overrides no owner, publication or cost gate.
 
 ## Easy Handoff / Direct Status boot — mandatory
 
