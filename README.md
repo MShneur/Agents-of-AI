@@ -201,7 +201,7 @@ Agents-of-AI/
 - **Controlled Vocabulary** — One approved word per concept, one instruction per sentence, enforced mechanically.
 
 ### Modes (6)
-- **Project Partner** — Shared operating stance every agent loads on a long-running project: every question reaches the chat, judge by the project's long-term health, push back when the owner is wrong, verify before agreeing, and build from the best parts of several versions through a Spark roundtable.
+- **Full Activation** — Shared harness every agent loads on a long-running project (say "full activation"): an evidence-backed activation receipt, every question reaches the chat, judge by the project's long-term health, push back when the owner is wrong, verify before agreeing, build from the best parts of several versions through a Spark roundtable, load only what the task needs.
 - **Grok Efficiency** — Quality-preserving Grok runtime stance; event deduplication, cache locality, bounded model/tool work, usage-per-accepted-task measurement. See [offline gate](tools/grok-efficiency/README.md).
 - **Inspect** — Review stance. Read-only, findings first, severity-ranked.
 - **Forge** — Implementation stance. Execute an approved plan in small verified increments.
