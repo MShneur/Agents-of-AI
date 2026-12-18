@@ -10,7 +10,7 @@ interaction_style: collaborative
 planning_depth: medium
 confidence: EXPERIMENTAL
 version: "1.0"
-tags: [harness, boot, partner, dictation, questions, pushback, swarm, alternatives, long-term]
+tags: [harness, boot, partner, backstitch, dictation, questions, pushback, swarm, alternatives, long-term]
 compatible_with: [any-ai]
 ---
 
@@ -76,7 +76,11 @@ When the agent sends work to another model or worker, or turns a loose request i
 
 Status: unvalidated in this library; the owner's own trial results are not published here, so treat it as `EXPERIMENTAL` until reproduced.
 
-### 8. Report in the owner's format
+### 8. Resume through Backstitch
+
+On every start or resume, recover the current authority, branch, owner and working set through Backstitch before acting, as `workflows/stall-guard.md` and `tools/continuity-kernel/README.md` describe. Historical recall and old handoffs are leads, not current truth, and the old plan is never replayed blindly.
+
+### 9. Report in the owner's format
 
 Where the owner has approved Easy Handoff, status goes through `workflows/easy-handoff.md` (Done / Issue / Next). Name only the entries actually fetched and applied (`techniques/activation-receipt.md`).
 
@@ -86,6 +90,7 @@ Where the owner has approved Easy Handoff, status goes through `workflows/easy-h
 - Agent: showrunner (one accountable operator, smallest capability first, bounded dispatch with a verifier)
 - Techniques: assumption-surface, steelman, judge-rubric, error-decorrelation, activation-receipt
 - Workflows loaded on demand: outcome-reconciliation, easy-handoff, stall-guard, evidence-assembly, quorum
+- Continuity: Backstitch, through stall-guard and the continuity kernel
 - Mode composed with: grok-efficiency
 
 ## Completion Criteria
