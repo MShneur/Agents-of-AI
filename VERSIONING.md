@@ -4,7 +4,7 @@ Agents of AI contains several kinds of artifacts that change at different rates.
 
 ## Current public snapshot
 
-**Snapshot:** `2026.11.30`
+**Snapshot:** `2026.12.18`
 
 Live composable roster at this snapshot:
 
@@ -14,10 +14,10 @@ Live composable roster at this snapshot:
 | Agents | 15 |
 | Workflows | 23 |
 | Techniques | 18 |
-| Modes | 5 |
+| Modes | 6 |
 | Teams | 6 |
-| Failures | 7 |
-| **Total** | **97** |
+| Failures | 8 |
+| **Total** | **99** |
 
 Supporting tools, software recommendations, APIs, and walkthroughs are **not an eighth composable layer** and are versioned separately.
 

@@ -10,6 +10,10 @@ When a project has accepted a richer Easy Handoff format and the host exposes ac
 
 These specifics override the older generic text-only suggestion only for the user's approved task/host. Plain text is the truthful fallback when controls do not exist; no Skill or source text installs a UI, starts agents or grants write access. Full source-specific detail remains in the current project rules; do not reset or invent project acceptance.
 
+## Project Partner stance — default for owner project work
+
+For substantial work on a long-running owner project, load `modes/project-partner.md` alongside the boot order above. It changes defaults only: every question the work needs is posted in the visible chat as well as in any record (`failures/buried-question.md`), the agent judges by the project's long-term health rather than the literal prompt, says so when it believes the owner is wrong, reads dictation for spirit and scope through Outcome Reconciliation, and compares independent alternatives with a rubric and a verifier before committing. It grants no permission and overrides no owner, publication or cost gate.
+
 ## Easy Handoff / Direct Status boot — mandatory
 
 Before selecting agents, personas, workflows, teams, or tools for any substantial task, load `workflows/easy-handoff.md`.
