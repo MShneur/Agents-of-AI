@@ -1,5 +1,10 @@
 # Agents of AI — Changelog
 
+## 2026-12-19 — Casting Call 1.3: Light and Swarm modes
+
+- `workflows/casting-call.md` 1.3 separates the two ways to run the board. "AI board" runs Light: the AI in the conversation plays each seat in turn from the seat procedures. "AI swarm board" or "AI board swarm" runs Swarm: each seat goes to the model that won its trial in the owner's swarm. Swarm never hands a seat to an untested model silently, and neither mode runs between tasks.
+- Seat trials now bar a judge from scoring answers written by its own model family.
+
 ## 2026-12-19 — Casting Call 1.2: seat trials
 
 - `workflows/casting-call.md` 1.2 adds Seat trials: how a seat's procedure is chosen, by composing Quorum, the Human Gate rule, R&Duck's BENCH panel and Stresstest (hidden pass/fail scoring, several runs, canary-validated judges, red team, spike, dispositions). New scenario checks C10 (weak judge) and C11 (panel disagreement).

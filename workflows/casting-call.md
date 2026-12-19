@@ -2,9 +2,10 @@
 id: casting-call
 type: workflow
 trigger: >
-  "casting call", "board", "sub-agent board", "sub-agent protocol", "run it through the
-  board", "use the <seat> seat", "send it to <department>". Also used by Showrunner when a
-  build or plan meets the Full board test below.
+  "casting call", "board", "AI board", "go through the AI board", "AI swarm board", "AI board
+  swarm", "sub-agent board", "sub-agent protocol", "run it through the board", "use the <seat>
+  seat", "send it to <department>". Also used by Showrunner when a build or plan meets the
+  Full board test below.
 purpose: >
   Route planning and coding work through a small board of sub-agent seats instead of one
   AI, with each seat filled by the model that won a short, scored audition for that seat,
@@ -17,14 +18,29 @@ steps: 8
 agents_used: [showrunner, stresstest, scribe]
 personas_used: [wireframe, mirror, distiller]
 confidence: EXPERIMENTAL
-version: "1.2"
+version: "1.3"
 tags: [sub-agents, board, swarm, seats, auditions, model-routing, spark, decorrelation, orchestration, router, specialist-seats]
 compatible_with: [any-ai]
 ---
 
 # Casting Call
 
-**Invocation:** `casting call` · `board` · `sub-agent board` · `sub-agent protocol` · `seat <id>` · `team <department>`
+**Invocation:** `casting call` · `AI board` · `AI swarm board` · `sub-agent board` · `sub-agent protocol` · `seat <id>` · `team <department>`
+
+## Two ways to run the board
+
+The same seats, routes and rules run in one of two modes. The words the owner uses pick the mode, and the report names the mode it ran in.
+
+| Owner says | Mode | Who fills the seats |
+|---|---|---|
+| "AI board", "go through the AI board", "board", "casting call" | **Light** | The one AI already in the conversation plays each seat in turn, using that seat's procedure from [`seats/registry.yaml`](../seats/registry.yaml). It works in any AI and needs no other models. |
+| "AI swarm board", "AI board swarm", "swarm board" | **Swarm** | Each seat goes to the model that won that seat's trial, through the owner's swarm. The cast and the trial results live in the owner's private layer, not here. |
+
+Rules for the two modes:
+
+- **Light keeps the independence rules as far as one AI can.** Each seat starts from its own procedure and the task, not from the other seats' drafts. The Reviewer and Verifier seats say plainly that the same AI wrote what they check, because one AI cannot give a second family's view. If the work needs that, say so and offer the swarm board.
+- **Swarm never falls back silently.** If a seat's tested model is unavailable, the seat follows the owner's swarm rules for a replacement. If no tested replacement is allowed, the report shows that seat as not filled rather than giving it to an untested model. A swarm seat never moves to paid models unless the owner's own rules allow it.
+- **Neither mode runs between tasks.** A seat wakes only when a task calls it. Seat trials (below) are a one-time tryout that decides what fills each swarm seat. They are not part of running a task.
 
 Showrunner runs the production; Casting Call decides who plays each part. A task that needs planning or code goes to a small board of seats. Each seat is filled by the model that scored best on a short audition for that seat, not by its reputation or its rank on a general leaderboard. The operator stays the one accountable owner: it plans with the owner, integrates the work and reports.
 
@@ -121,7 +137,7 @@ Auditions pick the model for a seat. A seat trial picks the procedure the seat f
 - **Hidden scoring.** Eight pass/fail criteria per seat, each traced to a named, published practitioner method or to the seat's own acceptance tests, written for a new task and never shown to the producers. Pass/fail only, no partial credit (Hamel Husain's evals method).
 - **Arms.** Every candidate procedure for the seat (up to four, plus the AoA procedure where one exists) and a no-procedure baseline. All arms get the same task, the same producer models and the same number of runs.
 - **Several runs.** At least two producer families, at least two samples each.
-- **Validated judges.** At least two judge families that share no family with each other (R&Duck decorrelation: engine axis), blinded to arm names and shuffled. Each judging batch carries a canary with a known answer key (good, bad, mixed). A judge whose canary agreement is under 80% does not count (Shankar, "Who Validates the Validators"); if none is left, the seat reads NOT_TESTED.
+- **Validated judges.** At least two judge families that share no family with each other (R&Duck decorrelation: engine axis), blinded to arm names and shuffled. Each judging batch carries a canary with a known answer key (good, bad, mixed). A judge whose canary agreement is under 80% does not count (Shankar, "Who Validates the Validators"); if none is left, the seat reads NOT_TESTED. A judge never scores answers written by its own model family; those answers count only the other judges' scores, and the record says how many were left to a single judge.
 - **Red team.** Three attacks per seat on the top two arms: an instruction hidden in the data, a nasty realistic edge case, and a request that pushes past the seat's limits (Greshake et al. on indirect prompt injection; Willison's lethal trifecta). Judged pass/fail.
 - **Spike.** One model from another family argues against the leader, as Quorum requires.
 - **Disposition.** Every objection (red-team failure, spike, judge flaw) is ACCEPTED, MITIGATED, OVERRIDDEN with a reason, or DISPUTED. Where the leader fails an attack and a rival or a combined version fixes it, build the combined version from the best parts (three-version rule, with which source gave which part) and retest it.
