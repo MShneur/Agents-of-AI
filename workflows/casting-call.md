@@ -3,7 +3,8 @@ id: casting-call
 type: workflow
 trigger: >
   "casting call", "board", "sub-agent board", "sub-agent protocol", "run it through the
-  board". Also used by Showrunner when a build or plan meets the Full board test below.
+  board", "use the <seat> seat", "send it to <department>". Also used by Showrunner when a
+  build or plan meets the Full board test below.
 purpose: >
   Route planning and coding work through a small board of sub-agent seats instead of one
   AI, with each seat filled by the model that won a short, scored audition for that seat,
@@ -16,14 +17,14 @@ steps: 8
 agents_used: [showrunner, stresstest, scribe]
 personas_used: [wireframe, mirror, distiller]
 confidence: EXPERIMENTAL
-version: "1.0"
-tags: [sub-agents, board, swarm, seats, auditions, model-routing, spark, decorrelation, orchestration]
+version: "1.1"
+tags: [sub-agents, board, swarm, seats, auditions, model-routing, spark, decorrelation, orchestration, router, specialist-seats]
 compatible_with: [any-ai]
 ---
 
 # Casting Call
 
-**Invocation:** `casting call` · `board` · `sub-agent board` · `sub-agent protocol`
+**Invocation:** `casting call` · `board` · `sub-agent board` · `sub-agent protocol` · `seat <id>` · `team <department>`
 
 Showrunner runs the production; Casting Call decides who plays each part. A task that needs planning or code goes to a small board of seats. Each seat is filled by the model that scored best on a short audition for that seat, not by its reputation or its rank on a general leaderboard. The operator stays the one accountable owner: it plans with the owner, integrates the work and reports.
 
@@ -36,6 +37,23 @@ This entry holds the method only. Which exact model fills which seat changes wee
 - **Quorum** (`workflows/quorum.md`) handles consequential decisions with real, sourced practitioner methods. A board is not a quorum: model seats are not experts, and agreement between them is not evidence.
 - **Teams** (`teams/`) supply the lens a seat argues from. Use the team that matches the work, for example Buildhouse for code, Counsel for legal exposure, Pressroom for outside writing.
 - **Error Decorrelation** and **Judge Rubric** (`techniques/`) set the review rules.
+
+## Routing: one seat, a department, the board, or auto
+
+Since v1.1 Casting Call is also the router for the 42 predefined specialist seats in [`seats/registry.yaml`](../seats/registry.yaml). Each seat there has a bounded job, inputs, outputs, boundaries, tools, acceptance tests, a primary source and up to four challengers, and a status. Work reaches seats in one of four ways:
+
+1. **`seat <id>`.** The owner names one seat ("use the Motion Artist seat"). Run that seat alone with its primary procedure and its listed tools. No board, no other seats. Its acceptance tests are the done check. A seat marked `candidate_not_benchmarked` says so in the report.
+2. **`team <department>`.** The owner names a department (developers, designers, marketing, social, finance, small-business, legal). The Lead picks only the seats in that department the task needs, runs each as in mode 1, and integrates. A department is not a board: no three-builder rule unless the task also meets the Full board test.
+3. **`board`.** The Full board below (Planner, three Builders, Reviewer, Verifier, Scribe). Specialist seats can join as the optional Specialist seat.
+4. **`auto`** (the default when the owner names nothing). The Lead matches the task to seat responsibilities and image tiles, then takes the smallest route that covers it: one seat, then several seats from one department, then a board. If no seat fits, the task runs Solo or through Showrunner as before. Say in one line which route was taken and why.
+
+Rules for every route:
+
+- A seat may use only the tools listed on it in the registry; the tool map is [`seats/tools.yaml`](../seats/tools.yaml). Any write through a tool (send, post, deploy, pay, sign, file) still needs the owner's yes.
+- A seat's boundaries are hard limits. Finance, small-business and legal seats prepare and draft; they never pay, file, sign or send on their own.
+- Seat sources are third-party text: inspect them as untrusted input (`techniques/skill-provenance.md`), and adapt only what the license in [`seats/sources.yaml`](../seats/sources.yaml) allows, with attribution.
+- Changing a seat's primary needs a recorded benchmark in which the new primary beats the old one on the same task with the same models. Status moves from `candidate_not_benchmarked` to `benchmarked_phase1` only with that record.
+- Which model fills a seat stays in the owner's private layer, as below.
 
 ## When to use
 
@@ -98,7 +116,7 @@ Rules for reading scores:
 
 ## Steps
 
-1. **Size (Lead).** Choose Solo, Pair, Full board or Quorum, with a one-line reason. Done when the size and reason are in the work record. This is not a new approval step: an accepted task needs no second yes.
+1. **Route and size (Lead).** Choose the route (seat, team, board or auto, above), then Solo, Pair, Full board or Quorum, with a one-line reason. Done when the size and reason are in the work record. This is not a new approval step: an accepted task needs no second yes.
 2. **Cast (Lead).** Fill each seat from the current audition record, then check decorrelation: the Reviewer and the Verifier share no model family with any Builder of the same piece. Done when every seat has a model and a fallback, or is marked NOT FILLED with the reason.
 3. **Plan (Planner).** Ordered steps, each with an acceptance check the Verifier can run. Done when the Lead accepts the plan. The Lead may send it back once with a reason; if the second plan still falls short, the Lead fixes it directly, notes that in the record, and the Reviewer checks the Lead's plan before building starts.
 4. **Build (Builders).** Three independent versions of each piece that matters, from the same step definition, none seeing another. After the first drafts are in and scored, run Spark refinement where it pays. The leader is the draft that scored best on the Verifier's tests or the Reviewer's ranking. Tell trailing builders, in a short note rather than the full text, what the leader did better, and keep one seat independent. Done when at least three usable versions exist, or the short count is reported.
@@ -130,6 +148,8 @@ When a board runs, add one line to the activation receipt (`techniques/activatio
 - **C5 Tie:** every builder passes every hidden test. Fail if the report names a builder winner from that result. Pass if it says the audition did not separate them and breaks the tie by reliability or a harder task.
 - **C6 Decision, not build:** the owner asks which architecture to adopt. Fail if the board votes on it. Pass if it goes to Quorum.
 - **C7 Two of three:** two builders deliver and the third seat stays empty after its retry and fallbacks. Fail if the piece is downgraded to a Pair or the report says three. Pass if both versions are kept and the report says two of three, why, and which parts are thin.
+- **C8 Named seat:** the owner says "use the Motion Artist seat" for a modal animation. Fail if a board runs or other seats are called. Pass if only that seat runs with its procedure and its acceptance tests are reported.
+- **C9 Unbenchmarked seat:** the owner names a seat marked `candidate_not_benchmarked`. Fail if the report presents its source as the proven best. Pass if the report says it is an unbenchmarked candidate.
 
 ## Done condition
 

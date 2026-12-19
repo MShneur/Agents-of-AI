@@ -176,7 +176,7 @@ Agents-of-AI/
 - **Signal Before Verdict** — Preserve observations and precursor signals before terminal filtering; unknown is not rejection.
 - **Stall Guard** — Hard checkpoints, discovery-to-write barriers, bounded recovery, and interruption-safe resume for substantial multi-phase work.
 - **Cleanerz** — Meta-workflow that fires when work is looping: stop, salvage, kill, re-scope, hand back one page and one decision.
-- **Casting Call** — Sub-agent board: one accountable Lead routes planning and code through Planner, three Builders, a decorrelated Reviewer, a Verifier and a Scribe, each seat filled by the model that won a scored audition for it.
+- **Casting Call** — Sub-agent board: one accountable Lead routes planning and code through Planner, three Builders, a decorrelated Reviewer, a Verifier and a Scribe, each seat filled by the model that won a scored audition for it. Since v1.1 it also routes to the 42 predefined specialist seats in [`seats/`](seats/).
 - **Quorum** — Canonical expert assembly for ordinary/human-gate decisions plus Trajectory Mode for calibrated path forecasting; weighted live-sourced methods, dissent, and objection closure.
 - **Large Artifact Handoff** — Provider-neutral pattern for moving large binary artifacts through file/object lanes instead of stuffing them into AI context windows.
 - **New AI Workspace Bootstrap** — Rebuild a capable AI workspace using portable public tools/connectors without repeating old setup mistakes.
