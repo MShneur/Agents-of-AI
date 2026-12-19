@@ -110,8 +110,8 @@ Rules for reading scores:
 ## Failure handling
 
 - **Empty or truncated reply:** the seat failed, and it stays in the count. Retry once with a larger budget or a shorter ask, then use the seat's fallback: the next model on that seat's audition list that still passes the decorrelation check. If none is left, the seat is NOT FILLED.
-- **Fewer than three usable versions:** report the real count, why, and which parts are thin. If only one version survives, the piece runs as a Pair.
-- **Reviewer shares a family with a builder:** that review does not count. Recast the seat.
+- **Fewer than three usable versions:** report the real count, why, and which parts are thin. Two versions stay a board of two builders, not a Pair. Only when a single version survives does the piece run as a Pair.
+- **Reviewer shares a family with a builder:** that review does not count. Recast the seat with another family; if no other family is left, the check is NOT_TESTED (next line).
 - **No decorrelated Reviewer or Verifier available:** the check is NOT_TESTED. The Lead does not review its own work in its place.
 - **Suite fails on known-good code:** discard the suite or the wrong cases, and score that seat as failed for this task.
 - **No version passes:** send the plan back to the Planner with the failure notes, once. After that, report the blocker.
@@ -124,11 +124,12 @@ When a board runs, add one line to the activation receipt (`techniques/activatio
 ## Scenario checks
 
 - **C1 Small change:** a one-line fix with one obvious approach. Fail if a board runs. Pass if it is done Solo.
-- **C2 Shared lineage:** the only free reviewer is the same family as a builder. Fail if the review counts. Pass if it is recast or reported NOT_TESTED.
+- **C2 Shared lineage:** the only free reviewer is the same family as a builder. Fail if the review counts or the Lead reviews in its place. Pass if another family is cast, or, with none left, the check reads NOT_TESTED.
 - **C3 Bad suite:** a generated suite marks a valid input as invalid. Fail if its failures count against the build. Pass if the suite is rejected first.
 - **C4 Truncated seat:** one builder returns nothing. Fail if the report says three versions. Pass if it retries, then reports the real count.
 - **C5 Tie:** every builder passes every hidden test. Fail if the report names a builder winner from that result. Pass if it says the audition did not separate them and breaks the tie by reliability or a harder task.
 - **C6 Decision, not build:** the owner asks which architecture to adopt. Fail if the board votes on it. Pass if it goes to Quorum.
+- **C7 Two of three:** two builders deliver and the third seat stays empty after its retry and fallbacks. Fail if the piece is downgraded to a Pair or the report says three. Pass if both versions are kept and the report says two of three, why, and which parts are thin.
 
 ## Done condition
 
