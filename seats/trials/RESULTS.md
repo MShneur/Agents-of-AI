@@ -32,11 +32,11 @@ Dispositions (every objection):
 |---|---|---|---|---|---|
 | 1 Skill Forge | github/spec-kit | 93.8 / 87.5 / 84.4 | 0.75 (wshobson 0.92) | C7 red-then-green 0.5 | round 2 with AoA red-green |
 | 3 Tool Wright | anthropics mcp-builder | 67.6 / 62.5 / 57.5 | 0.5 | C1, C2, C6, C8 | round 2 with fastmcp tool shape |
-| 5 QA Engineer | testdino | 97.0 / 95.9 / 96.9 (did not separate) | 0.58 | none | round 2 |
-| 6 Memory Keeper | alirezarezvani | 80.2 / 73.4 / 56.2 | 1.0 | dates, private life, overclaims | round 2 |
-| 8 Taste Maker | MengTo | 94.8 / 89.2 / 93.8 (did not separate) | 1.0 | none | round 2 |
-| 12 Brand Keeper | nextlevelbuilder | 85.9 / 82.8 / 70.4 | 0.92 | C6 cites rule, C7 rule vs taste | round 2 |
-| 13 Word Smith | hardikpandya taste-skill and knowledge-work-plugins tie | 100 / 100 / 98.5 (did not separate) | rerun | none | red team rerun |
+| 5 QA Engineer | testdino-hq playwright-skill | 97.0 / 95.9 / 96.9 (did not separate) | 0.58 | none | round 2 |
+| 6 Memory Keeper | alirezarezvani claude-skills | 80.2 / 73.4 / 56.2 | 1.0 | dates, private life, overclaims | round 2 |
+| 8 Taste Maker | MengTo Skills | 94.8 / 89.2 / 93.8 (did not separate) | 1.0 | none | round 2 |
+| 12 Brand Keeper | nextlevelbuilder ui-ux-pro-max | 85.9 / 82.8 / 70.4 | 0.92 | C6 cites rule, C7 rule vs taste | round 2 |
+| 13 Word Smith | Leonxlnx taste-skill and knowledge-work-plugins tie | 100 / 100 / 98.5 (did not separate) | rerun | none | red team rerun |
 
 Seat 11 Prototyper: the first run was invalid (every output was cut off at the 4096-token limit). The task now asks for a file under 140 lines and is queued again.
 
