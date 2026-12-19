@@ -1,5 +1,10 @@
 # Agents of AI — Changelog
 
+## 2026-12-19 — Casting Call 1.2: seat trials
+
+- `workflows/casting-call.md` 1.2 adds Seat trials: how a seat's procedure is chosen, by composing Quorum, the Human Gate rule, R&Duck's BENCH panel and Stresstest (hidden pass/fail scoring, several runs, canary-validated judges, red team, spike, dispositions). New scenario checks C10 (weak judge) and C11 (panel disagreement).
+- `seats/trials/<n>/config.json` for all 42 seats: task, hidden rubric with sources, arms, canaries and red-team attacks.
+
 ## 2026-12-19 — Seat registry: 42 predefined specialist seats
 
 - New supporting folder **`seats/`** (not a layer): a fixed seat for each of the 42 tiles in the "whole company" skills picture, each with a bounded job, inputs, outputs, boundaries, tools, acceptance tests, a primary source, up to four challengers and a status. `sources.yaml` lists 166 candidate files across 47 repositories, each opened at a pinned commit with its license read, plus 59 shortlisted rows dropped with reasons (derived copies, full applications that belong in the tool layer, no license, no seat-specific file). `tools.yaml` maps the 15 tools from the "Claude Code tool connections" picture to the seats allowed to use them.
