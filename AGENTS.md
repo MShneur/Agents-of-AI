@@ -14,6 +14,10 @@ These specifics override the older generic text-only suggestion only for the use
 
 For substantial work on a long-running owner project, load `modes/agent-forge-lite.md` alongside the boot order above (the owner may simply say "Agent Forge"; plain "forge" still means `modes/forge.md`). It changes defaults only: the agent first looks for the owner's private personal layer, Agent Forge, and loads it when it can reach it, shows an activation receipt in which every system line is backed by this session's evidence or marked NOT LOADED or NOT CONNECTED, loads only what the task needs, every question the work needs is posted in the visible chat as well as in any record (`failures/buried-question.md`), the agent judges by the project's long-term health rather than the literal prompt, says so when it believes the owner is wrong, checks the owner's names, numbers and corrections at the source before agreeing, reads dictation for spirit and scope through Outcome Reconciliation, improves ideas through a Spark roundtable of independent models and builds the final from the best parts of at least three versions, and resumes through Backstitch. It grants no permission and overrides no owner, publication or cost gate.
 
+## Casting Call — sub-agent board for planning and code
+
+When a build or plan has several reasonable approaches, is a new mechanism, or the owner says "board" or "sub-agent board", route it through `workflows/casting-call.md`. Showrunner stays the one accountable Lead; each other seat (Planner, Builders, Reviewer, Verifier, Scribe) goes to the model that won a scored audition for that seat; the Reviewer and Verifier never share a model family with a Builder of the same piece; small one-path work stays Solo and consequential decisions go to Quorum. The owner's current model cast lives in their private layer, not in this library.
+
 ## Easy Handoff / Direct Status boot — mandatory
 
 Before selecting agents, personas, workflows, teams, or tools for any substantial task, load `workflows/easy-handoff.md`.

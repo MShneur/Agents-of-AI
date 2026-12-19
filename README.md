@@ -4,7 +4,7 @@
 
 > You don't need a new framework. You need the right cast.
 
-**Current public snapshot:** `2026.12.18` · **99 composable entries** across seven layers · actively maintained supporting tools/API shelf.
+**Current public snapshot:** `2026.12.19` · **100 composable entries** across seven layers · actively maintained supporting tools/API shelf.
 See [`VERSIONING.md`](VERSIONING.md) for snapshot rules and [`CHANGELOG.md`](CHANGELOG.md) for material changes.
 
 ---
@@ -155,7 +155,7 @@ Agents-of-AI/
 - **Firehose** — Live incident management. Stabilize → communicate → diagnose → resolve → learn.
 - **Sieve** — Ranks any candidate pool against an explicit weighted rubric. Must-haves as disqualifiers, no black-box scores, ranks but doesn't decide.
 
-### Workflows (23)
+### Workflows (24)
 - **Alt-ssembly** — Bounded product reconciliation, preservation, integration and field acceptance.
 - **Evidence Assembly** — Join sourced professional methods, competing hypotheses, bounded implementation and independent verification without treating simulated expert votes as evidence.
 - **Outcome Reconciliation** — Rebuild likely project intent from bounded current evidence and verify the actual result without overriding explicit scope.
@@ -176,6 +176,7 @@ Agents-of-AI/
 - **Signal Before Verdict** — Preserve observations and precursor signals before terminal filtering; unknown is not rejection.
 - **Stall Guard** — Hard checkpoints, discovery-to-write barriers, bounded recovery, and interruption-safe resume for substantial multi-phase work.
 - **Cleanerz** — Meta-workflow that fires when work is looping: stop, salvage, kill, re-scope, hand back one page and one decision.
+- **Casting Call** — Sub-agent board: one accountable Lead routes planning and code through Planner, three Builders, a decorrelated Reviewer, a Verifier and a Scribe, each seat filled by the model that won a scored audition for it.
 - **Quorum** — Canonical expert assembly for ordinary/human-gate decisions plus Trajectory Mode for calibrated path forecasting; weighted live-sourced methods, dissent, and objection closure.
 - **Large Artifact Handoff** — Provider-neutral pattern for moving large binary artifacts through file/object lanes instead of stuffing them into AI context windows.
 - **New AI Workspace Bootstrap** — Rebuild a capable AI workspace using portable public tools/connectors without repeating old setup mistakes.
