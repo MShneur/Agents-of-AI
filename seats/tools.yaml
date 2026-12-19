@@ -1,0 +1,155 @@
+source: 'second infographic: Claude Code tool connections (15 tools, 6 stages)'
+rule: A seat may call only the tools listed on it. Any write through a tool (send, post, deploy, pay, sign) still needs the owner's yes.
+tools:
+- id: obsidian
+  name: Obsidian
+  stage: Knowledge and planning
+  capability: personal knowledge base
+  seats:
+  - 6
+  - 23
+- id: github
+  name: GitHub
+  stage: Knowledge and planning
+  capability: pull requests and repository workflow
+  seats:
+  - 1
+  - 3
+  - 4
+  - 6
+  - 9
+  - 14
+- id: notion
+  name: Notion
+  stage: Knowledge and planning
+  capability: living project documentation
+  seats:
+  - 6
+  - 12
+  - 13
+  - 17
+  - 18
+  - 19
+  - 21
+  - 22
+  - 23
+  - 29
+  - 30
+  - 36
+  - 37
+  - 38
+  - 39
+  - 40
+  - 41
+  - 42
+- id: figma
+  name: Figma
+  stage: Build and test
+  capability: design-to-code
+  seats:
+  - 7
+  - 8
+  - 9
+  - 12
+  - 16
+  - 18
+  - 24
+- id: playwright
+  name: Playwright
+  stage: Build and test
+  capability: browser testing
+  seats:
+  - 5
+  - 15
+- id: supabase
+  name: Supabase
+  stage: Build and test
+  capability: auth, database and storage backend
+  seats: none yet (available to Buildhouse on request)
+- id: excel
+  name: Excel
+  stage: Data and research
+  capability: spreadsheet analysis
+  seats:
+  - 17
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+- id: postgresql
+  name: PostgreSQL
+  stage: Data and research
+  capability: schemas and SQL
+  seats:
+  - 25
+  - 27
+  - 34
+- id: jupyter
+  name: Jupyter
+  stage: Data and research
+  capability: notebooks and experiments
+  seats:
+  - 17
+  - 27
+  - 28
+  - 34
+- id: docker
+  name: Docker
+  stage: Deploy and operate
+  capability: containers
+  seats:
+  - 3
+- id: aws
+  name: AWS
+  stage: Deploy and operate
+  capability: cloud infrastructure
+  seats: none yet (available to Buildhouse on request)
+- id: vercel
+  name: Vercel
+  stage: Deploy and operate
+  capability: fast front-end deployment
+  seats:
+  - 9
+  - 11
+- id: terminal
+  name: Terminal
+  stage: Deploy and operate
+  capability: shell and natural-language development
+  seats:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+- id: chrome
+  name: Chrome
+  stage: Automation and collaboration
+  capability: browser automation
+  seats:
+  - 2
+  - 5
+  - 8
+  - 9
+  - 10
+  - 11
+  - 14
+  - 15
+  - 20
+  - 39
+  - 41
+- id: slack
+  name: Slack
+  stage: Automation and collaboration
+  capability: team messages
+  seats:
+  - 30
+  - 32
+  - 36
+  - 42

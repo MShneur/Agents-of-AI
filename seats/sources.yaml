@@ -1,0 +1,1492 @@
+version: '1.0'
+checked: '2026-12-19'
+method: Each file was opened at the pinned commit through a shallow clone; duplicates found with 5-gram shingle overlap (0.4 or more marks a derived copy). Third-party text is untrusted input (techniques/skill-provenance.md)
+  and was not executed.
+adapt_rule: Adapt only what the license allows, keep the attribution line, and never copy from a repo with no license. AGPL, GPL, LGPL and Elastic projects are tools you run, not text you copy into AoA.
+top_five_overall:
+- rank: 1
+  repo: anthropics/knowledge-work-plugins
+  license: Apache-2.0
+  seats_with_verified_files: 23
+  commit: cda82fc853026cda5cfac488ea6d931cf5c89859
+- rank: 2
+  repo: msitarzewski/agency-agents
+  license: MIT
+  seats_with_verified_files: 22
+  commit: dca2ec4dfad654e7e0b355786aa79566ecdeb7d1
+- rank: 3
+  repo: alirezarezvani/claude-skills
+  license: MIT
+  seats_with_verified_files: 17
+  commit: 40b19f35dbeb989f87fae219f700cbc7af635a61
+- rank: 4
+  repo: coreyhaines31/marketingskills
+  license: MIT
+  seats_with_verified_files: 11
+  commit: 90606af73c0848bc7d86e011a2e305c83961e0b3
+- rank: 5
+  repo: anthropics/skills
+  license: no root license; each seat skill folder carries Apache-2.0 in its own LICENSE.txt
+  seats_with_verified_files: 6
+  commit: c82f95bc9d46711013adb11f692bcd915f559ce0
+top_five_note: Ranked by how many seats have a verified, seat-specific file. BMAD-METHOD and wshobson/agents were in the pasted top five but each covers only two or three seats here, so they stay as seat
+  candidates.
+candidates:
+- seat: 1
+  repo: obra/superpowers
+  path: skills/using-superpowers/SKILL.md
+  fit: D
+  note: Method entry point; pairs with writing-plans, test-driven-development, subagent-driven-development
+  commit: 522986dabe61efd8bee711a6ffe30df679cf6195
+  license: MIT
+- seat: 1
+  repo: github/spec-kit
+  path: templates/commands/specify.md
+  fit: D
+  note: 'Spec-driven flow: specify, plan, tasks, implement commands'
+  commit: ef49c03881f773da55019f50bc41156a6334ec43
+  license: MIT
+- seat: 1
+  repo: bmad-code-org/BMAD-METHOD
+  path: skills/method/bmad-agent-dev/SKILL.md
+  fit: D
+  note: Dev agent inside a story-driven method
+  commit: 466d3822ba28eeff215d08a52500b2aa4df06cf3
+  license: MIT
+- seat: 1
+  repo: wshobson/agents
+  path: plugins/tdd-workflows/agents/tdd-orchestrator.md
+  fit: B
+  note: TDD orchestration agent with red/green/refactor commands
+  commit: ec7a90c03fcb6a453bf79e14de611b23d04c1c53
+  license: MIT
+- seat: 1
+  repo: alirezarezvani/claude-skills
+  path: engineering-team/skills/tdd-guide/SKILL.md
+  fit: B
+  note: TDD guide skill
+  commit: 40b19f35dbeb989f87fae219f700cbc7af635a61
+  license: MIT
+- seat: 2
+  repo: upstash/context7
+  path: plugins/agent-plugins/context7/skills/context7-mcp/SKILL.md
+  fit: D
+  note: Version-aware library docs through the Context7 MCP server
+  commit: c06841ef69327d3007203e249266ce7597d96f79
+  license: MIT
+- seat: 2
+  repo: yamadashy/repomix
+  path: skills/repomix-explorer/SKILL.md
+  fit: B
+  note: Packs a repository so its own source serves as documentation
+  commit: 2a0a302acb5d143f626d49b1626ea1a23883a8c8
+  license: MIT
+- seat: 3
+  repo: anthropics/skills
+  path: skills/mcp-builder/SKILL.md
+  fit: D
+  note: MCP server build guide with evaluation reference
+  commit: c82f95bc9d46711013adb11f692bcd915f559ce0
+  license: no root license; each seat skill folder carries Apache-2.0 in its own LICENSE.txt
+- seat: 3
+  repo: alirezarezvani/claude-skills
+  path: engineering/skills/mcp-server-builder/SKILL.md
+  fit: D
+  note: MCP server builder skill
+  commit: 40b19f35dbeb989f87fae219f700cbc7af635a61
+  license: MIT
+- seat: 3
+  repo: PrefectHQ/fastmcp
+  path: docs/.mintlify/skills/fastmcp-server/SKILL.md
+  fit: D
+  note: Python MCP servers with FastMCP
+  commit: 6cdd2f15f093b25938595947b2a2a32b2faed567
+  license: Apache-2.0
+- seat: 3
+  repo: modelcontextprotocol/typescript-sdk
+  path: skills/mcp-typescript-sdk-skills/SKILL.md
+  fit: D
+  note: Official TypeScript SDK skill
+  commit: be37b5cdb5842d3ba256162956489f1fdc06ab3a
+  license: MIT and Apache-2.0 (relicensing in progress; docs CC-BY-4.0)
+- seat: 4
+  repo: anthropics/skills
+  path: skills/skill-creator/SKILL.md
+  fit: D
+  note: Skill authoring with eval loop and analyzer/comparator agents
+  commit: c82f95bc9d46711013adb11f692bcd915f559ce0
+  license: no root license; each seat skill folder carries Apache-2.0 in its own LICENSE.txt
+- seat: 4
+  repo: obra/superpowers
+  path: skills/writing-skills/SKILL.md
+  fit: D
+  note: Test-first skill writing
+  commit: 522986dabe61efd8bee711a6ffe30df679cf6195
+  license: MIT
+- seat: 4
+  repo: bmad-code-org/BMAD-METHOD
+  path: skills/toolsmith/bmad-toolsmith/SKILL.md
+  fit: D
+  note: Skill and agent construction inside BMAD
+  commit: 466d3822ba28eeff215d08a52500b2aa4df06cf3
+  license: MIT
+- seat: 4
+  repo: rohitg00/skillkit
+  path: packages/core/src/methodology/packs/meta/skill-authoring/SKILL.md
+  fit: D
+  note: Skill authoring pack plus skill eval tooling
+  commit: d2e5c346f73325c326820efd3188dcf2b6eb704f
+  license: Apache-2.0
+- seat: 4
+  repo: microsoft/skills
+  path: .github/skills/skill-creator/SKILL.md
+  fit: D
+  note: Skill creator tuned to SDK skills
+  commit: a50fc3f32c922763fef923d8ce4623fd5badbf73
+  license: MIT
+- seat: 5
+  repo: anthropics/skills
+  path: skills/webapp-testing/SKILL.md
+  fit: D
+  note: Playwright scripts against a local web app
+  commit: c82f95bc9d46711013adb11f692bcd915f559ce0
+  license: no root license; each seat skill folder carries Apache-2.0 in its own LICENSE.txt
+- seat: 5
+  repo: testdino-hq/playwright-skill
+  path: SKILL.md
+  fit: D
+  note: 'Playwright skill set: core, ci, migration, cli'
+  commit: 0560e624476a14b9e5de2a25ebc71a22cdc8a3fc
+  license: MIT
+- seat: 5
+  repo: lackeyjb/playwright-skill
+  path: skills/playwright-skill/SKILL.md
+  fit: D
+  note: Model writes and runs Playwright for any browser task
+  commit: dd47a6a023e249eb1b36e9e943eab89d0900865d
+  license: MIT
+- seat: 5
+  repo: alirezarezvani/claude-skills
+  path: engineering-team/playwright-pro/skills/generate/SKILL.md
+  fit: D
+  note: 'Playwright Pro: generate, fix, coverage'
+  commit: 40b19f35dbeb989f87fae219f700cbc7af635a61
+  license: MIT
+- seat: 5
+  repo: wshobson/agents
+  path: plugins/developer-essentials/skills/e2e-testing-patterns/SKILL.md
+  fit: B
+  note: E2E testing patterns
+  commit: ec7a90c03fcb6a453bf79e14de611b23d04c1c53
+  license: MIT
+- seat: 6
+  repo: thedotmack/claude-mem
+  path: cowork/skills/mem-search/SKILL.md
+  fit: T
+  note: Memory capture service with a search skill; needs its worker running
+  commit: 54fda4ae94f34cdcfc5eb392dc3efb5532a912ec
+  license: Apache-2.0
+- seat: 6
+  repo: alirezarezvani/claude-skills
+  path: engineering/agent-memory/skills/agent-memory/SKILL.md
+  fit: D
+  note: Agent memory procedure, no service
+  commit: 40b19f35dbeb989f87fae219f700cbc7af635a61
+  license: MIT
+- seat: 6
+  repo: mem0ai/mem0
+  path: integrations/mem0-agent-plugin/skills/remember/SKILL.md
+  fit: T
+  note: Memory service with remember/search/forget skills; needs mem0
+  commit: 01e71093f862b7a76d83384433f7be3a955da06e
+  license: Apache-2.0
+- seat: 6
+  repo: getzep/graphiti
+  path: mcp_server/README.md
+  fit: T
+  note: Temporal knowledge-graph memory over MCP; needs a graph database
+  commit: cdb6ff92721d4b575ea7e5c70465b3cb0791552f
+  license: Apache-2.0
+- seat: 7
+  repo: nextlevelbuilder/ui-ux-pro-max-skill
+  path: .claude/skills/design-system/SKILL.md
+  fit: D
+  note: Design-system spec with component tokens
+  commit: babcba7506f82f64221d38b2899698dcd046bced
+  license: MIT
+- seat: 7
+  repo: pbakaus/impeccable
+  path: .agent/skills/impeccable/SKILL.md
+  fit: D
+  note: Design skill with extract/document/typeset/layout commands
+  commit: 28f5b646621cecfd9b632d0064ca1f1bd9cb5076
+  license: Apache-2.0
+- seat: 7
+  repo: msitarzewski/agency-agents
+  path: design/design-ui-designer.md
+  fit: D
+  note: UI designer role
+  commit: dca2ec4dfad654e7e0b355786aa79566ecdeb7d1
+  license: MIT
+- seat: 7
+  repo: alirezarezvani/claude-skills
+  path: product-team/skills/ui-design-system/SKILL.md
+  fit: D
+  note: UI design-system skill
+  commit: 40b19f35dbeb989f87fae219f700cbc7af635a61
+  license: MIT
+- seat: 7
+  repo: jakubkrehel/skills
+  path: skills/build-design/SKILL.md
+  fit: D
+  note: Build a design from scratch
+  commit: f8457b0f6c786ae1342d20ecd85ef8e332d652a2
+  license: MIT
+- seat: 8
+  repo: Leonxlnx/taste-skill
+  path: skills/taste-skill/SKILL.md
+  fit: D
+  note: Art direction, references and a browser check
+  commit: bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb
+  license: MIT
+- seat: 8
+  repo: pbakaus/impeccable
+  path: .agent/skills/impeccable/reference/critique.md
+  fit: D
+  note: Critique command with a scored rubric
+  commit: 28f5b646621cecfd9b632d0064ca1f1bd9cb5076
+  license: Apache-2.0
+- seat: 8
+  repo: msitarzewski/agency-agents
+  path: design/design-ui-finish-gate-reviewer.md
+  fit: D
+  note: Finish-gate visual reviewer
+  commit: dca2ec4dfad654e7e0b355786aa79566ecdeb7d1
+  license: MIT
+- seat: 8
+  repo: MengTo/Skills
+  path: agent-skills/ui/audit-ai-design-slop/SKILL.md
+  fit: D
+  note: Audit for generic AI design
+  commit: d78598e2100ea55bae02f509e84ed9a31c154fd4
+  license: MIT
+- seat: 8
+  repo: jakubkrehel/skills
+  path: skills/better-ui/SKILL.md
+  fit: B
+  note: UI improvement pass
+  commit: f8457b0f6c786ae1342d20ecd85ef8e332d652a2
+  license: MIT
+- seat: 9
+  repo: anthropics/skills
+  path: skills/frontend-design/SKILL.md
+  fit: D
+  note: Distinctive production frontend
+  commit: c82f95bc9d46711013adb11f692bcd915f559ce0
+  license: no root license; each seat skill folder carries Apache-2.0 in its own LICENSE.txt
+- seat: 9
+  repo: pbakaus/impeccable
+  path: .agent/skills/impeccable/reference/craft.md
+  fit: D
+  note: Craft command for building UI
+  commit: 28f5b646621cecfd9b632d0064ca1f1bd9cb5076
+  license: Apache-2.0
+- seat: 9
+  repo: Leonxlnx/taste-skill
+  path: skills/taste-skill/SKILL.md
+  fit: D
+  note: Builds pages from an art direction
+  commit: bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb
+  license: MIT
+- seat: 9
+  repo: wshobson/agents
+  path: plugins/frontend-mobile-development/agents/frontend-developer.md
+  fit: D
+  note: Frontend developer agent
+  commit: ec7a90c03fcb6a453bf79e14de611b23d04c1c53
+  license: MIT
+- seat: 9
+  repo: nextlevelbuilder/ui-ux-pro-max-skill
+  path: .claude/skills/ui-styling/SKILL.md
+  fit: B
+  note: UI styling skill
+  commit: babcba7506f82f64221d38b2899698dcd046bced
+  license: MIT
+- seat: 10
+  repo: Jakubantalik/transitions.dev
+  path: skills/transitions-dev/SKILL.md
+  fit: D
+  note: 43+ crafted transitions plus a polish skill
+  commit: cb28b017e304859116f47d4758e429fe27b69ba7
+  license: 'custom: use and modify allowed, no redistribution of the transitions library; tooling MIT'
+- seat: 10
+  repo: jakubkrehel/skills
+  path: skills/better-motion/SKILL.md
+  fit: D
+  note: Motion improvement skill
+  commit: f8457b0f6c786ae1342d20ecd85ef8e332d652a2
+  license: MIT
+- seat: 10
+  repo: pbakaus/impeccable
+  path: .agent/skills/impeccable/reference/animate.md
+  fit: D
+  note: Animate command with motion reviewer
+  commit: 28f5b646621cecfd9b632d0064ca1f1bd9cb5076
+  license: Apache-2.0
+- seat: 10
+  repo: MengTo/Skills
+  path: agent-skills/web-design/animation-systems/SKILL.md
+  fit: D
+  note: Animation systems for web pages
+  commit: d78598e2100ea55bae02f509e84ed9a31c154fd4
+  license: MIT
+- seat: 10
+  repo: Leonxlnx/taste-skill
+  path: skills/taste-skill/references/motion.md
+  fit: B
+  note: Motion reference inside the taste skill
+  commit: bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb
+  license: MIT
+- seat: 11
+  repo: anthropics/skills
+  path: skills/web-artifacts-builder/SKILL.md
+  fit: D
+  note: Multi-component React artifacts with state and routing
+  commit: c82f95bc9d46711013adb11f692bcd915f559ce0
+  license: no root license; each seat skill folder carries Apache-2.0 in its own LICENSE.txt
+- seat: 11
+  repo: MengTo/Skills
+  path: agent-skills/web-design/html-demo/SKILL.md
+  fit: D
+  note: Self-contained HTML demo
+  commit: d78598e2100ea55bae02f509e84ed9a31c154fd4
+  license: MIT
+- seat: 11
+  repo: msitarzewski/agency-agents
+  path: engineering/engineering-rapid-prototyper.md
+  fit: D
+  note: Rapid prototyper role
+  commit: dca2ec4dfad654e7e0b355786aa79566ecdeb7d1
+  license: MIT
+- seat: 12
+  repo: msitarzewski/agency-agents
+  path: design/design-brand-guardian.md
+  fit: D
+  note: Brand guardian role
+  commit: dca2ec4dfad654e7e0b355786aa79566ecdeb7d1
+  license: MIT
+- seat: 12
+  repo: anthropics/skills
+  path: skills/brand-guidelines/SKILL.md
+  fit: D
+  note: Brand application skill; ships Anthropic's own brand, so use as a template only
+  commit: c82f95bc9d46711013adb11f692bcd915f559ce0
+  license: no root license; each seat skill folder carries Apache-2.0 in its own LICENSE.txt
+- seat: 12
+  repo: anthropics/knowledge-work-plugins
+  path: marketing/skills/brand-review/SKILL.md
+  fit: D
+  note: Brand review against guidelines
+  commit: cda82fc853026cda5cfac488ea6d931cf5c89859
+  license: Apache-2.0
+- seat: 12
+  repo: alirezarezvani/claude-skills
+  path: marketing-skill/skills/brand-guidelines/SKILL.md
+  fit: D
+  note: Brand guidelines skill
+  commit: 40b19f35dbeb989f87fae219f700cbc7af635a61
+  license: MIT
+- seat: 12
+  repo: nextlevelbuilder/ui-ux-pro-max-skill
+  path: .claude/skills/brand/SKILL.md
+  fit: D
+  note: Brand identity skill
+  commit: babcba7506f82f64221d38b2899698dcd046bced
+  license: MIT
+- seat: 13
+  repo: coreyhaines31/marketingskills
+  path: skills/copywriting/SKILL.md
+  fit: D
+  note: Conversion copywriting
+  commit: 90606af73c0848bc7d86e011a2e305c83961e0b3
+  license: MIT
+- seat: 13
+  repo: kostja94/marketing-skills
+  path: skills/content/copywriting/SKILL.md
+  fit: D
+  note: Copywriting skill
+  commit: 1fd979a0d04d8f99c257526f42d4545343c6285f
+  license: MIT
+- seat: 13
+  repo: anthropics/knowledge-work-plugins
+  path: marketing/skills/draft-content/SKILL.md
+  fit: D
+  note: Draft content against brand voice
+  commit: cda82fc853026cda5cfac488ea6d931cf5c89859
+  license: Apache-2.0
+- seat: 13
+  repo: msitarzewski/agency-agents
+  path: marketing/marketing-content-creator.md
+  fit: B
+  note: Content creator role
+  commit: dca2ec4dfad654e7e0b355786aa79566ecdeb7d1
+  license: MIT
+- seat: 13
+  repo: Leonxlnx/taste-skill
+  path: skills/taste-copywriting/SKILL.md
+  fit: B
+  note: Copy that matches an art direction
+  commit: bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb
+  license: MIT
+- seat: 14
+  repo: coreyhaines31/marketingskills
+  path: skills/ai-seo/SKILL.md
+  fit: D
+  note: Visibility in AI answers
+  commit: 90606af73c0848bc7d86e011a2e305c83961e0b3
+  license: MIT
+- seat: 14
+  repo: AgriciDaniel/claude-seo
+  path: skills/seo-geo/SKILL.md
+  fit: D
+  note: Generative engine optimization with agents
+  commit: f599db7b1f4dbc3208ae0991792fc4b52181290a
+  license: MIT
+- seat: 14
+  repo: alirezarezvani/claude-skills
+  path: marketing-skill/skills/aeo/SKILL.md
+  fit: D
+  note: Answer engine optimization
+  commit: 40b19f35dbeb989f87fae219f700cbc7af635a61
+  license: MIT
+- seat: 14
+  repo: kostja94/marketing-skills
+  path: skills/strategies/commercial/geo/SKILL.md
+  fit: D
+  note: GEO strategy
+  commit: 1fd979a0d04d8f99c257526f42d4545343c6285f
+  license: MIT
+- seat: 14
+  repo: msitarzewski/agency-agents
+  path: marketing/marketing-aeo-foundations.md
+  fit: D
+  note: AEO foundations role
+  commit: dca2ec4dfad654e7e0b355786aa79566ecdeb7d1
+  license: MIT
+- seat: 15
+  repo: coreyhaines31/marketingskills
+  path: skills/cro/SKILL.md
+  fit: D
+  note: Conversion rate optimization
+  commit: 90606af73c0848bc7d86e011a2e305c83961e0b3
+  license: MIT
+- seat: 15
+  repo: kostja94/marketing-skills
+  path: skills/strategies/launch/conversion/SKILL.md
+  fit: D
+  note: Conversion strategy
+  commit: 1fd979a0d04d8f99c257526f42d4545343c6285f
+  license: MIT
+- seat: 15
+  repo: msitarzewski/agency-agents
+  path: marketing/marketing-growth-hacker.md
+  fit: B
+  note: Growth experiments role
+  commit: dca2ec4dfad654e7e0b355786aa79566ecdeb7d1
+  license: MIT
+- seat: 16
+  repo: coreyhaines31/marketingskills
+  path: skills/ad-creative/SKILL.md
+  fit: D
+  note: Ad creative with hook system and review page
+  commit: 90606af73c0848bc7d86e011a2e305c83961e0b3
+  license: MIT
+- seat: 16
+  repo: AgriciDaniel/claude-ads
+  path: plugins/paid-ads/skills/ads-creative/SKILL.md
+  fit: D
+  note: Paid-ads creative skill with audit agents
+  commit: c2b4bd3f2194a4d8de8b9f015d9806b0cb71f9e8
+  license: MIT
+- seat: 16
+  repo: msitarzewski/agency-agents
+  path: paid-media/paid-media-creative-strategist.md
+  fit: D
+  note: Paid-media creative strategist
+  commit: dca2ec4dfad654e7e0b355786aa79566ecdeb7d1
+  license: MIT
+- seat: 16
+  repo: anthropics/knowledge-work-plugins
+  path: small-business/skills/ad-manager/SKILL.md
+  fit: D
+  note: Small-business ad manager; spend stays gated
+  commit: cda82fc853026cda5cfac488ea6d931cf5c89859
+  license: Apache-2.0
+- seat: 16
+  repo: alirezarezvani/claude-skills
+  path: marketing-skill/skills/ad-creative/SKILL.md
+  fit: D
+  note: Ad creative skill
+  commit: 40b19f35dbeb989f87fae219f700cbc7af635a61
+  license: MIT
+- seat: 17
+  repo: coreyhaines31/marketingskills
+  path: skills/customer-research/SKILL.md
+  fit: D
+  note: Interviews, surveys and review mining
+  commit: 90606af73c0848bc7d86e011a2e305c83961e0b3
+  license: MIT
+- seat: 17
+  repo: anthropics/knowledge-work-plugins
+  path: design/skills/user-research/SKILL.md
+  fit: D
+  note: User research synthesis
+  commit: cda82fc853026cda5cfac488ea6d931cf5c89859
+  license: Apache-2.0
+- seat: 17
+  repo: msitarzewski/agency-agents
+  path: product/product-feedback-synthesizer.md
+  fit: D
+  note: Feedback synthesizer role
+  commit: dca2ec4dfad654e7e0b355786aa79566ecdeb7d1
+  license: MIT
+- seat: 17
+  repo: alirezarezvani/claude-skills
+  path: product-team/skills/ux-researcher-designer/SKILL.md
+  fit: D
+  note: UX researcher skill
+  commit: 40b19f35dbeb989f87fae219f700cbc7af635a61
+  license: MIT
+- seat: 17
+  repo: social-media-skills/skills
+  path: skills/audience-research/SKILL.md
+  fit: B
+  note: Audience research for social
+  commit: f28cef2b7067ec64e79c9d85421c022c06659e03
+  license: MIT
+- seat: 18
+  repo: coreyhaines31/marketingskills
+  path: skills/lead-magnets/SKILL.md
+  fit: D
+  note: Lead magnet design
+  commit: 90606af73c0848bc7d86e011a2e305c83961e0b3
+  license: MIT
+- seat: 18
+  repo: msitarzewski/agency-agents
+  path: sales/sales-offer-lead-gen-strategist.md
+  fit: D
+  note: Offer and lead-gen strategist
+  commit: dca2ec4dfad654e7e0b355786aa79566ecdeb7d1
+  license: MIT
+- seat: 18
+  repo: social-media-skills/skills
+  path: skills/lead-magnets-and-funnels/SKILL.md
+  fit: D
+  note: Lead magnets and funnels for social
+  commit: f28cef2b7067ec64e79c9d85421c022c06659e03
+  license: MIT
+- seat: 18
+  repo: alirezarezvani/claude-skills
+  path: marketing-skill/skills/free-tool-strategy/SKILL.md
+  fit: B
+  note: Free tools as lead magnets
+  commit: 40b19f35dbeb989f87fae219f700cbc7af635a61
+  license: MIT
+- seat: 19
+  repo: charlie947/social-media-skills
+  path: skills/post-writer/SKILL.md
+  fit: D
+  note: LinkedIn post writer with scorer and formatter
+  commit: 10ca79c0ec0be0f7654d19cd4f0c86b6fa6ed23b
+  license: MIT
+- seat: 19
+  repo: social-media-skills/skills
+  path: skills/linkedin-post-writer/SKILL.md
+  fit: D
+  note: LinkedIn post writer
+  commit: f28cef2b7067ec64e79c9d85421c022c06659e03
+  license: MIT
+- seat: 19
+  repo: coreyhaines31/marketingskills
+  path: skills/social/SKILL.md
+  fit: D
+  note: Social content
+  commit: 90606af73c0848bc7d86e011a2e305c83961e0b3
+  license: MIT
+- seat: 19
+  repo: msitarzewski/agency-agents
+  path: marketing/marketing-linkedin-content-creator.md
+  fit: D
+  note: LinkedIn content creator role
+  commit: dca2ec4dfad654e7e0b355786aa79566ecdeb7d1
+  license: MIT
+- seat: 20
+  repo: charlie947/social-media-skills
+  path: skills/profile-optimizer/SKILL.md
+  fit: D
+  note: Profile optimizer
+  commit: 10ca79c0ec0be0f7654d19cd4f0c86b6fa6ed23b
+  license: MIT
+- seat: 20
+  repo: social-media-skills/skills
+  path: skills/profile-optimization/SKILL.md
+  fit: D
+  note: Profile optimization
+  commit: f28cef2b7067ec64e79c9d85421c022c06659e03
+  license: MIT
+- seat: 20
+  repo: kostja94/marketing-skills
+  path: skills/platforms/linkedin/SKILL.md
+  fit: B
+  note: LinkedIn platform playbook
+  commit: 1fd979a0d04d8f99c257526f42d4545343c6285f
+  license: MIT
+- seat: 21
+  repo: charlie947/social-media-skills
+  path: skills/reels-scripting/SKILL.md
+  fit: D
+  note: Reels script
+  commit: 10ca79c0ec0be0f7654d19cd4f0c86b6fa6ed23b
+  license: MIT
+- seat: 21
+  repo: social-media-skills/skills
+  path: skills/reels-script/SKILL.md
+  fit: D
+  note: Reels script
+  commit: f28cef2b7067ec64e79c9d85421c022c06659e03
+  license: MIT
+- seat: 21
+  repo: msitarzewski/agency-agents
+  path: marketing/marketing-short-video-editing-coach.md
+  fit: B
+  note: Short-video coach role
+  commit: dca2ec4dfad654e7e0b355786aa79566ecdeb7d1
+  license: MIT
+- seat: 21
+  repo: coreyhaines31/marketingskills
+  path: skills/social/references/short-form-video.md
+  fit: B
+  note: Short-form video reference
+  commit: 90606af73c0848bc7d86e011a2e305c83961e0b3
+  license: MIT
+- seat: 21
+  repo: kostja94/marketing-skills
+  path: skills/platforms/tiktok/SKILL.md
+  fit: B
+  note: TikTok platform playbook
+  commit: 1fd979a0d04d8f99c257526f42d4545343c6285f
+  license: MIT
+- seat: 22
+  repo: charlie947/social-media-skills
+  path: skills/hook-generator/SKILL.md
+  fit: D
+  note: Hook generator
+  commit: 10ca79c0ec0be0f7654d19cd4f0c86b6fa6ed23b
+  license: MIT
+- seat: 22
+  repo: social-media-skills/skills
+  path: skills/hook-writer/SKILL.md
+  fit: D
+  note: Hook writer with formats
+  commit: f28cef2b7067ec64e79c9d85421c022c06659e03
+  license: MIT
+- seat: 22
+  repo: coreyhaines31/marketingskills
+  path: skills/ad-creative/references/hook-system.md
+  fit: B
+  note: Hook system reference for ads
+  commit: 90606af73c0848bc7d86e011a2e305c83961e0b3
+  license: MIT
+- seat: 23
+  repo: charlie947/social-media-skills
+  path: skills/voice-builder/SKILL.md
+  fit: D
+  note: Voice profile from interview and samples
+  commit: 10ca79c0ec0be0f7654d19cd4f0c86b6fa6ed23b
+  license: MIT
+- seat: 23
+  repo: social-media-skills/skills
+  path: skills/voice-builder/SKILL.md
+  fit: D
+  note: Voice builder
+  commit: f28cef2b7067ec64e79c9d85421c022c06659e03
+  license: MIT
+- seat: 23
+  repo: anthropics/knowledge-work-plugins
+  path: partner-built/brand-voice/README.md
+  fit: D
+  note: Partner-built brand voice plugin with agents
+  commit: cda82fc853026cda5cfac488ea6d931cf5c89859
+  license: Apache-2.0
+- seat: 23
+  repo: coreyhaines31/marketingskills
+  path: skills/product-marketing/references/brand-voice.md
+  fit: B
+  note: Brand voice reference
+  commit: 90606af73c0848bc7d86e011a2e305c83961e0b3
+  license: MIT
+- seat: 24
+  repo: charlie947/social-media-skills
+  path: skills/youtube-thumbnail/SKILL.md
+  fit: D
+  note: Thumbnail concepts and prompts
+  commit: 10ca79c0ec0be0f7654d19cd4f0c86b6fa6ed23b
+  license: MIT
+- seat: 24
+  repo: social-media-skills/skills
+  path: skills/thumbnail-design/SKILL.md
+  fit: D
+  note: Thumbnail design with test recipes
+  commit: f28cef2b7067ec64e79c9d85421c022c06659e03
+  license: MIT
+- seat: 24
+  repo: kostja94/marketing-skills
+  path: skills/platforms/youtube/SKILL.md
+  fit: B
+  note: YouTube platform playbook
+  commit: 1fd979a0d04d8f99c257526f42d4545343c6285f
+  license: MIT
+- seat: 25
+  repo: anthropics/knowledge-work-plugins
+  path: finance/skills/financial-statements/SKILL.md
+  fit: D
+  note: Financial statements
+  commit: cda82fc853026cda5cfac488ea6d931cf5c89859
+  license: Apache-2.0
+- seat: 25
+  repo: anthropics/financial-services
+  path: plugins/agent-plugins/model-builder/skills/3-statement-model/SKILL.md
+  fit: B
+  note: Three-statement model (finance-industry focus)
+  commit: 18162e3e891fc005e5e44523e392e73a1a202da8
+  license: Apache-2.0
+- seat: 25
+  repo: alirezarezvani/claude-skills
+  path: finance/skills/financial-analyst/SKILL.md
+  fit: B
+  note: Financial analyst with ratio and forecasting tools
+  commit: 40b19f35dbeb989f87fae219f700cbc7af635a61
+  license: MIT
+- seat: 25
+  repo: msitarzewski/agency-agents
+  path: finance/finance-bookkeeper-controller.md
+  fit: B
+  note: Bookkeeper and controller role
+  commit: dca2ec4dfad654e7e0b355786aa79566ecdeb7d1
+  license: MIT
+- seat: 26
+  repo: anthropics/knowledge-work-plugins
+  path: finance/skills/journal-entry-prep/SKILL.md
+  fit: D
+  note: Journal entry prep (plus journal-entry)
+  commit: cda82fc853026cda5cfac488ea6d931cf5c89859
+  license: Apache-2.0
+- seat: 26
+  repo: Fully-Powered-AI/finance-workflow-templates
+  path: journal-entry-preparation/SKILL.md
+  fit: D
+  note: Journal entry preparation with example
+  commit: 2204b1aa8a15d634961049eee59dabeac80f7f8a
+  license: MIT
+- seat: 26
+  repo: anthropics/financial-services
+  path: plugins/agent-plugins/month-end-closer/skills/accrual-schedule/SKILL.md
+  fit: B
+  note: Accrual schedules
+  commit: 18162e3e891fc005e5e44523e392e73a1a202da8
+  license: Apache-2.0
+- seat: 26
+  repo: msitarzewski/agency-agents
+  path: finance/finance-bookkeeper-controller.md
+  fit: B
+  note: Bookkeeper and controller role
+  commit: dca2ec4dfad654e7e0b355786aa79566ecdeb7d1
+  license: MIT
+- seat: 27
+  repo: anthropics/knowledge-work-plugins
+  path: finance/skills/reconciliation/SKILL.md
+  fit: D
+  note: Account reconciliation
+  commit: cda82fc853026cda5cfac488ea6d931cf5c89859
+  license: Apache-2.0
+- seat: 27
+  repo: anthropics/financial-services
+  path: plugins/agent-plugins/gl-reconciler/skills/gl-recon/SKILL.md
+  fit: D
+  note: GL reconciler with break tracing
+  commit: 18162e3e891fc005e5e44523e392e73a1a202da8
+  license: Apache-2.0
+- seat: 27
+  repo: Fully-Powered-AI/finance-workflow-templates
+  path: bank-reconciliation-preparation/SKILL.md
+  fit: D
+  note: Bank reconciliation preparation
+  commit: 2204b1aa8a15d634961049eee59dabeac80f7f8a
+  license: MIT
+- seat: 27
+  repo: msitarzewski/agency-agents
+  path: finance/finance-bookkeeper-controller.md
+  fit: B
+  note: Bookkeeper and controller role
+  commit: dca2ec4dfad654e7e0b355786aa79566ecdeb7d1
+  license: MIT
+- seat: 28
+  repo: anthropics/knowledge-work-plugins
+  path: finance/skills/variance-analysis/SKILL.md
+  fit: D
+  note: Variance analysis
+  commit: cda82fc853026cda5cfac488ea6d931cf5c89859
+  license: Apache-2.0
+- seat: 28
+  repo: Fully-Powered-AI/finance-workflow-templates
+  path: budget-versus-actual-variance-commentary/SKILL.md
+  fit: D
+  note: Budget versus actual commentary
+  commit: 2204b1aa8a15d634961049eee59dabeac80f7f8a
+  license: MIT
+- seat: 28
+  repo: anthropics/financial-services
+  path: plugins/agent-plugins/month-end-closer/skills/variance-commentary/SKILL.md
+  fit: D
+  note: Variance commentary
+  commit: 18162e3e891fc005e5e44523e392e73a1a202da8
+  license: Apache-2.0
+- seat: 28
+  repo: alirezarezvani/claude-skills
+  path: finance/month-end-close/skills/month-end-close/SKILL.md
+  fit: B
+  note: Month-end close with flux review
+  commit: 40b19f35dbeb989f87fae219f700cbc7af635a61
+  license: MIT
+- seat: 28
+  repo: msitarzewski/agency-agents
+  path: finance/finance-fpa-analyst.md
+  fit: B
+  note: FP&A analyst role
+  commit: dca2ec4dfad654e7e0b355786aa79566ecdeb7d1
+  license: MIT
+- seat: 29
+  repo: anthropics/knowledge-work-plugins
+  path: finance/skills/audit-support/SKILL.md
+  fit: D
+  note: Audit support (plus sox-testing)
+  commit: cda82fc853026cda5cfac488ea6d931cf5c89859
+  license: Apache-2.0
+- seat: 29
+  repo: Fully-Powered-AI/finance-workflow-templates
+  path: audit-preparation/SKILL.md
+  fit: D
+  note: Audit preparation
+  commit: 2204b1aa8a15d634961049eee59dabeac80f7f8a
+  license: MIT
+- seat: 29
+  repo: anthropics/financial-services
+  path: plugins/agent-plugins/statement-auditor/agents/statement-auditor.md
+  fit: B
+  note: Statement auditor (fund-admin focus)
+  commit: 18162e3e891fc005e5e44523e392e73a1a202da8
+  license: Apache-2.0
+- seat: 30
+  repo: anthropics/knowledge-work-plugins
+  path: finance/skills/close-management/SKILL.md
+  fit: D
+  note: Close management (plus small-business close-month)
+  commit: cda82fc853026cda5cfac488ea6d931cf5c89859
+  license: Apache-2.0
+- seat: 30
+  repo: alirezarezvani/claude-skills
+  path: finance/month-end-close/skills/month-end-close/SKILL.md
+  fit: D
+  note: Month-end close with controller agent
+  commit: 40b19f35dbeb989f87fae219f700cbc7af635a61
+  license: MIT
+- seat: 30
+  repo: anthropics/financial-services
+  path: plugins/agent-plugins/month-end-closer/agents/month-end-closer.md
+  fit: D
+  note: Month-end closer agent
+  commit: 18162e3e891fc005e5e44523e392e73a1a202da8
+  license: Apache-2.0
+- seat: 30
+  repo: Fully-Powered-AI/finance-workflow-templates
+  path: month-end-close-checklist/SKILL.md
+  fit: D
+  note: Month-end close checklist
+  commit: 2204b1aa8a15d634961049eee59dabeac80f7f8a
+  license: MIT
+- seat: 31
+  repo: anthropics/knowledge-work-plugins
+  path: small-business/skills/cash-flow-snapshot/SKILL.md
+  fit: D
+  note: Cash-flow snapshot
+  commit: cda82fc853026cda5cfac488ea6d931cf5c89859
+  license: Apache-2.0
+- seat: 31
+  repo: Fully-Powered-AI/finance-workflow-templates
+  path: thirteen-week-cash-flow-forecast/SKILL.md
+  fit: D
+  note: 13-week cash-flow forecast
+  commit: 2204b1aa8a15d634961049eee59dabeac80f7f8a
+  license: MIT
+- seat: 31
+  repo: msitarzewski/agency-agents
+  path: specialized/chief-financial-officer.md
+  fit: B
+  note: CFO role
+  commit: dca2ec4dfad654e7e0b355786aa79566ecdeb7d1
+  license: MIT
+- seat: 32
+  repo: anthropics/knowledge-work-plugins
+  path: small-business/skills/invoice-chase/SKILL.md
+  fit: D
+  note: Invoice chase with reminder examples
+  commit: cda82fc853026cda5cfac488ea6d931cf5c89859
+  license: Apache-2.0
+- seat: 32
+  repo: Fully-Powered-AI/finance-workflow-templates
+  path: overdue-invoice-follow-up-preparation/SKILL.md
+  fit: D
+  note: Overdue invoice follow-up (plus collections-call-brief)
+  commit: 2204b1aa8a15d634961049eee59dabeac80f7f8a
+  license: MIT
+- seat: 33
+  repo: anthropics/knowledge-work-plugins
+  path: small-business/skills/plan-payroll/SKILL.md
+  fit: D
+  note: Payroll planning (plus payroll-prep)
+  commit: cda82fc853026cda5cfac488ea6d931cf5c89859
+  license: Apache-2.0
+- seat: 33
+  repo: Fully-Powered-AI/finance-workflow-templates
+  path: payroll-preparation-and-timesheet-review/SKILL.md
+  fit: D
+  note: Payroll prep and timesheet review
+  commit: 2204b1aa8a15d634961049eee59dabeac80f7f8a
+  license: MIT
+- seat: 34
+  repo: Fully-Powered-AI/finance-workflow-templates
+  path: job-cost-review-at-completion/SKILL.md
+  fit: B
+  note: Job cost and margin at completion (plus price-change-review)
+  commit: 2204b1aa8a15d634961049eee59dabeac80f7f8a
+  license: MIT
+- seat: 34
+  repo: alirezarezvani/claude-skills
+  path: finance/skills/financial-analyst/SKILL.md
+  fit: B
+  note: Financial analyst with ratio tools
+  commit: 40b19f35dbeb989f87fae219f700cbc7af635a61
+  license: MIT
+- seat: 34
+  repo: msitarzewski/agency-agents
+  path: specialized/specialized-pricing-analyst.md
+  fit: B
+  note: Pricing analyst role
+  commit: dca2ec4dfad654e7e0b355786aa79566ecdeb7d1
+  license: MIT
+- seat: 34
+  repo: anthropics/knowledge-work-plugins
+  path: finance/skills/variance-analysis/SKILL.md
+  fit: B
+  note: Variance analysis, adapted to margins
+  commit: cda82fc853026cda5cfac488ea6d931cf5c89859
+  license: Apache-2.0
+- seat: 35
+  repo: anthropics/knowledge-work-plugins
+  path: small-business/skills/tax-prep/SKILL.md
+  fit: D
+  note: Tax prep (plus tax-season-organizer)
+  commit: cda82fc853026cda5cfac488ea6d931cf5c89859
+  license: Apache-2.0
+- seat: 35
+  repo: Fully-Powered-AI/finance-workflow-templates
+  path: year-end-tax-packet-for-the-accountant/SKILL.md
+  fit: D
+  note: Year-end packet for the accountant
+  commit: 2204b1aa8a15d634961049eee59dabeac80f7f8a
+  license: MIT
+- seat: 35
+  repo: msitarzewski/agency-agents
+  path: finance/finance-tax-strategist.md
+  fit: B
+  note: Tax strategist role
+  commit: dca2ec4dfad654e7e0b355786aa79566ecdeb7d1
+  license: MIT
+- seat: 36
+  repo: coreyhaines31/marketingskills
+  path: skills/launch/SKILL.md
+  fit: D
+  note: Launch planning (plus marketing-plan)
+  commit: 90606af73c0848bc7d86e011a2e305c83961e0b3
+  license: MIT
+- seat: 36
+  repo: anthropics/knowledge-work-plugins
+  path: marketing/skills/campaign-plan/SKILL.md
+  fit: D
+  note: Campaign plan
+  commit: cda82fc853026cda5cfac488ea6d931cf5c89859
+  license: Apache-2.0
+- seat: 36
+  repo: AgriciDaniel/claude-ads
+  path: plugins/paid-ads/skills/ads-launch/SKILL.md
+  fit: D
+  note: Ad campaign launch
+  commit: c2b4bd3f2194a4d8de8b9f015d9806b0cb71f9e8
+  license: MIT
+- seat: 36
+  repo: social-media-skills/skills
+  path: skills/campaign-and-launch-planning/SKILL.md
+  fit: D
+  note: Social campaign and launch planning
+  commit: f28cef2b7067ec64e79c9d85421c022c06659e03
+  license: MIT
+- seat: 36
+  repo: msitarzewski/agency-agents
+  path: strategy/runbooks/scenario-marketing-campaign.md
+  fit: D
+  note: Marketing campaign runbook
+  commit: dca2ec4dfad654e7e0b355786aa79566ecdeb7d1
+  license: MIT
+- seat: 37
+  repo: anthropics/knowledge-work-plugins
+  path: legal/skills/review-contract/SKILL.md
+  fit: D
+  note: Contract review against a playbook
+  commit: cda82fc853026cda5cfac488ea6d931cf5c89859
+  license: Apache-2.0
+- seat: 37
+  repo: anthropics/claude-for-legal
+  path: commercial-legal/skills/review/SKILL.md
+  fit: D
+  note: Commercial contract review (plus saas-msa-review)
+  commit: 4a6c651889c97cc9140580363c73e0eb17379c2b
+  license: Apache-2.0
+- seat: 37
+  repo: msitarzewski/agency-agents
+  path: specialized/legal-document-review.md
+  fit: D
+  note: Legal document review role
+  commit: dca2ec4dfad654e7e0b355786aa79566ecdeb7d1
+  license: MIT
+- seat: 37
+  repo: VoltAgent/awesome-claude-code-subagents
+  path: categories/08-business-product/legal-advisor.md
+  fit: B
+  note: General legal advisor subagent
+  commit: d58092ecba03def44ffe690bd7deeecef6f01a07
+  license: MIT
+- seat: 38
+  repo: anthropics/knowledge-work-plugins
+  path: legal/skills/triage-nda/SKILL.md
+  fit: D
+  note: NDA triage
+  commit: cda82fc853026cda5cfac488ea6d931cf5c89859
+  license: Apache-2.0
+- seat: 38
+  repo: anthropics/claude-for-legal
+  path: commercial-legal/skills/nda-review/SKILL.md
+  fit: D
+  note: NDA review
+  commit: 4a6c651889c97cc9140580363c73e0eb17379c2b
+  license: Apache-2.0
+- seat: 38
+  repo: VoltAgent/awesome-claude-code-subagents
+  path: categories/08-business-product/legal-advisor.md
+  fit: B
+  note: General legal advisor subagent
+  commit: d58092ecba03def44ffe690bd7deeecef6f01a07
+  license: MIT
+- seat: 39
+  repo: anthropics/knowledge-work-plugins
+  path: legal/skills/compliance-check/SKILL.md
+  fit: D
+  note: Compliance check
+  commit: cda82fc853026cda5cfac488ea6d931cf5c89859
+  license: Apache-2.0
+- seat: 39
+  repo: anthropics/claude-for-legal
+  path: regulatory-legal/skills/gap-surfacer/SKILL.md
+  fit: D
+  note: Regulatory gap surfacer (plus privacy reg-gap-analysis)
+  commit: 4a6c651889c97cc9140580363c73e0eb17379c2b
+  license: Apache-2.0
+- seat: 39
+  repo: alirezarezvani/claude-skills
+  path: compliance-os/skills/compliance-readiness/SKILL.md
+  fit: D
+  note: Compliance readiness (SOC 2, ISO, GDPR)
+  commit: 40b19f35dbeb989f87fae219f700cbc7af635a61
+  license: MIT
+- seat: 39
+  repo: msitarzewski/agency-agents
+  path: support/support-legal-compliance-checker.md
+  fit: D
+  note: Legal compliance checker role
+  commit: dca2ec4dfad654e7e0b355786aa79566ecdeb7d1
+  license: MIT
+- seat: 39
+  repo: VoltAgent/awesome-claude-code-subagents
+  path: categories/04-quality-security/compliance-auditor.md
+  fit: D
+  note: Compliance auditor subagent
+  commit: d58092ecba03def44ffe690bd7deeecef6f01a07
+  license: MIT
+- seat: 40
+  repo: anthropics/knowledge-work-plugins
+  path: legal/skills/legal-risk-assessment/SKILL.md
+  fit: D
+  note: Legal risk assessment
+  commit: cda82fc853026cda5cfac488ea6d931cf5c89859
+  license: Apache-2.0
+- seat: 40
+  repo: anthropics/claude-for-legal
+  path: product-legal/skills/feature-risk-assessment/SKILL.md
+  fit: D
+  note: Feature risk assessment (plus is-this-a-problem)
+  commit: 4a6c651889c97cc9140580363c73e0eb17379c2b
+  license: Apache-2.0
+- seat: 40
+  repo: VoltAgent/awesome-claude-code-subagents
+  path: categories/07-specialized-domains/risk-manager.md
+  fit: B
+  note: Risk manager subagent
+  commit: d58092ecba03def44ffe690bd7deeecef6f01a07
+  license: MIT
+- seat: 40
+  repo: alirezarezvani/claude-skills
+  path: ra-qm-team/skills/risk-management-specialist/SKILL.md
+  fit: B
+  note: Risk management (regulated-quality focus)
+  commit: 40b19f35dbeb989f87fae219f700cbc7af635a61
+  license: MIT
+- seat: 41
+  repo: anthropics/knowledge-work-plugins
+  path: legal/skills/vendor-check/SKILL.md
+  fit: D
+  note: Vendor check
+  commit: cda82fc853026cda5cfac488ea6d931cf5c89859
+  license: Apache-2.0
+- seat: 41
+  repo: anthropics/claude-for-legal
+  path: commercial-legal/skills/vendor-agreement-review/SKILL.md
+  fit: D
+  note: Vendor agreement review (plus vendor-ai-review)
+  commit: 4a6c651889c97cc9140580363c73e0eb17379c2b
+  license: Apache-2.0
+- seat: 41
+  repo: alirezarezvani/claude-skills
+  path: business-operations/skills/vendor-management/SKILL.md
+  fit: D
+  note: Vendor management
+  commit: 40b19f35dbeb989f87fae219f700cbc7af635a61
+  license: MIT
+- seat: 42
+  repo: anthropics/knowledge-work-plugins
+  path: legal/skills/signature-request/SKILL.md
+  fit: D
+  note: Signature request preparation
+  commit: cda82fc853026cda5cfac488ea6d931cf5c89859
+  license: Apache-2.0
+- seat: 42
+  repo: anthropics/claude-for-legal
+  path: corporate-legal/skills/closing-checklist/SKILL.md
+  fit: B
+  note: Closing checklist tracks signature pages
+  commit: 4a6c651889c97cc9140580363c73e0eb17379c2b
+  license: Apache-2.0
+dropped:
+- seat: 2
+  repo: microsoft/skills
+  csv_rank: 2
+  csv_fit: B
+  reason: no seat-specific file found at the pinned commit
+- seat: 2
+  repo: coderamp-labs/gitingest
+  csv_rank: 4
+  csv_fit: T
+  reason: full application or infrastructure, not a seat procedure; listed in the tool layer instead
+- seat: 2
+  repo: wshobson/agents
+  csv_rank: 5
+  csv_fit: B
+  reason: no seat-specific file found at the pinned commit
+- seat: 3
+  repo: microsoft/skills
+  csv_rank: 2
+  csv_fit: D
+  reason: derived copy of anthropics/skills mcp-builder (overlap 0.69)
+- seat: 6
+  repo: letta-ai/letta
+  csv_rank: 4
+  csv_fit: T
+  reason: pinned commit holds only docs and policy files, no agent code
+- seat: 7
+  repo: Leonxlnx/taste-skill
+  csv_rank: 3
+  csv_fit: D
+  reason: no seat-specific file found at the pinned commit (repo-level recommendation only)
+- seat: 8
+  repo: anthropics/skills
+  csv_rank: 5
+  csv_fit: D
+  reason: no seat-specific file found at the pinned commit
+- seat: 11
+  repo: nextlevelbuilder/ui-ux-pro-max-skill
+  csv_rank: 3
+  csv_fit: B
+  reason: no seat-specific file found at the pinned commit (repo-level recommendation only)
+- seat: 11
+  repo: Leonxlnx/taste-skill
+  csv_rank: 4
+  csv_fit: B
+  reason: no seat-specific file found at the pinned commit (repo-level recommendation only)
+- seat: 11
+  repo: wshobson/agents
+  csv_rank: 5
+  csv_fit: B
+  reason: no seat-specific file found at the pinned commit (repo-level recommendation only)
+- seat: 12
+  repo: pbakaus/impeccable
+  csv_rank: 5
+  csv_fit: D
+  reason: no seat-specific file found at the pinned commit
+- seat: 13
+  repo: alirezarezvani/claude-skills
+  csv_rank: 3
+  csv_fit: D
+  reason: derived copy of coreyhaines31 copywriting (5-gram overlap 0.56)
+- seat: 15
+  repo: alirezarezvani/claude-skills
+  csv_rank: 2
+  csv_fit: D
+  reason: derived copy of coreyhaines31 page-cro (overlap 0.60)
+- seat: 15
+  repo: anthropics/knowledge-work-plugins
+  csv_rank: 4
+  csv_fit: B
+  reason: no seat-specific file found at the pinned commit (repo-level recommendation only)
+- seat: 16
+  repo: kostja94/marketing-skills
+  csv_rank: 5
+  csv_fit: D
+  reason: seat already has five stronger verified candidates
+- seat: 17
+  repo: kostja94/marketing-skills
+  csv_rank: 5
+  csv_fit: B
+  reason: no seat-specific file found at the pinned commit (repo-level recommendation only)
+- seat: 18
+  repo: kostja94/marketing-skills
+  csv_rank: 4
+  csv_fit: B
+  reason: no seat-specific file found at the pinned commit (repo-level recommendation only)
+- seat: 18
+  repo: anthropics/knowledge-work-plugins
+  csv_rank: 5
+  csv_fit: B
+  reason: no seat-specific file found at the pinned commit (repo-level recommendation only)
+- seat: 19
+  repo: alirezarezvani/claude-skills
+  csv_rank: 4
+  csv_fit: D
+  reason: derived copy of coreyhaines31 social-content (overlap 0.61)
+- seat: 20
+  repo: alirezarezvani/claude-skills
+  csv_rank: 3
+  csv_fit: D
+  reason: no seat-specific file found at the pinned commit (repo-level recommendation only)
+- seat: 20
+  repo: msitarzewski/agency-agents
+  csv_rank: 5
+  csv_fit: B
+  reason: no seat-specific file found at the pinned commit (repo-level recommendation only)
+- seat: 21
+  repo: alirezarezvani/claude-skills
+  csv_rank: 4
+  csv_fit: B
+  reason: no seat-specific file found at the pinned commit (repo-level recommendation only)
+- seat: 22
+  repo: msitarzewski/agency-agents
+  csv_rank: 4
+  csv_fit: B
+  reason: no seat-specific file found at the pinned commit (repo-level recommendation only)
+- seat: 22
+  repo: kostja94/marketing-skills
+  csv_rank: 5
+  csv_fit: B
+  reason: no seat-specific file found at the pinned commit (repo-level recommendation only)
+- seat: 23
+  repo: msitarzewski/agency-agents
+  csv_rank: 4
+  csv_fit: B
+  reason: no seat-specific file found at the pinned commit (repo-level recommendation only)
+- seat: 23
+  repo: alirezarezvani/claude-skills
+  csv_rank: 5
+  csv_fit: B
+  reason: no seat-specific file found at the pinned commit (repo-level recommendation only)
+- seat: 24
+  repo: coreyhaines31/marketingskills
+  csv_rank: 3
+  csv_fit: B
+  reason: no seat-specific file found at the pinned commit (repo-level recommendation only)
+- seat: 24
+  repo: msitarzewski/agency-agents
+  csv_rank: 4
+  csv_fit: B
+  reason: no seat-specific file found at the pinned commit (repo-level recommendation only)
+- seat: 25
+  repo: frappe/erpnext
+  csv_rank: 3
+  csv_fit: T
+  reason: full application or infrastructure, not a seat procedure; listed in the tool layer instead
+- seat: 26
+  repo: frappe/erpnext
+  csv_rank: 4
+  csv_fit: T
+  reason: full application or infrastructure, not a seat procedure; listed in the tool layer instead
+- seat: 26
+  repo: ai-frankie/ar-close-engine
+  csv_rank: 5
+  csv_fit: T
+  reason: no license file, so nothing can be adapted
+- seat: 27
+  repo: ai-frankie/ar-close-engine
+  csv_rank: 4
+  csv_fit: T
+  reason: no license file, so nothing can be adapted
+- seat: 27
+  repo: frappe/erpnext
+  csv_rank: 5
+  csv_fit: T
+  reason: full application or infrastructure, not a seat procedure; listed in the tool layer instead
+- seat: 29
+  repo: ai-frankie/ar-close-engine
+  csv_rank: 4
+  csv_fit: T
+  reason: no license file, so nothing can be adapted
+- seat: 29
+  repo: alirezarezvani/claude-skills
+  csv_rank: 5
+  csv_fit: B
+  reason: no seat-specific file found at the pinned commit (repo-level recommendation only)
+- seat: 30
+  repo: frappe/erpnext
+  csv_rank: 5
+  csv_fit: T
+  reason: full application or infrastructure, not a seat procedure; listed in the tool layer instead
+- seat: 31
+  repo: alirezarezvani/claude-skills
+  csv_rank: 3
+  csv_fit: D
+  reason: no seat-specific file found at the pinned commit (repo-level recommendation only)
+- seat: 31
+  repo: frappe/erpnext
+  csv_rank: 4
+  csv_fit: T
+  reason: full application or infrastructure, not a seat procedure; listed in the tool layer instead
+- seat: 32
+  repo: invoiceninja/invoiceninja
+  csv_rank: 3
+  csv_fit: T
+  reason: full application or infrastructure, not a seat procedure; listed in the tool layer instead
+- seat: 32
+  repo: frappe/erpnext
+  csv_rank: 4
+  csv_fit: T
+  reason: full application or infrastructure, not a seat procedure; listed in the tool layer instead
+- seat: 32
+  repo: odoo/odoo
+  csv_rank: 5
+  csv_fit: T
+  reason: full application or infrastructure, not a seat procedure; listed in the tool layer instead
+- seat: 33
+  repo: frappe/hrms
+  csv_rank: 3
+  csv_fit: T
+  reason: full application or infrastructure, not a seat procedure; listed in the tool layer instead
+- seat: 33
+  repo: frappe/erpnext
+  csv_rank: 4
+  csv_fit: T
+  reason: full application or infrastructure, not a seat procedure; listed in the tool layer instead
+- seat: 33
+  repo: odoo/odoo
+  csv_rank: 5
+  csv_fit: B
+  reason: full application or infrastructure, not a seat procedure; listed in the tool layer instead
+- seat: 34
+  repo: frappe/erpnext
+  csv_rank: 4
+  csv_fit: T
+  reason: full application or infrastructure, not a seat procedure; listed in the tool layer instead
+- seat: 35
+  repo: frappe/hrms
+  csv_rank: 3
+  csv_fit: T
+  reason: full application or infrastructure, not a seat procedure; listed in the tool layer instead
+- seat: 35
+  repo: frappe/erpnext
+  csv_rank: 4
+  csv_fit: T
+  reason: full application or infrastructure, not a seat procedure; listed in the tool layer instead
+- seat: 35
+  repo: odoo/odoo
+  csv_rank: 5
+  csv_fit: B
+  reason: full application or infrastructure, not a seat procedure; listed in the tool layer instead
+- seat: 36
+  repo: alirezarezvani/claude-skills
+  csv_rank: 4
+  csv_fit: D
+  reason: seat already has five stronger verified candidates
+- seat: 37
+  repo: Open-Source-Legal/OpenContracts
+  csv_rank: 3
+  csv_fit: T
+  reason: full application or infrastructure, not a seat procedure; listed in the tool layer instead
+- seat: 38
+  repo: msitarzewski/agency-agents
+  csv_rank: 4
+  csv_fit: B
+  reason: no seat-specific file found at the pinned commit (repo-level recommendation only)
+- seat: 38
+  repo: Open-Source-Legal/OpenContracts
+  csv_rank: 5
+  csv_fit: T
+  reason: full application or infrastructure, not a seat procedure; listed in the tool layer instead
+- seat: 39
+  repo: ethyca/fides
+  csv_rank: 3
+  csv_fit: T
+  reason: full application or infrastructure, not a seat procedure; listed in the tool layer instead
+- seat: 40
+  repo: msitarzewski/agency-agents
+  csv_rank: 4
+  csv_fit: B
+  reason: no seat-specific file found at the pinned commit (repo-level recommendation only)
+- seat: 41
+  repo: msitarzewski/agency-agents
+  csv_rank: 4
+  csv_fit: B
+  reason: no seat-specific file found at the pinned commit (repo-level recommendation only)
+- seat: 41
+  repo: ethyca/fides
+  csv_rank: 5
+  csv_fit: T
+  reason: full application or infrastructure, not a seat procedure; listed in the tool layer instead
+- seat: 42
+  repo: documenso/documenso
+  csv_rank: 2
+  csv_fit: T
+  reason: full application or infrastructure, not a seat procedure; listed in the tool layer instead
+- seat: 42
+  repo: docusealco/docuseal
+  csv_rank: 3
+  csv_fit: T
+  reason: full application or infrastructure, not a seat procedure; listed in the tool layer instead
+- seat: 42
+  repo: OpenSignLabs/OpenSign
+  csv_rank: 4
+  csv_fit: T
+  reason: full application or infrastructure, not a seat procedure; listed in the tool layer instead

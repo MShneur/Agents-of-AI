@@ -1,5 +1,11 @@
 # Agents of AI — Changelog
 
+## 2026-12-19 — Seat registry: 42 predefined specialist seats
+
+- New supporting folder **`seats/`** (not a layer): a fixed seat for each of the 42 tiles in the "whole company" skills picture, each with a bounded job, inputs, outputs, boundaries, tools, acceptance tests, a primary source, up to four challengers and a status. `sources.yaml` lists 166 candidate files across 47 repositories, each opened at a pinned commit with its license read, plus 59 shortlisted rows dropped with reasons (derived copies, full applications that belong in the tool layer, no license, no seat-specific file). `tools.yaml` maps the 15 tools from the "Claude Code tool connections" picture to the seats allowed to use them.
+- Four seats (Skill Smith, Design Lead, Front of House, Motion Artist) have AoA procedures in `seats/procedures/` built from the best parts of three sources each, with attribution, and benchmarked against every source and a no-procedure baseline on two model families. The other 38 are marked `candidate_not_benchmarked`.
+- **Casting Call v1.1** routes work to one seat, one department, the full board, or auto (smallest route that covers the task). Two new scenario checks: a named seat runs alone, and an unbenchmarked seat is never presented as proven.
+
 ## 2026-12-19 — Casting Call workflow
 
 - New workflow **Casting Call** (`workflows/casting-call.md`, EXPERIMENTAL), also started by "board" or "sub-agent board": planning and code go through a small board of sub-agent seats instead of one AI. Showrunner stays the Lead; the Planner, three Builders, Reviewer, Verifier and Scribe seats each go to the model that won a short scored audition for that seat (hidden tests, planted bugs, faulty implementations a suite must catch, an answer key, a word-limited rewrite). Board size is chosen smallest first (Solo, Pair, Full board), and consequential decisions still go to Quorum. It points to Spark in Agent Forge Lite for producing and combining three versions rather than restating it. Rules drawn from a first audition run: a generated test suite counts only after it passes on known-good code, empty or truncated replies stay in the count, a tie means the audition was too easy, and a missing decorrelated reviewer is NOT_TESTED rather than self-review. Seven scenario checks.
