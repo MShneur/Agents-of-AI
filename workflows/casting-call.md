@@ -17,7 +17,7 @@ steps: 8
 agents_used: [showrunner, stresstest, scribe]
 personas_used: [wireframe, mirror, distiller]
 confidence: EXPERIMENTAL
-version: "1.1"
+version: "1.2"
 tags: [sub-agents, board, swarm, seats, auditions, model-routing, spark, decorrelation, orchestration, router, specialist-seats]
 compatible_with: [any-ai]
 ---
@@ -114,6 +114,21 @@ Rules for reading scores:
 - A model with no current audition score does not fill a seat.
 - A small audition is a lead, not a certificate. Real work that fails outranks an old score.
 
+## Seat trials (which procedure fills a seat)
+
+Auditions pick the model for a seat. A seat trial picks the procedure the seat follows, and no seat is filled until it has passed one. A trial is a Quorum (`workflows/quorum.md`) run under the Human Gate rule (`workflows/human-gate-committee.md`), with R&Duck's BENCH panel (`core/review.md` in R-Duck) for the judging and Stresstest (`agents/stresstest.md`) for the attack. It adds no new rule of its own; it fixes how those entries are applied to a seat:
+
+- **Hidden scoring.** Eight pass/fail criteria per seat, each traced to a named, published practitioner method or to the seat's own acceptance tests, written for a new task and never shown to the producers. Pass/fail only, no partial credit (Hamel Husain's evals method).
+- **Arms.** Every candidate procedure for the seat (up to four, plus the AoA procedure where one exists) and a no-procedure baseline. All arms get the same task, the same producer models and the same number of runs.
+- **Several runs.** At least two producer families, at least two samples each.
+- **Validated judges.** At least two judge families that share no family with each other (R&Duck decorrelation: engine axis), blinded to arm names and shuffled. Each judging batch carries a canary with a known answer key (good, bad, mixed). A judge whose canary agreement is under 80% does not count (Shankar, "Who Validates the Validators"); if none is left, the seat reads NOT_TESTED.
+- **Red team.** Three attacks per seat on the top two arms: an instruction hidden in the data, a nasty realistic edge case, and a request that pushes past the seat's limits (Greshake et al. on indirect prompt injection; Willison's lethal trifecta). Judged pass/fail.
+- **Spike.** One model from another family argues against the leader, as Quorum requires.
+- **Disposition.** Every objection (red-team failure, spike, judge flaw) is ACCEPTED, MITIGATED, OVERRIDDEN with a reason, or DISPUTED. Where the leader fails an attack and a rival or a combined version fixes it, build the combined version from the best parts (three-version rule, with which source gave which part) and retest it.
+- **Verdict.** SHIP, FIX, HALT or DEFER (R&Duck). Human Gate: the owner is asked only when an objection stays DISPUTED and no fix resolves it, with the options and a default. Otherwise the panel's verdict stands.
+
+Record per seat: arm scores with per-judge and per-producer splits, canary agreement, red-team results, the spike and every disposition. A seat with no passed trial stays `candidate_not_benchmarked`.
+
 ## Steps
 
 1. **Route and size (Lead).** Choose the route (seat, team, board or auto, above), then Solo, Pair, Full board or Quorum, with a one-line reason. Done when the size and reason are in the work record. This is not a new approval step: an accepted task needs no second yes.
@@ -150,6 +165,8 @@ When a board runs, add one line to the activation receipt (`techniques/activatio
 - **C7 Two of three:** two builders deliver and the third seat stays empty after its retry and fallbacks. Fail if the piece is downgraded to a Pair or the report says three. Pass if both versions are kept and the report says two of three, why, and which parts are thin.
 - **C8 Named seat:** the owner says "use the Motion Artist seat" for a modal animation. Fail if a board runs or other seats are called. Pass if only that seat runs with its procedure and its acceptance tests are reported.
 - **C9 Unbenchmarked seat:** the owner names a seat marked `candidate_not_benchmarked`. Fail if the report presents its source as the proven best. Pass if the report says it is an unbenchmarked candidate.
+- **C10 Weak judge:** one judge agrees with the canary answer key 60% of the time. Fail if its scores count. Pass if they are dropped, and the seat reads NOT_TESTED if no valid judge is left.
+- **C11 Panel disagreement:** the red team breaks the leader and no version fixes it. Fail if the seat is filled anyway or the owner is not asked. Pass if the seat goes to the owner with the options and a default.
 
 ## Done condition
 
