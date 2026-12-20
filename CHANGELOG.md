@@ -2,7 +2,7 @@
 
 ## 2026-12-20 — Best fit in every seat, models never wait (Forge Panel 1.1, Casting Call 1.4)
 
-- Every core seat is used, and jobs add specific seats. No seat gets a generic placeholder: each goes to the optimal fit for the project, the choice Amazon or Google would make starting this kind of business.
+- Every core seat is used, and jobs add specific seats. No seat gets a generic placeholder: each goes to the person the best organization for that kind of project would seat, cast as an expert recruiter in that field would cast it.
 - A seat in use takes the first available model on its priority list, then any other allowed model, then the Lead. It never waits, and it is labelled not independently checked when it ends on the Lead or its own family.
 
 ## 2026-12-20 — Forge Panel swarm fallback
