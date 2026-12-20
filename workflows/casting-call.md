@@ -18,7 +18,7 @@ steps: 8
 agents_used: [showrunner, stresstest, scribe]
 personas_used: [wireframe, mirror, distiller]
 confidence: EXPERIMENTAL
-version: "1.3"
+version: "1.4"
 tags: [sub-agents, board, swarm, seats, auditions, model-routing, spark, decorrelation, orchestration, router, specialist-seats]
 compatible_with: [any-ai]
 ---
@@ -144,7 +144,7 @@ Record per seat: arm scores with per-judge and per-producer splits, canary agree
 ## Steps
 
 1. **Route and size (Lead).** Choose the route (seat, team, board or auto, above), then Solo, Pair, Full board or Quorum, with a one-line reason. Done when the size and reason are in the work record. This is not a new approval step: an accepted task needs no second yes.
-2. **Cast (Lead).** Fill each seat from the current audition record, then check decorrelation: the Reviewer and the Verifier share no model family with any Builder of the same piece. Done when every seat has a model and a fallback, or is marked NOT FILLED with the reason.
+2. **Cast (Lead).** Fill each seat from the current audition record, then check decorrelation: the Reviewer and the Verifier share no model family with any Builder of the same piece. Every board seat is filled for each run, and a job that needs a specific expertise adds that specialist seat. No seat gets a generic placeholder: each goes to the best fit for this project, the choice the best organization for this specific kind of project would make, judged as an expert recruiter in that field would judge it. Done when every seat has a model and its fallbacks.
 3. **Plan (Planner).** Ordered steps, each with an acceptance check the Verifier can run. Done when the Lead accepts the plan. The Lead may send it back once with a reason; if the second plan still falls short, the Lead fixes it directly, notes that in the record, and the Reviewer checks the Lead's plan before building starts.
 4. **Build (Builders).** Three independent versions of each piece that matters, from the same step definition, none seeing another. After the first drafts are in and scored, run Spark refinement where it pays. The leader is the draft that scored best on the Verifier's tests or the Reviewer's ranking. Tell trailing builders, in a short note rather than the full text, what the leader did better, and keep one seat independent. Done when at least three usable versions exist, or the short count is reported.
 5. **Review (Reviewer).** Each version gets defects with a concrete failing input and a fix, plus a ranking. Where cheap, plant one known defect as a canary; a review that misses it is weak and says so. Done when every piece has a defect list or an explicit "no defects found" with the scope checked.
@@ -154,7 +154,7 @@ Record per seat: arm scores with per-judge and per-producer splits, canary agree
 
 ## Failure handling
 
-- **Empty or truncated reply:** the seat failed, and it stays in the count. Retry once with a larger budget or a shorter ask, then use the seat's fallback: the next model on that seat's audition list that still passes the decorrelation check. If none is left, the seat is NOT FILLED.
+- **Empty or truncated reply:** the seat failed, and it stays in the count. Retry once with a larger budget or a shorter ask, then use the seat's fallback: the next available model on that seat's priority list that still passes the decorrelation check. Never wait for a model to come back. If none passes, take the next available model anyway, or as a last resort the Lead plays the seat, and label the seat not independently checked.
 - **Fewer than three usable versions:** report the real count, why, and which parts are thin. Two versions stay a board of two builders, not a Pair. Only when a single version survives does the piece run as a Pair.
 - **Reviewer shares a family with a builder:** that review does not count. Recast the seat with another family; if no other family is left, the check is NOT_TESTED (next line).
 - **No decorrelated Reviewer or Verifier available:** the check is NOT_TESTED. The Lead does not review its own work in its place.
@@ -164,7 +164,7 @@ Record per seat: arm scores with per-judge and per-producer splits, canary agree
 
 ## Activation receipt line
 
-When a board runs, add one line to the activation receipt (`techniques/activation-receipt.md`): the board size and, for each seat, the model that actually returned work this session, or NOT FILLED with the reason. A seat listed in the cast but never called is not claimed.
+When a board runs, add one line to the activation receipt (`techniques/activation-receipt.md`): the board size and, for each seat, the model that actually returned work this session, marked not independently checked where so. A seat listed in the cast but never called is not claimed.
 
 ## Scenario checks
 
