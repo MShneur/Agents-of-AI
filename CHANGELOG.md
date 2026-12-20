@@ -1,5 +1,31 @@
 # Agents of AI — Changelog
 
+## 2026-12-20 — Forge Panel swarm fallback
+
+- Forge Panel Swarm: every seat falls back down its ranked model list, then to any model the person has, then to Forge Panel (one AI). Untested rankings are marked NOT_TESTED.
+
+## 2026-12-19 — Forge Panel 1.0 and Casting Call 1.3
+
+- New `workflows/forge-panel.md` 1.0: a lighter Quorum for project questions. Forge Panel ("forge panel", "AI board") seats real practitioners who fit the business, found live and reasoned from their published work, inside one AI with no extra services. Forge Panel Swarm ("forge panel swarm", "AI swarm board", "AI board swarm") runs each seat on a different model family, and each seat is challenged by a seat on another family. Quorum's Named Rule, live sourcing, labels, Spike and dispositions are binding. An optional Refusal Check seat flags refusals that the request and the protocols do not warrant, without overriding safety rules.
+- `workflows/casting-call.md` 1.3 separates its two ways to run work seats: Light (one AI plays each seat) and Swarm ("casting call swarm", or Forge Panel Swarm on build work). Swarm never hands a seat to an untested model silently, and neither mode runs between tasks.
+- Seat trials now bar a judge from scoring answers written by its own model family.
+
+## 2026-12-19 — Casting Call 1.2: seat trials
+
+- `workflows/casting-call.md` 1.2 adds Seat trials: how a seat's procedure is chosen, by composing Quorum, the Human Gate rule, R&Duck's BENCH panel and Stresstest (hidden pass/fail scoring, several runs, canary-validated judges, red team, spike, dispositions). New scenario checks C10 (weak judge) and C11 (panel disagreement).
+- `seats/trials/<n>/config.json` for all 42 seats: task, hidden rubric with sources, arms, canaries and red-team attacks.
+
+## 2026-12-19 — Seat registry: 42 predefined specialist seats
+
+- New supporting folder **`seats/`** (not a layer): a fixed seat for each of the 42 tiles in the "whole company" skills picture, each with a bounded job, inputs, outputs, boundaries, tools, acceptance tests, a primary source, up to four challengers and a status. `sources.yaml` lists 166 candidate files across 47 repositories, each opened at a pinned commit with its license read, plus 59 shortlisted rows dropped with reasons (derived copies, full applications that belong in the tool layer, no license, no seat-specific file). `tools.yaml` maps the 15 tools from the "Claude Code tool connections" picture to the seats allowed to use them.
+- Four seats (Skill Smith, Design Lead, Front of House, Motion Artist) have AoA procedures in `seats/procedures/` built from the best parts of three sources each, with attribution, and benchmarked against every source and a no-procedure baseline on two model families. The other 38 are marked `candidate_not_benchmarked`.
+- **Casting Call v1.1** routes work to one seat, one department, the full board, or auto (smallest route that covers the task). Two new scenario checks: a named seat runs alone, and an unbenchmarked seat is never presented as proven.
+
+## 2026-12-19 — Casting Call workflow
+
+- New workflow **Casting Call** (`workflows/casting-call.md`, EXPERIMENTAL), also started by "board" or "sub-agent board": planning and code go through a small board of sub-agent seats instead of one AI. Showrunner stays the Lead; the Planner, three Builders, Reviewer, Verifier and Scribe seats each go to the model that won a short scored audition for that seat (hidden tests, planted bugs, faulty implementations a suite must catch, an answer key, a word-limited rewrite). Board size is chosen smallest first (Solo, Pair, Full board), and consequential decisions still go to Quorum. It points to Spark in Agent Forge Lite for producing and combining three versions rather than restating it. Rules drawn from a first audition run: a generated test suite counts only after it passes on known-good code, empty or truncated replies stay in the count, a tie means the audition was too easy, and a missing decorrelated reviewer is NOT_TESTED rather than self-review. Seven scenario checks.
+- AGENTS.md gains a short pointer. Snapshot `2026.12.19`: 100 entries (24 workflows). No code, spend or permission change.
+
 ## 2026-12-18 — Agent Forge Lite mode and Buried Question failure
 
 - New mode **Agent Forge Lite** (`modes/agent-forge-lite.md`, EXPERIMENTAL): the public, generic harness agents load on a long-running owner project, started by saying "Agent Forge". It first looks for the owner's private personal layer, Agent Forge, loads it when reachable, and otherwise tells a new owner that this layer is where their personal tools, connections and oracles belong. Plain "forge" still means the Forge mode. On start it shows an activation receipt where each system line carries this session's evidence or reads NOT LOADED or NOT CONNECTED, and it loads only what the task needs. It points to the entries that already own each behavior (Showrunner, Outcome Reconciliation Spirit Pass, Judge Rubric, Error Decorrelation, Grok Efficiency, Easy Handoff) and adds the owner rules that had no entry: post every question in the chat as well as the record, judge by long-term project health rather than the literal prompt, say so when the owner is wrong, and verify the owner's facts before agreeing (pointing to the Anti-Sycophant persona and to CTRL-AI as governor). Alternatives go through a Spark roundtable, the final is assembled from the best parts of at least three versions, (Selection, Parallel discovery, Adversarial review, Refinement, Knowledge retention), and every start or resume goes through Backstitch. Thirteen scenario checks come with the mode.
