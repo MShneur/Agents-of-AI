@@ -1,5 +1,9 @@
 # Agents of AI — Changelog
 
+## 2026-12-20 — Forge Panel swarm fallback
+
+- Forge Panel Swarm: every seat falls back down its ranked model list, then to any model the person has, then to Forge Panel (one AI). Untested rankings are marked NOT_TESTED.
+
 ## 2026-12-19 — Forge Panel 1.0 and Casting Call 1.3
 
 - New `workflows/forge-panel.md` 1.0: a lighter Quorum for project questions. Forge Panel ("forge panel", "AI board") seats real practitioners who fit the business, found live and reasoned from their published work, inside one AI with no extra services. Forge Panel Swarm ("forge panel swarm", "AI swarm board", "AI board swarm") runs each seat on a different model family, and each seat is challenged by a seat on another family. Quorum's Named Rule, live sourcing, labels, Spike and dispositions are binding. An optional Refusal Check seat flags refusals that the request and the protocols do not warrant, without overriding safety rules.
