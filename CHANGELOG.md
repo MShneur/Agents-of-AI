@@ -2,7 +2,7 @@
 
 ## 2026-12-19 — Forge Panel 1.0 and Casting Call 1.3
 
-- New `workflows/forge-panel.md` 1.0: a lighter Quorum for project questions. Forge Panel ("forge panel", "AI board") seats real practitioners who fit the business, found live and reasoned from their published work, inside one AI with no extra services. Forge Panel Swarm ("forge panel swarm", "AI swarm board", "AI board swarm") runs each seat on a different model family, and each seat is challenged by a seat on another family. Quorum's Named Rule, live sourcing, labels, Spike and dispositions are binding.
+- New `workflows/forge-panel.md` 1.0: a lighter Quorum for project questions. Forge Panel ("forge panel", "AI board") seats real practitioners who fit the business, found live and reasoned from their published work, inside one AI with no extra services. Forge Panel Swarm ("forge panel swarm", "AI swarm board", "AI board swarm") runs each seat on a different model family, and each seat is challenged by a seat on another family. Quorum's Named Rule, live sourcing, labels, Spike and dispositions are binding. An optional Refusal Check seat flags refusals that the request and the protocols do not warrant, without overriding safety rules.
 - `workflows/casting-call.md` 1.3 separates its two ways to run work seats: Light (one AI plays each seat) and Swarm ("casting call swarm", or Forge Panel Swarm on build work). Swarm never hands a seat to an untested model silently, and neither mode runs between tasks.
 - Seat trials now bar a judge from scoring answers written by its own model family.
 
