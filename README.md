@@ -177,7 +177,7 @@ Agents-of-AI/
 - **Stall Guard** — Hard checkpoints, discovery-to-write barriers, bounded recovery, and interruption-safe resume for substantial multi-phase work.
 - **Cleanerz** — Meta-workflow that fires when work is looping: stop, salvage, kill, re-scope, hand back one page and one decision.
 - **Casting Call** — Sub-agent board: one accountable Lead routes planning and code through Planner, three Builders, a decorrelated Reviewer, a Verifier and a Scribe, each seat filled by the model that won a scored audition for it. Since v1.1 it also routes to the 42 predefined specialist seats in [`seats/`](seats/).
-- **Forge Panel** — A lighter Quorum for project questions: real practitioners who fit the business, found live and reasoned from their published work, each seat challenged by another. "AI board" runs it in one AI; "AI swarm board" runs each seat on a different model.
+- **Forge Panel** — A lighter Quorum for project questions: real practitioners who fit the business, found live and reasoned from their published work, each seat challenged by another. "Forge panel" or "AI board" runs it in one AI; "forge panel swarm" or "AI swarm board" runs each seat on a different model.
 - **Quorum** — Canonical expert assembly for ordinary/human-gate decisions plus Trajectory Mode for calibrated path forecasting; weighted live-sourced methods, dissent, and objection closure.
 - **Large Artifact Handoff** — Provider-neutral pattern for moving large binary artifacts through file/object lanes instead of stuffing them into AI context windows.
 - **New AI Workspace Bootstrap** — Rebuild a capable AI workspace using portable public tools/connectors without repeating old setup mistakes.

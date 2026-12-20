@@ -1,5 +1,9 @@
 # Agents of AI — Changelog
 
+## 2026-12-20 — Forge Panel names in the router
+
+- AGENTS.md now sends "forge panel" and "forge panel swarm" (and the other Forge Panel phrases) to `workflows/forge-panel.md`, ahead of plain "forge" and "Agent Forge". `modes/forge.md` says the same.
+
 ## 2026-12-20 — Best fit in every seat, models never wait (Forge Panel 1.1, Casting Call 1.4)
 
 - Every core seat is used, and jobs add specific seats. No seat gets a generic placeholder: each goes to the person the best organization for that kind of project would seat, cast as an expert recruiter in that field would cast it.
