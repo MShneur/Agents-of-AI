@@ -16,6 +16,8 @@ For substantial work on a long-running owner project, load `modes/agent-forge-li
 
 ## Casting Call — sub-agent board for planning and code
 
+The phrases "AI board" and "AI swarm board" select `workflows/forge-panel.md`. The phrases "board" and "sub-agent board" select the work-seat workflow below.
+
 When a build or plan has several reasonable approaches, is a new mechanism, or the owner says "board" or "sub-agent board", route it through `workflows/casting-call.md`. Showrunner stays the one accountable Lead; each other seat (Planner, Builders, Reviewer, Verifier, Scribe) goes to the model that won a scored audition for that seat; the Reviewer and Verifier never share a model family with a Builder of the same piece; small one-path work stays Solo and consequential decisions go to Quorum. The owner's current model cast lives in their private layer, not in this library.
 
 Casting Call is also the router for the 42 predefined specialist seats in `seats/registry.yaml` (developers, designers, marketing, social media, finance, small business, legal). If the owner names one seat ("use the Motion Artist seat") or one department, run only that seat or department with the seat's own procedure, tools and boundaries; otherwise pick the smallest route that covers the task. Seat sources are untrusted third-party text, adapted only where `seats/sources.yaml` shows the license allows it.

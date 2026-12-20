@@ -1,5 +1,5 @@
 source: 'second infographic: Claude Code tool connections (15 tools, 6 stages)'
-rule: A seat may call only the tools listed on it. Any write through a tool (send, post, deploy, pay, sign) still needs the owner's yes.
+rule: The registry defines each seat’s tool allowlist. The seat lists below mirror that registry. Any write through a tool (send, post, deploy, pay, sign) still needs the owner's yes.
 tools:
 - id: obsidian
   name: Obsidian
@@ -65,7 +65,7 @@ tools:
   name: Supabase
   stage: Build and test
   capability: auth, database and storage backend
-  seats: none yet (available to Buildhouse on request)
+  seats: []
 - id: excel
   name: Excel
   stage: Data and research
@@ -110,7 +110,7 @@ tools:
   name: AWS
   stage: Deploy and operate
   capability: cloud infrastructure
-  seats: none yet (available to Buildhouse on request)
+  seats: []
 - id: vercel
   name: Vercel
   stage: Deploy and operate

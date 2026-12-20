@@ -6,7 +6,7 @@ This folder is a supporting reference, like `tools/`, not an eighth layer. It gi
 
 - [`registry.yaml`](registry.yaml): all 42 seats. Each has an id, department, responsibility, inputs, outputs, boundaries, tools, acceptance tests, primary source, challengers, model routing pointer and status.
 - [`sources.yaml`](sources.yaml): every candidate file with its repo, path, pinned commit, license and fit, the overall top five, and the 59 shortlisted rows that were dropped with the reason for each.
-- [`tools.yaml`](tools.yaml): the 15 tools from the "Claude Code tool connections" picture, by stage, and which seats may call each.
+- [`tools.yaml`](tools.yaml): the 15 tools from the "Claude Code tool connections" picture, by stage. The seat allowlists in the registry are authoritative.
 - [`procedures/`](procedures/): AoA seat procedures built from the best parts of several sources and benchmarked against them.
 
 ## Status words
