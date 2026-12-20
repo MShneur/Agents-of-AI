@@ -1,8 +1,9 @@
 # Agents of AI — Changelog
 
-## 2026-12-19 — Casting Call 1.3: Light and Swarm modes
+## 2026-12-19 — Forge Panel 1.0 and Casting Call 1.3
 
-- `workflows/casting-call.md` 1.3 separates the two ways to run the board. "AI board" runs Light: the AI in the conversation plays each seat in turn from the seat procedures. "AI swarm board" or "AI board swarm" runs Swarm: each seat goes to the model that won its trial in the owner's swarm. Swarm never hands a seat to an untested model silently, and neither mode runs between tasks.
+- New `workflows/forge-panel.md` 1.0: a lighter Quorum for project questions. Forge Panel ("forge panel", "AI board") seats real practitioners who fit the business, found live and reasoned from their published work, inside one AI with no extra services. Forge Panel Swarm ("forge panel swarm", "AI swarm board", "AI board swarm") runs each seat on a different model family, and each seat is challenged by a seat on another family. Quorum's Named Rule, live sourcing, labels, Spike and dispositions are binding.
+- `workflows/casting-call.md` 1.3 separates its two ways to run work seats: Light (one AI plays each seat) and Swarm ("casting call swarm", or Forge Panel Swarm on build work). Swarm never hands a seat to an untested model silently, and neither mode runs between tasks.
 - Seat trials now bar a judge from scoring answers written by its own model family.
 
 ## 2026-12-19 — Casting Call 1.2: seat trials

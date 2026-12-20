@@ -18,7 +18,7 @@ compatible_with: [any-ai]
 
 The shared harness an agent loads on a long-running project. This is the public, generic version. The owner's full version, **Agent Forge**, is a personal layer kept in their own private system: their tools, connections, oracles, governor and private repositories. Lite looks for that layer first and hands over to it when it can reach it, so an agent that starts in the wrong place still ends up in the right one.
 
-The name is a short phrase an owner can say or dictate to start it: "Agent Forge" or "Agent Forge Lite". Dictation may write it as "Agent Force"; read that the same way. Plain "forge" on its own still means the existing implementation mode, `modes/forge.md`, not this harness: go straight to that mode, with no receipt and no personal-layer message from this one.
+The name is a short phrase an owner can say or dictate to start it: "Agent Forge" or "Agent Forge Lite". Dictation may write it as "Agent Force"; read that the same way. Plain "forge" on its own still means the existing implementation mode, `modes/forge.md`, not this harness: go straight to that mode, with no receipt and no personal-layer message from this one. "Forge panel" and "forge panel swarm" start `workflows/forge-panel.md`, not this harness and not `modes/forge.md`.
 
 Lite is a thin stance that sits on top of the methods an agent already loads. It changes defaults, not authority, and points to the entries that own each behavior instead of copying them. Permissions and gates stay wherever the host and project already keep them. This public entry holds no personal details.
 
