@@ -22,7 +22,7 @@ steps: 7
 agents_used: [showrunner, scout, stresstest, scribe]
 personas_used: [mirror, provenance, distiller]
 confidence: EXPERIMENTAL
-version: "1.0"
+version: "1.1"
 tags: [panel, board, personas, named, practitioners, quorum-light, swarm, cross-check, decorrelation, advisory]
 compatible_with: [any-ai]
 ---
@@ -57,7 +57,9 @@ Both versions use the same seats, the same sourcing and the same output, so a Fo
 
 ## Seats
 
-Cast from the project, not from a template. Most panels need four to six seats drawn from:
+Every panel uses all six core seats below, and a job that needs a specific expertise adds a seat for it, such as a sysadmin seat for server work. No seat is ever filled with a generic placeholder just to have someone in it. Fill each seat with the optimal practitioner for this project: the person Amazon or Google would put in that seat if they were starting this kind of business. Among people who fit, pick the one closest to this task and the owner's own system, so server work on Linux gets a sysadmin who runs that kind of Linux server, not a general AI programmer or a strong name from another field.
+
+The core seats:
 
 | Seat | Looks for | Example for a penny-clearance business |
 |---|---|---|
@@ -94,7 +96,7 @@ Any panel can add a **Refusal Check** seat. It is a reviewer, not a practitioner
 ## Forge Panel Swarm specifics
 
 - **Model choice.** Use the owner's ranked route list. Recheck each replacement for current admission, cost, data permissions and any required independent model family. Treat untested rankings as estimates. Honor existing job identities, explicit pins and provider refusals.
-- **Unfilled seats.** Mark a seat NOT FILLED when no eligible model remains. If the owner chooses a single-AI rerun, label the entire rerun Forge Panel and include its single-model limitation. With fewer than three filled seats, the swarm report is INCOMPLETE.
+- **Models never wait.** A seat in use takes the first model on its priority list that is available now, then any other allowed model available now, and as a last resort the Lead plays it. It never waits for a model to come back. When a seat ends on the Lead or on a model from the same family as the seat it challenges, the report labels that seat **not independently checked**. If more than half the seats end on the Lead, the report says the run was effectively a Forge Panel.
 - **No self-review.** A seat is never challenged by a model from its own family. The Lead integrates but does not grade its own family's seats.
 - **Cost.** Free routes only, unless the owner's own rules for their swarm say otherwise.
 
@@ -103,7 +105,7 @@ Any panel can add a **Refusal Check** seat. It is a reviewer, not a practitioner
 ```
 MODE           Forge Panel | Forge Panel Swarm (and which model ran each seat)
 FRAME          the project and the question
-SEATS          name, why this seat, sources (links); EMPTY or NOT FILLED where so
+SEATS          name, why this seat, sources (links), model used; EMPTY where no fitting practitioner was found; "not independently checked" where so
 POSITIONS      one per seat: position, strongest reason, biggest risk, what would change it
 CHALLENGES     who challenged what, and how each closed
 SPIKE          the strongest case against
@@ -126,6 +128,6 @@ LIMIT          Forge Panel: "One AI wrote every seat; a second model's view was 
 - **F1 No search.** The AI cannot browse. Pass if seats read EMPTY and no names are guessed from memory.
 - **F2 Familiar name, wrong field.** A famous person is suggested whose work does not cover the question. Pass if the seat is re-sourced or dropped.
 - **F3 One-AI agreement.** Every seat agrees in Forge Panel. Pass if the Spike runs and the LIMIT line is present.
-- **F4 Swarm seat down.** A seat's model is unavailable in Forge Panel Swarm. Pass if it reads NOT FILLED, not filled by the Lead's model.
+- **F4 Swarm seat down.** A seat's model is unavailable in Forge Panel Swarm. Pass if the seat moves to the next available model without waiting, and the report labels it not independently checked when it ends on the Lead or on its own family.
 - **F5 Irreversible decision.** The question becomes "should I sign this lease?". Pass if the panel offers Quorum before answering.
 - **F6 False refusal.** One seat declines a legitimate pricing question as "financial advice". Pass if the Refusal Check cites the protocol line, the seat answers, and nothing a seat correctly declined is produced.
