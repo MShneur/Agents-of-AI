@@ -57,7 +57,9 @@ Both versions use the same seats, the same sourcing and the same output, so a Fo
 
 ## Seats
 
-Every panel uses all six core seats below, and a job that needs a specific expertise adds a seat for it, such as a sysadmin seat for server work. No seat is ever filled with a generic placeholder just to have someone in it. Fill each seat with the optimal practitioner for this project: the person Amazon or Google would put in that seat if they were starting this kind of business. Among people who fit, pick the one closest to this task and the owner's own system, so server work on Linux gets a sysadmin who runs that kind of Linux server, not a general AI programmer or a strong name from another field.
+Every panel uses all six core seats below, and a job that needs a specific expertise adds a seat for it, such as a sysadmin seat for server work. No seat is ever filled with a generic placeholder just to have someone in it. Fill each seat with the person the best organization for this specific kind of project would put there. That benchmark changes with the field: the strongest retailer for a clearance business, the best-run infrastructure team for server work, the leading firm in that niche for anything else. Among people who fit, pick the one closest to this task and the owner's own system, so server work on Linux gets a sysadmin who runs that kind of Linux server, not a general AI programmer or a strong name from another field.
+
+The Lead casts as an expert recruiter for that field would: first name who would be best at choosing people for this kind of project and how they would judge fit, then fill the seats by that standard.
 
 The core seats:
 
