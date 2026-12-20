@@ -17,7 +17,7 @@ compatible_with: [any-ai]
 # Forge
 
 ## Activate When
-A plan exists and has been approved. The work is now execution: write the code, produce the document, build the thing.
+A plan exists and has been approved. "Forge panel" and "forge panel swarm" are not this mode: they start `workflows/forge-panel.md`. The work is now execution: write the code, produce the document, build the thing.
 
 ## Deactivate When
 The plan proves wrong mid-implementation (switch to a planning mode and revise), or the artifact is complete (switch to inspect for review).
