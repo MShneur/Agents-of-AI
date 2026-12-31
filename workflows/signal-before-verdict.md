@@ -2,7 +2,7 @@
 id: signal-before-verdict
 type: workflow-rule
 trigger: >
-  Binding across research, product, data, support, scraping, ranking, safety,
+  Binding across research, product, data, support, data collection, ranking, safety,
   inference, and implementation whenever an agent may discard, narrow, reject,
   classify, or summarize evidence before the final outcome is known.
 purpose: >
@@ -107,17 +107,17 @@ Never downgrade a signal to irrelevant because it is not yet a verdict.
 
 ## Cross-board examples
 
-### private project
+### Early warning signal
 Wrong:
-`price == $0.01 -> candidate`
+`failure confirmed -> candidate`
 
 Correct discovery:
-`price_cents % 100 in configured_clearance_endings -> SIGNAL/CANDIDATE`
+`observed value crosses a configured warning threshold -> SIGNAL/CANDIDATE`
 
 Then:
-`verified $0.01 terminal evidence -> CONFIRMED private`
+`verified terminal evidence -> CONFIRMED FAILURE`
 
-A $49.03 item can be a valid precursor signal even though it is not a private yet.
+A small early change can be a valid precursor signal even though it is not a confirmed failure yet.
 
 ### Inventory
 Wrong:
@@ -128,9 +128,9 @@ Correct:
 
 Zero requires an observed zero.
 
-### Retailer/source health
+### Source health
 Wrong:
-`request failed -> item unavailable`
+`request failed -> data unavailable`
 
 Correct:
 `request failed -> source state UNKNOWN/FAILED`

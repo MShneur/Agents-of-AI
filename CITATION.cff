@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Agents of AI"
+abstract: "Agents of AI is an open library of reusable AI components that can be used with any AI system. It organizes personas, agents, workflows, techniques, modes, teams, and failure modes into seven separate layers, alongside a collection of supporting tools."
+authors:
+  - given-names: Michael
+    family-names: Shneur
+    orcid: "https://orcid.org/0009-0007-4655-9415"
+repository-code: "https://github.com/MShneur/Agents-of-AI"
+url: "https://github.com/MShneur/Agents-of-AI"
+license: MIT
+keywords:
+  - "artificial intelligence"
+  - "AI agents"
+  - "AI personas"
+  - "AI workflows"
+  - "prompt engineering"
+  - "large language models"
+version: "1.0.0"
+# PLACEHOLDER: replace with the actual publication date before releasing.
+date-released: 2027-01-01

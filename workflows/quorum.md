@@ -116,7 +116,7 @@ For every material product/system decision, answer these questions before seatin
 7. **Performance/cost path:** what does this add to initial page weight, requests,
    compute, storage, external-provider cost, operator burden, and failure surface?
 8. **Future-generalization:** does the decision still make sense for the next
-   retailer/category/user role, or is it accidentally hard-coded to today's example?
+   provider/category/user role, or is it accidentally hard-coded to today's example?
 9. **Support/feedback path:** when the feature confuses or fails for a real user,
    what evidence will support collect, how will it be triaged, and how does that
    feed the next iteration?

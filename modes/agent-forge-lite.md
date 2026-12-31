@@ -38,7 +38,7 @@ Lite is a thin stance that sits on top of the methods an agent already loads. It
 Before the work, check two things and record what you found in the receipt:
 
 1. **Is Agent Forge installed here?** Look for it in the host's own instructions, project settings, memory, or an installed skill or rule that names it.
-2. **Can you reach the owner's private layer?** Try to read the file the owner's setup names for Agent Forge. For this library's maintainer, that is the Agent Forge section of `control/GLOBAL_RULES.md` in the private `a-private-repository` repository; other owners name their own.
+2. **Can you reach the owner's private layer?** Try to read the file the owner's setup names for Agent Forge. Each owner names their own file.
 
 Then:
 

@@ -1,6 +1,6 @@
 name: Validate
 
-# Owner conservation rule: routine validation runs on Oracle or an approved isolated runtime.
+# Owner conservation rule: routine validation runs on the owner's machine or an approved isolated runtime.
 # GitHub-hosted Actions is emergency/manual fallback only and requires an explicit decision.
 on:
   workflow_dispatch:

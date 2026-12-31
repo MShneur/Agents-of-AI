@@ -57,19 +57,19 @@ Both versions use the same seats, the same sourcing and the same output, so a Fo
 
 ## Seats
 
-Every panel uses all six core seats below, and a job that needs a specific expertise adds a seat for it, such as a sysadmin seat for server work. No seat is ever filled with a generic placeholder just to have someone in it. Fill each seat with the person the best organization for this specific kind of project would put there. That benchmark changes with the field: the strongest retailer for a clearance business, the best-run infrastructure team for server work, the leading firm in that niche for anything else. Among people who fit, pick the one closest to this task and the owner's own system, so server work on Linux gets a sysadmin who runs that kind of Linux server, not a general AI programmer or a strong name from another field.
+Every panel uses all six core seats below, and a job that needs a specific expertise adds a seat for it, such as a sysadmin seat for server work. No seat is ever filled with a generic placeholder just to have someone in it. Fill each seat with the person the best organization for this specific kind of project would put there. That benchmark changes with the field: the strongest team for a reading-app business, the best-run infrastructure team for server work, the leading firm in that niche for anything else. Among people who fit, pick the one closest to this task and the owner's own system, so server work on Linux gets a sysadmin who runs that kind of Linux server, not a general AI programmer or a strong name from another field.
 
 The Lead casts as an expert recruiter for that field would: first name who would be best at choosing people for this kind of project and how they would judge fit, then fill the seats by that standard.
 
 The core seats:
 
-| Seat | Looks for | Example for a private project business |
+| Seat | Looks for | Example for a reading-app business |
 |---|---|---|
-| Operator | How this kind of business actually runs day to day | A practitioner with published work on big-box retail markdown and clearance operations |
-| Customer side | What the buyer or user actually does and wants | A practitioner who studies or runs deal-hunting communities |
-| Distribution | How the business reaches people and grows | A marketer with published work on deal, coupon or resale audiences |
-| Money | Unit economics, cash and pricing | A practitioner with published work on resale margins or small retail finance |
-| Risk | Legal, platform or reputational exposure | A practitioner who writes on the rules that apply, such as retailer policies or marketplace terms |
+| Operator | How this kind of business actually runs day to day | A practitioner with published work on running digital reading products |
+| Customer side | What the buyer or user actually does and wants | A practitioner who studies or runs online reading communities |
+| Distribution | How the business reaches people and grows | A marketer with published work on reaching readers |
+| Money | Unit economics, cash and pricing | A practitioner with published work on subscription margins or small software finance |
+| Risk | Legal, platform or reputational exposure | A practitioner who writes on the rules that apply, such as app store policies or copyright terms |
 | Spike | The strongest case against | Any of the above, or a separate seat whose published work argues the other way |
 
 The example column names kinds of people, not people. The actual names come from live search each time.

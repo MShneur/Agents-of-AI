@@ -67,7 +67,7 @@ Before emitting the Origin Packet for a material product, economy, support, scal
 or capability decision, verify that the literal request has not hidden a larger
 system boundary. At minimum inspect: power-user maximization, N-user/downstream
 multiplication, abuse/farm paths, novice and returning-expert paths, existing-system
-reuse, initial-load/runtime cost, future-category/retailer generalization, and the
+reuse, initial-load/runtime cost, future-category/provider generalization, and the
 support/feedback loop. If any of these changes the scope, record it in
 `Actual delta`, `Unknown`, or `Authority conflicts` and route to Quorum before
 implementation. Do not silently optimize the user's example while ignoring the
@@ -145,7 +145,7 @@ Before using any external capability, verify it is actually connected. Never sim
 - **Lovable or builder**: implementation/prototype from grounded context; not independent verification.
 - **Browser QA**: rendered/mobile/interaction acceptance; not source of intent.
 - **Canva**: marketing/communication assets; not core product UI architecture.
-- **Oracle / approved compute**: private durable execution/state when relevant.
+- **Private / approved compute**: private durable execution/state when relevant.
 
 Do not spend credits by forcing every task through every tool.
 

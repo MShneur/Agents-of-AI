@@ -13,7 +13,7 @@ Model the **capability** separately from the current implementation and select o
 intent -> semantic contract -> candidate routes -> safe probe -> route selection -> task -> verification
 ```
 
-A provider name is not a capability. "Search public posts", "read a webpage", "retrieve store-local availability", and "read a repository" are capabilities. The current tool used to satisfy one is replaceable.
+A provider name is not a capability. "Search public posts", "read a webpage", "retrieve location-specific availability", and "read a repository" are capabilities. The current tool used to satisfy one is replaceable.
 
 ## Capability record
 
@@ -80,8 +80,8 @@ Fallback is allowed only when the substitute still satisfies the capability cont
 Examples:
 
 - a second public search backend may replace the first when both return the required source URLs and timestamps;
-- a text reader is **not** a valid substitute for a store-local inventory capability if it omits store identity or quantity;
-- a community report is not a silent substitute for retailer-observed availability when the contract requires retailer-local facts.
+- a text reader is **not** a valid substitute for a location-specific availability capability if it omits location identity or quantity;
+- a community report is not a silent substitute for directly observed availability when the contract requires facts from the primary source.
 
 If the fallback changes semantics, report `DEGRADED` or `PARTIAL` to the calling workflow instead of pretending the task succeeded.
 
