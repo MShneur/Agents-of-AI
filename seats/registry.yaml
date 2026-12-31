@@ -40,7 +40,7 @@ seats:
   status: candidate_not_benchmarked
   candidate_count: 5
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 2
   id: docs-fetcher
@@ -75,7 +75,7 @@ seats:
   candidate_count: 2
   short_of_five: only 2 real candidate files found; not padded
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 3
   id: tool-wright
@@ -115,7 +115,7 @@ seats:
   candidate_count: 4
   short_of_five: only 4 real candidate files found; not padded
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 4
   id: skill-smith
@@ -171,7 +171,7 @@ seats:
   status: benchmarked_phase1
   candidate_count: 5
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 5
   id: qa-engineer
@@ -210,7 +210,7 @@ seats:
   status: candidate_not_benchmarked
   candidate_count: 5
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 6
   id: memory-keeper
@@ -249,7 +249,7 @@ seats:
   candidate_count: 4
   short_of_five: only 4 real candidate files found; not padded
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 7
   id: design-lead
@@ -305,7 +305,7 @@ seats:
   status: benchmarked_phase1
   candidate_count: 5
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 8
   id: taste-maker
@@ -341,7 +341,7 @@ seats:
   status: candidate_not_benchmarked
   candidate_count: 5
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 9
   id: front-of-house
@@ -401,7 +401,7 @@ seats:
   status: benchmarked_phase1
   candidate_count: 5
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 10
   id: motion-artist
@@ -454,7 +454,7 @@ seats:
   status: benchmarked_phase1
   candidate_count: 5
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 11
   id: prototyper
@@ -489,7 +489,7 @@ seats:
   candidate_count: 3
   short_of_five: only 3 real candidate files found; not padded
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 12
   id: brand-keeper
@@ -526,7 +526,7 @@ seats:
   status: candidate_not_benchmarked
   candidate_count: 5
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 13
   id: word-smith
@@ -562,7 +562,7 @@ seats:
   status: candidate_not_benchmarked
   candidate_count: 5
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 14
   id: search-whisperer
@@ -600,7 +600,7 @@ seats:
   status: candidate_not_benchmarked
   candidate_count: 5
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 15
   id: conversion-lead
@@ -637,7 +637,7 @@ seats:
   candidate_count: 3
   short_of_five: only 3 real candidate files found; not padded
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 16
   id: ad-maker
@@ -673,7 +673,7 @@ seats:
   status: candidate_not_benchmarked
   candidate_count: 5
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 17
   id: voice-of-customer
@@ -711,7 +711,7 @@ seats:
   status: candidate_not_benchmarked
   candidate_count: 5
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 18
   id: bait-master
@@ -749,7 +749,7 @@ seats:
   candidate_count: 4
   short_of_five: only 4 real candidate files found; not padded
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 19
   id: ghostwriter
@@ -784,7 +784,7 @@ seats:
   candidate_count: 4
   short_of_five: only 4 real candidate files found; not padded
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 20
   id: profile-doctor
@@ -818,7 +818,7 @@ seats:
   candidate_count: 3
   short_of_five: only 3 real candidate files found; not padded
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 21
   id: reel-writer
@@ -852,7 +852,7 @@ seats:
   status: candidate_not_benchmarked
   candidate_count: 5
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 22
   id: hook-smith
@@ -884,7 +884,7 @@ seats:
   candidate_count: 3
   short_of_five: only 3 real candidate files found; not padded
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 23
   id: voice-coach
@@ -919,7 +919,7 @@ seats:
   candidate_count: 4
   short_of_five: only 4 real candidate files found; not padded
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 24
   id: cover-tester
@@ -953,7 +953,7 @@ seats:
   candidate_count: 3
   short_of_five: only 3 real candidate files found; not padded
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 25
   id: statement-builder
@@ -988,7 +988,7 @@ seats:
   candidate_count: 4
   short_of_five: only 4 real candidate files found; not padded
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 26
   id: journal-keeper
@@ -1022,7 +1022,7 @@ seats:
   candidate_count: 4
   short_of_five: only 4 real candidate files found; not padded
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 27
   id: reconciler
@@ -1058,7 +1058,7 @@ seats:
   candidate_count: 4
   short_of_five: only 4 real candidate files found; not padded
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 28
   id: variance-analyst
@@ -1094,7 +1094,7 @@ seats:
   status: candidate_not_benchmarked
   candidate_count: 5
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 29
   id: auditor
@@ -1129,7 +1129,7 @@ seats:
   candidate_count: 3
   short_of_five: only 3 real candidate files found; not padded
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 30
   id: the-closer
@@ -1165,7 +1165,7 @@ seats:
   candidate_count: 4
   short_of_five: only 4 real candidate files found; not padded
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 31
   id: cash-watcher
@@ -1198,7 +1198,7 @@ seats:
   candidate_count: 3
   short_of_five: only 3 real candidate files found; not padded
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 32
   id: debt-chaser
@@ -1231,7 +1231,7 @@ seats:
   candidate_count: 2
   short_of_five: only 2 real candidate files found; not padded
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 33
   id: payroll-planner
@@ -1263,7 +1263,7 @@ seats:
   candidate_count: 2
   short_of_five: only 2 real candidate files found; not padded
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 34
   id: margin-analyst
@@ -1298,7 +1298,7 @@ seats:
   candidate_count: 4
   short_of_five: only 4 real candidate files found; not padded
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
   note: No exact Margin Analyzer skill exists in the sources; candidates are partial fits.
 - n: 35
@@ -1331,7 +1331,7 @@ seats:
   candidate_count: 3
   short_of_five: only 3 real candidate files found; not padded
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 36
   id: campaign-runner
@@ -1369,7 +1369,7 @@ seats:
   status: candidate_not_benchmarked
   candidate_count: 5
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 37
   id: contract-reviewer
@@ -1404,7 +1404,7 @@ seats:
   candidate_count: 4
   short_of_five: only 4 real candidate files found; not padded
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 38
   id: nda-triage
@@ -1437,7 +1437,7 @@ seats:
   candidate_count: 3
   short_of_five: only 3 real candidate files found; not padded
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 39
   id: compliance-officer
@@ -1474,7 +1474,7 @@ seats:
   status: candidate_not_benchmarked
   candidate_count: 5
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 40
   id: risk-assessor
@@ -1510,7 +1510,7 @@ seats:
   candidate_count: 4
   short_of_five: only 4 real candidate files found; not padded
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 41
   id: vendor-vetter
@@ -1545,7 +1545,7 @@ seats:
   candidate_count: 3
   short_of_five: only 3 real candidate files found; not padded
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use
 - n: 42
   id: signature-wrangler
@@ -1579,5 +1579,5 @@ seats:
   candidate_count: 2
   short_of_five: only 2 real candidate files found; not padded
   model:
-    routing: personal-forge skills/swarm/CASTING.md, seat table
+    routing: owner's private model-routing table
     fallback: Casting Call audition at first use

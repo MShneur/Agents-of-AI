@@ -97,7 +97,7 @@ Control Walkthrough may navigate to those controls, fill safe prerequisite field
 Never place a real password, API key, bearer token, SSH/private key, recovery code or cookie in:
 
 - Agents of AI;
-- Personal Forge walkthrough JSON;
+- private walkthrough JSON;
 - a CWZ2/CW2 code;
 - chat;
 - a URL;

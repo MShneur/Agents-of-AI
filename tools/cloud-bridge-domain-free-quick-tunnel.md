@@ -39,13 +39,13 @@ Do not assume that a tunnel created in one account can publish a hostname from a
 5. In the edge Worker settings, add a non-secret backend URL variable such as:
 
    ```text
-   ORACLE_BRIDGE_URL=https://<random>.trycloudflare.com
+   BRIDGE_URL=https://<random>.trycloudflare.com
    ```
 
 6. Keep the backend bridge token as a provider secret, for example:
 
    ```text
-   ORACLE_BRIDGE_TOKEN=<secret>
+   BRIDGE_TOKEN=<secret>
    ```
 
 7. Also configure a separate ingress secret for clients calling the public Worker:

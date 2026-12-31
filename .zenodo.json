@@ -1,0 +1,30 @@
+{
+  "upload_type": "software",
+  "title": "Agents of AI",
+  "description": "<p>Agents of AI is an open library of reusable AI components that can be used with any AI system. It organizes personas, agents, workflows, techniques, modes, teams, and failure modes into seven separate layers, alongside a collection of supporting tools.</p>",
+  "creators": [
+    {
+      "name": "Shneur, Michael",
+      "orcid": "0009-0007-4655-9415"
+    }
+  ],
+  "license": "mit",
+  "keywords": [
+    "artificial intelligence",
+    "AI agents",
+    "AI personas",
+    "AI workflows",
+    "prompt engineering",
+    "large language models"
+  ],
+  "version": "1.0.0",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/MShneur/Agents-of-AI",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ]
+}

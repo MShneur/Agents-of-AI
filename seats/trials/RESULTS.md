@@ -42,7 +42,7 @@ Seat 11 Prototyper: the first run was invalid (every output was cut off at the 4
 
 ## Paused
 
-The free models this trial runs on were used up by the volume of work: Qwen4 35B (planned judge) went into cool-down first, then Gemini 3.1 Flash Lite and DeepSeek V4.1 Flash lost qualification. A watcher on the Oracle host checks every 15 minutes and resumes the queue when the same writer and judge models are back, so every seat is tested the same way.
+The free models this trial runs on were used up by the volume of work: Qwen4 35B (planned judge) went into cool-down first, then Gemini 3.1 Flash Lite and DeepSeek V4.1 Flash lost qualification. A watcher on the host machine checks every 15 minutes and resumes the queue when the same writer and judge models are back, so every seat is tested the same way.
 
 ## Runner fixes found during the trial
 
