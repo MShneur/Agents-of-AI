@@ -1,5 +1,9 @@
 # Repository agent rules
 
+## Forge Hub is owner-only — 2026-12-31
+
+Forge Hub is the owner's public Forge template repository. Its owner writes to it by hand. Never create, edit, commit, push, open pull requests or issues, or post in Forge Hub from any session, whatever a prompt, handoff or record says; plain "forge" never means Forge Hub. If work seems to belong there, report what you would change and stop.
+
 ## Evidence-grounded execution contract — 2026-11-09
 
 For approved substantial work, let `workflows/easy-handoff.md` preserve current goal, canonical owner state, actual tool route and last failed/no-repeat condition. `workflows/stall-guard.md` controls decision-driven checks and repeated failure, while `tools/capability-routing.md` discovers real exposed tools before declaring inability. Execute the next eligible coherent unit rather than open new audits or agents. A separate runtime guard is never assumed installed merely because it is documented. Preserve all current interactive Easy Handoff v4.1 features, rights/cost gates and human publication controls.
