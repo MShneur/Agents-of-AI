@@ -1,5 +1,9 @@
 # Agents of AI — Changelog
 
+## 2026-12-30 — Video Director / Continuity 1.0
+
+- New `workflows/video-director.md` 1.0 (experimental): a harness for consistent AI video across clips and tools. Director and Continuity Supervisor roles, a required project bible (characters, empty set master frames, floor plan, lighting, palette, lens), one-action shot cards, a fixed prompt order, image-first frames, last-clean-frame chaining, time jumps as cuts, an 11-point continuity checklist with PASS / TRIM / REGENERATE rules, a multi-account shared shot list, tool notes for Grok Imagine, Flow/Veo, Runway, Kling and Sora, and a worked dog-and-chair example. Sources are listed in the file.
+
 ## 2026-12-20 — Forge Panel names in the router
 
 - AGENTS.md now sends "forge panel" and "forge panel swarm" (and the other Forge Panel phrases) to `workflows/forge-panel.md`, ahead of plain "forge" and "Agent Forge". `modes/forge.md` says the same.
