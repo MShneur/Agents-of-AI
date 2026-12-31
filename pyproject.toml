@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agents-of-ai"
+dynamic = ["version"]
+description = "An open library of personas, agents, workflows, techniques and protocols for AI work."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["ai-agents", "prompts", "personas", "workflows", "agents-md"]
+classifiers = ["Programming Language :: Python :: 3", "Operating System :: OS Independent"]
+
+[project.scripts]
+agents-of-ai = "agents_of_ai.cli:main"
+
+[tool.hatch.version]
+path = "agents_of_ai/__init__.py"
+
+[tool.hatch.build]
+exclude = ["**/__pycache__", "**/*.pyc"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["agents_of_ai"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"AGENTS.md" = "agents_of_ai/library/AGENTS.md"
+"AoA-QUICK-PROMPT.md" = "agents_of_ai/library/AoA-QUICK-PROMPT.md"
+"AoA-RESEARCH-PROMPT.md" = "agents_of_ai/library/AoA-RESEARCH-PROMPT.md"
+"CHANGELOG.md" = "agents_of_ai/library/CHANGELOG.md"
+"CONTRIBUTING.md" = "agents_of_ai/library/CONTRIBUTING.md"
+"ECOSYSTEM.md" = "agents_of_ai/library/ECOSYSTEM.md"
+"LICENSE" = "agents_of_ai/library/LICENSE"
+"MERGE-PROTOCOL.md" = "agents_of_ai/library/MERGE-PROTOCOL.md"
+"NAMING-LEXICON.md" = "agents_of_ai/library/NAMING-LEXICON.md"
+"README.md" = "agents_of_ai/library/README.md"
+"ROADMAP.md" = "agents_of_ai/library/ROADMAP.md"
+"TOOLS.md" = "agents_of_ai/library/TOOLS.md"
+"VERSIONING.md" = "agents_of_ai/library/VERSIONING.md"
+"agents" = "agents_of_ai/library/agents"
+"failures" = "agents_of_ai/library/failures"
+"modes" = "agents_of_ai/library/modes"
+"origin" = "agents_of_ai/library/origin"
+"personas" = "agents_of_ai/library/personas"
+"schema" = "agents_of_ai/library/schema"
+"seats" = "agents_of_ai/library/seats"
+"skills" = "agents_of_ai/library/skills"
+"teams" = "agents_of_ai/library/teams"
+"techniques" = "agents_of_ai/library/techniques"
+"tools" = "agents_of_ai/library/tools"
+"workflows" = "agents_of_ai/library/workflows"
