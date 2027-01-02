@@ -155,7 +155,7 @@ Agents-of-AI/
 - **Firehose** — Live incident management. Stabilize → communicate → diagnose → resolve → learn.
 - **Sieve** — Ranks any candidate pool against an explicit weighted rubric. Must-haves as disqualifiers, no black-box scores, ranks but doesn't decide.
 
-### Workflows (25)
+### Workflows (26)
 - **Alt-ssembly** — Bounded product reconciliation, preservation, integration and field acceptance.
 - **Evidence Assembly** — Join sourced professional methods, competing hypotheses, bounded implementation and independent verification without treating simulated expert votes as evidence.
 - **Outcome Reconciliation** — Rebuild likely project intent from bounded current evidence and verify the actual result without overriding explicit scope.
@@ -180,6 +180,7 @@ Agents-of-AI/
 - **Forge Panel** — A lighter Quorum for project questions: real practitioners who fit the business, found live and reasoned from their published work, each seat challenged by another. "Forge panel" or "AI board" runs it in one AI; "forge panel swarm" or "AI swarm board" runs each seat on a different model.
 - **Quorum** — Canonical expert assembly for ordinary/human-gate decisions plus Trajectory Mode for calibrated path forecasting; weighted live-sourced methods, dissent, and objection closure.
 - **Large Artifact Handoff** — Provider-neutral pattern for moving large binary artifacts through file/object lanes instead of stuffing them into AI context windows.
+- **Video Director / Continuity** — Plan, prompt, chain and check AI video clips so character, set, lighting and action order stay the same: project bible, one-action shot cards, fixed prompt order, last-frame chaining, continuity QA with pass/fail rules, and a shared shot list for several accounts.
 - **New AI Workspace Bootstrap** — Rebuild a capable AI workspace using portable public tools/connectors without repeating old setup mistakes.
 
 ### Techniques (18)
